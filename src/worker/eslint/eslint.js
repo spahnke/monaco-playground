@@ -31024,28 +31024,28 @@ const path = __webpack_require__(721),
   {
     ConfigCommentParser
   } = __webpack_require__(760),
-  SourceCodeFixer = __webpack_require__(840),
+  SourceCodeFixer = __webpack_require__(842),
   {
     SourceCodeVisitor,
     getListenerRuleId,
     setListenerRuleId,
     attachRuleId
-  } = __webpack_require__(841),
-  timing = __webpack_require__(842);
+  } = __webpack_require__(843),
+  timing = __webpack_require__(844);
 const {
   FlatConfigArray
-} = __webpack_require__(844);
+} = __webpack_require__(846);
 const {
   startTime,
   endTime
-} = __webpack_require__(843);
+} = __webpack_require__(845);
 const {
   assertIsRuleSeverity
-} = __webpack_require__(777);
+} = __webpack_require__(778);
 const {
   normalizeSeverityToString,
   normalizeSeverityToNumber
-} = __webpack_require__(778);
+} = __webpack_require__(779);
 const {
   deepMergeArrays
 } = __webpack_require__(776);
@@ -31053,39 +31053,39 @@ const {
   activeFlags,
   inactiveFlags,
   getInactivityReasonMessage
-} = __webpack_require__(1167);
+} = __webpack_require__(1170);
 const debug = __webpack_require__(729)("eslint:linter");
 const MAX_AUTOFIX_PASSES = 10;
 const DEFAULT_ECMA_VERSION = 5;
 const commentParser = new ConfigCommentParser();
 const {
   VFile
-} = __webpack_require__(1168);
-const {
-  ParserService
-} = __webpack_require__(1169);
-const {
-  FileContext
-} = __webpack_require__(1170);
-const {
-  ProcessorService
 } = __webpack_require__(1171);
 const {
-  containsDifferentProperty
+  ParserService
 } = __webpack_require__(1172);
+const {
+  FileContext
+} = __webpack_require__(1173);
+const {
+  ProcessorService
+} = __webpack_require__(1174);
+const {
+  containsDifferentProperty
+} = __webpack_require__(1175);
 const {
   Config
 } = __webpack_require__(775);
 const {
   WarningService
-} = __webpack_require__(1173);
+} = __webpack_require__(1176);
 const {
   SourceCodeTraverser
-} = __webpack_require__(1174);
+} = __webpack_require__(1177);
 const {
   FileReport,
   updateLocationInformation
-} = __webpack_require__(1177);
+} = __webpack_require__(1180);
 
 //------------------------------------------------------------------------------
 // Typedefs
@@ -36439,7 +36439,7 @@ exports.unionWith = unionWith;
 /***/ ((module) => {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"name":"eslint","version":"10.14.0","author":"Nicholas C. Zakas <nicholas+npm@nczconsulting.com>","description":"An AST-based pattern checker for JavaScript.","type":"commonjs","bin":{"eslint":"./bin/eslint.js"},"main":"./lib/api.js","types":"./lib/types/index.d.ts","exports":{".":{"types":"./lib/types/index.d.ts","default":"./lib/api.js"},"./config":{"types":"./lib/types/config-api.d.ts","default":"./lib/config-api.js"},"./package.json":"./package.json","./use-at-your-own-risk":{"types":"./lib/types/use-at-your-own-risk.d.ts","default":"./lib/unsupported-api.js"},"./rules":{"types":"./lib/types/rules.d.ts"},"./universal":{"types":"./lib/types/universal.d.ts","default":"./lib/universal.js"}},"typesVersions":{"*":{"use-at-your-own-risk":["./lib/types/use-at-your-own-risk.d.ts"],"rules":["./lib/types/rules.d.ts"],"universal":["./lib/types/universal.d.ts"],"config":["./lib/types/config-api.d.ts"]}},"scripts":{"build:docs:update-links":"node tools/fetch-docs-links.js","build:site":"node Makefile.js gensite","build:webpack":"node Makefile.js webpack","build:readme":"node tools/update-readme.js","build:rules-index":"node Makefile.js generateRuleIndexPage","fmt":"prettier --write .","fmt:check":"prettier --check .","lint":"node Makefile.js lint","lint:docs:js":"node Makefile.js lintDocsJS","lint:docs:rule-examples":"node Makefile.js checkRuleExamples","lint:unused":"knip","lint:fix":"node Makefile.js lint -- fix","lint:fix:docs:js":"node Makefile.js lintDocsJS -- fix","lint:rule-types":"node tools/update-rule-type-headers.js --check","lint:types":"attw --pack","release:generate:alpha":"node Makefile.js generatePrerelease -- alpha","release:generate:beta":"node Makefile.js generatePrerelease -- beta","release:generate:latest":"node Makefile.js generateRelease -- latest","release:generate:maintenance":"node Makefile.js generateRelease -- maintenance","release:generate:rc":"node Makefile.js generatePrerelease -- rc","release:publish":"node Makefile.js publishRelease","test":"node Makefile.js test","test:browser":"node Makefile.js cypress","test:cli":"mocha","test:ecosystem":"node tools/test-ecosystem/index.mjs","test:ecosystem:update":"node tools/test-ecosystem/update.mjs","test:emfile":"node tools/check-emfile-handling.js","test:fuzz":"node Makefile.js fuzz","test:performance":"node Makefile.js perf","test:pnpm":"cd tests/pnpm && node check.js && pnpm install && pnpm exec tsc","test:types":"tsc -p tests/lib/types/tsconfig.json && npm run test:types --workspaces --if-present","test:types:5.3":"npx -p typescript@5.3 -y -- tsc -p tsconfig.types-legacy.json","test:types:5.x":"npx -p typescript@5.x -y -- tsc -p tsconfig.types.json","test:types:7.x":"npx -p @typescript/native-preview@latest -y -- tsgo -p tsconfig.types.json","test:types:all":"npm run test:types && npm run test:types:5.3 && npm run test:types:5.x && npm run test:types:7.x"},"allowScripts":{"core-js":false,"cypress":false,"re2":true,"yorkie":true},"workspaces":["packages/*"],"gitHooks":{"pre-commit":"lint-staged"},"lint-staged":{"*.{js,json,jsonc,json5,yml,yaml}":["eslint --fix","prettier --write"],"docs/src/**/*.md":["markdownlint-cli2 --fix","prettier --write"],"!({{*.,**/*.}{js,json,jsonc,json5,yml,yaml},docs/src/**/*.md})":"prettier --write --ignore-unknown","lib/rules/*.js":["node tools/update-eslint-all.js","node tools/update-eslint-recommended.js","node tools/update-rule-type-headers.js","git add packages/js/src/configs/*.js lib/types/rules.d.ts"],"docs/src/rules/*.md":["node tools/check-rule-examples.js","node tools/fetch-docs-links.js","git add docs/src/_data/further_reading_links.json"],"docs/**/*.svg":"npx -y svgo -r --multipass"},"files":["LICENSE","README.md","bin","conf","lib","messages"],"repository":"eslint/eslint","funding":"https://eslint.org/donate","homepage":"https://eslint.org","bugs":"https://github.com/eslint/eslint/issues/","dependencies":{"@eslint-community/eslint-utils":"^4.8.0","@eslint-community/regexpp":"^4.12.2","@eslint/config-array":"^0.23.5","@eslint/config-helpers":"^0.7.0","@eslint/core":"^1.2.1","@eslint/plugin-kit":"^0.7.3","@humanfs/node":"^0.16.8","@humanwhocodes/module-importer":"^1.0.1","@humanwhocodes/retry":"^0.4.2","@types/estree":"^1.0.6","ajv":"^6.14.0","cross-spawn":"^7.0.6","debug":"^4.3.2","escape-string-regexp":"^4.0.0","eslint-scope":"^9.1.2","eslint-visitor-keys":"^5.0.1","espree":"^11.2.0","esquery":"^1.7.0","esutils":"^2.0.2","fast-deep-equal":"^3.1.3","file-entry-cache":"11.1.5 || >11.1.6 <12","find-up":"^5.0.0","glob-parent":"^6.0.2","ignore":"^5.2.0","imurmurhash":"^0.1.4","is-glob":"^4.0.0","json-stable-stringify-without-jsonify":"^1.0.1","minimatch":"^10.2.6","natural-compare":"^1.4.0","optionator":"^0.9.3"},"devDependencies":{"@arethetypeswrong/cli":"^0.18.3","@babel/core":"^7.4.3","@babel/preset-env":"^7.4.3","@cypress/webpack-preprocessor":"^6.0.2","@eslint/eslintrc":"^3.3.7","@eslint/json":"^2.1.1","@types/esquery":"^1.5.4","@types/node":"^22.13.14","@typescript-eslint/parser":"^8.58.2","babel-loader":"^8.0.5","c8":"^11.0.0","chai":"^4.0.1","cheerio":"^0.22.0","common-tags":"^1.8.0","core-js":"^3.1.3","cypress":"^14.1.0","ejs":"^3.0.2","eslint":"file:.","eslint-config-eslint":"file:packages/eslint-config-eslint","eslint-plugin-eslint-plugin":"^7.3.2","eslint-plugin-expect-type":"^0.7.0","eslint-plugin-yml":"^1.14.0","eslint-release":"^3.3.0","eslint-rule-extender":"^0.0.1","eslump":"^3.0.0","esprima":"^4.0.1","fs-teardown":"^0.1.3","glob":"^10.0.0","globals":"^16.2.0","got":"^11.8.3","gray-matter":"^4.0.3","jiti":"^2.6.1","knip":"^6.13.1","lint-staged":"^11.0.0","markdown-it":"^14.2.0","markdown-it-container":"^4.0.0","markdownlint-cli2":"^0.22.0","marked":"^4.0.8","metascraper":"^5.25.7","metascraper-description":"^5.25.7","metascraper-image":"^5.29.3","metascraper-logo":"^5.25.7","metascraper-logo-favicon":"^5.25.7","metascraper-title":"^5.25.7","mocha":"^11.7.1","node-polyfill-webpack-plugin":"^1.0.3","npm-license":"^0.3.3","prettier":"3.9.10","progress":"^2.0.3","proxyquire":"^2.0.1","regenerator-runtime":"^0.14.0","semver":"^7.5.3","shelljs":"^0.10.0","sinon":"^11.0.0","typescript":"^6.0.3","webpack":"^5.109.2","webpack-cli":"^4.5.0","yorkie":"^2.0.0"},"peerDependencies":{"jiti":"*"},"peerDependenciesMeta":{"jiti":{"optional":true}},"keywords":["ast","lint","javascript","ecmascript","espree"],"license":"MIT","engines":{"node":"^20.19.0 || ^22.13.0 || >=24"}}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"eslint","version":"10.16.0","author":"Nicholas C. Zakas <nicholas+npm@nczconsulting.com>","description":"An AST-based pattern checker for JavaScript.","type":"commonjs","bin":{"eslint":"./bin/eslint.js"},"main":"./lib/api.js","types":"./lib/types/index.d.ts","exports":{".":{"types":"./lib/types/index.d.ts","default":"./lib/api.js"},"./config":{"types":"./lib/types/config-api.d.ts","default":"./lib/config-api.js"},"./package.json":"./package.json","./use-at-your-own-risk":{"types":"./lib/types/use-at-your-own-risk.d.ts","default":"./lib/unsupported-api.js"},"./rules":{"types":"./lib/types/rules.d.ts"},"./universal":{"types":"./lib/types/universal.d.ts","default":"./lib/universal.js"}},"typesVersions":{"*":{"use-at-your-own-risk":["./lib/types/use-at-your-own-risk.d.ts"],"rules":["./lib/types/rules.d.ts"],"universal":["./lib/types/universal.d.ts"],"config":["./lib/types/config-api.d.ts"]}},"scripts":{"build:docs:update-links":"node tools/fetch-docs-links.js","build:site":"node Makefile.js gensite","build:webpack":"node Makefile.js webpack","build:readme":"node tools/update-readme.js","build:rules-index":"node Makefile.js generateRuleIndexPage","fmt":"prettier --write .","fmt:check":"prettier --check .","lint":"node Makefile.js lint","lint:docs:js":"node Makefile.js lintDocsJS","lint:docs:rule-examples":"node Makefile.js checkRuleExamples","lint:unused":"knip","lint:fix":"node Makefile.js lint -- fix","lint:fix:docs:js":"node Makefile.js lintDocsJS -- fix","lint:rule-types":"node tools/update-rule-type-headers.js --check","lint:types":"attw --pack","release:generate:alpha":"node Makefile.js generatePrerelease -- alpha","release:generate:beta":"node Makefile.js generatePrerelease -- beta","release:generate:latest":"node Makefile.js generateRelease -- latest","release:generate:maintenance":"node Makefile.js generateRelease -- maintenance","release:generate:rc":"node Makefile.js generatePrerelease -- rc","release:publish":"node Makefile.js publishRelease","test":"node Makefile.js test","test:browser":"node Makefile.js cypress","test:cli":"mocha","test:ecosystem":"node tools/test-ecosystem/index.mjs","test:ecosystem:update":"node tools/test-ecosystem/update.mjs","test:emfile":"node tools/check-emfile-handling.js","test:fuzz":"node Makefile.js fuzz","test:performance":"node Makefile.js perf","test:pnpm":"cd tests/pnpm && node check.js && pnpm install && pnpm exec tsc","test:types":"tsc -p tests/lib/types/tsconfig.json && npm run test:types --workspaces --if-present","test:types:5.3":"npx -p typescript@5.3 -y -- tsc -p tsconfig.types-legacy.json","test:types:5.x":"npx -p typescript@5.x -y -- tsc -p tsconfig.types.json","test:types:7.x":"npx -p @typescript/native-preview@latest -y -- tsgo -p tsconfig.types.json","test:types:all":"npm run test:types && npm run test:types:5.3 && npm run test:types:5.x && npm run test:types:7.x"},"allowScripts":{"core-js":false,"cypress":false,"re2":true,"yorkie":true},"workspaces":["packages/*"],"gitHooks":{"pre-commit":"lint-staged"},"lint-staged":{"*.{js,json,jsonc,json5,yml,yaml}":["eslint --fix","prettier --write"],"docs/src/**/*.md":["markdownlint-cli2 --fix","prettier --write"],"!({{*.,**/*.}{js,json,jsonc,json5,yml,yaml},docs/src/**/*.md})":"prettier --write --ignore-unknown","lib/rules/*.js":["node tools/update-eslint-all.js","node tools/update-eslint-recommended.js","node tools/update-rule-type-headers.js","git add packages/js/src/configs/*.js lib/types/rules.d.ts"],"docs/src/rules/*.md":["node tools/check-rule-examples.js","node tools/fetch-docs-links.js","git add docs/src/_data/further_reading_links.json"],"docs/**/*.svg":"npx -y svgo -r --multipass"},"files":["LICENSE","README.md","bin","conf","lib","messages"],"repository":"eslint/eslint","funding":"https://eslint.org/donate","homepage":"https://eslint.org","bugs":"https://github.com/eslint/eslint/issues/","dependencies":{"@eslint-community/eslint-utils":"^4.8.0","@eslint-community/regexpp":"^4.12.2","@eslint/config-array":"^0.23.7","@eslint/config-helpers":"^0.7.0","@eslint/core":"^1.2.1","@eslint/plugin-kit":"^0.7.3","@humanfs/node":"^0.16.8","@humanwhocodes/module-importer":"^1.0.1","@humanwhocodes/retry":"^0.4.2","@types/estree":"^1.0.6","ajv":"^6.14.0","cross-spawn":"^7.0.6","debug":"^4.3.2","escape-string-regexp":"^4.0.0","eslint-scope":"^9.1.2","eslint-visitor-keys":"^5.0.1","espree":"^11.2.0","esquery":"^1.7.0","esutils":"^2.0.2","fast-deep-equal":"^3.1.3","file-entry-cache":"11.1.5 || >11.1.6 <12","find-up":"^5.0.0","glob-parent":"^6.0.2","ignore":"^5.2.0","imurmurhash":"^0.1.4","is-glob":"^4.0.0","json-stable-stringify-without-jsonify":"^1.0.1","minimatch":"^11.0.5","natural-compare":"^1.4.0","optionator":"^0.9.3"},"devDependencies":{"@arethetypeswrong/cli":"^0.18.3","@babel/core":"^7.4.3","@babel/preset-env":"^7.4.3","@cypress/webpack-preprocessor":"^6.0.2","@eslint/eslintrc":"^3.3.7","@eslint/json":"^2.1.1","@types/esquery":"^1.5.4","@types/node":"^22.13.14","@typescript-eslint/parser":"^8.58.2","babel-loader":"^8.0.5","c8":"^11.0.0","chai":"^4.0.1","cheerio":"^0.22.0","common-tags":"^1.8.0","core-js":"^3.1.3","cypress":"^14.1.0","ejs":"^3.0.2","eslint":"file:.","eslint-config-eslint":"file:packages/eslint-config-eslint","eslint-plugin-eslint-plugin":"^7.3.2","eslint-plugin-expect-type":"^0.7.0","eslint-plugin-yml":"^1.14.0","eslint-release":"^3.3.0","eslint-rule-extender":"^0.0.1","eslump":"^3.0.0","esprima":"^4.0.1","glob":"^10.0.0","globals":"^16.2.0","gray-matter":"^4.0.3","jiti":"^2.6.1","knip":"^6.13.1","lint-staged":"^11.0.0","markdown-it":"^14.2.0","markdown-it-container":"^4.0.0","markdownlint-cli2":"^0.22.0","marked":"^4.0.8","metascraper":"^5.25.7","metascraper-description":"^5.25.7","metascraper-image":"^5.29.3","metascraper-logo":"^5.25.7","metascraper-logo-favicon":"^5.25.7","metascraper-title":"^5.25.7","mocha":"^11.7.1","node-polyfill-webpack-plugin":"^1.0.3","npm-license":"^0.3.3","prettier":"3.10.1","progress":"^2.0.3","proxyquire":"^2.0.1","regenerator-runtime":"^0.14.0","semver":"^7.5.3","shelljs":"^0.10.0","sinon":"^11.0.0","typescript":"^6.0.3","webpack":"^5.109.2","webpack-cli":"^4.5.0","yorkie":"^2.0.0"},"peerDependencies":{"jiti":"*"},"peerDependenciesMeta":{"jiti":{"optional":true}},"keywords":["ast","lint","javascript","ecmascript","espree"],"license":"MIT","engines":{"node":"^20.19.0 || ^22.13.0 || >=24"}}');
 
 /***/ }),
 /* 728 */
@@ -50186,13 +50186,16 @@ const {
   deepMergeArrays
 } = __webpack_require__(776);
 const {
-  flatConfigSchema,
-  hasMethod
+  stringifyValue
 } = __webpack_require__(777);
 const {
+  flatConfigSchema,
+  hasMethod
+} = __webpack_require__(778);
+const {
   ObjectSchema
-} = __webpack_require__(779);
-const ruleReplacements = __webpack_require__(791);
+} = __webpack_require__(780);
+const ruleReplacements = __webpack_require__(793);
 
 //-----------------------------------------------------------------------------
 // Typedefs
@@ -50242,7 +50245,7 @@ let ajv;
  */
 function getAjv() {
   if (!ajv) {
-    ajv = __webpack_require__(792)();
+    ajv = __webpack_require__(794)();
   }
   return ajv;
 }
@@ -50838,11 +50841,12 @@ class Config {
         validateRule(ruleOptions.slice(1));
         if (validateRule.errors) {
           throw new Error(`Key "rules": Key "${ruleId}":\n${validateRule.errors.map(error => {
+            const formattedValue = stringifyValue(error.data);
             if (error.keyword === "additionalProperties" && error.schema === false && typeof error.parentSchema?.properties === "object" && typeof error.params?.additionalProperty === "string") {
               const expectedProperties = Object.keys(error.parentSchema.properties).map(property => `"${property}"`);
-              return `\tValue ${JSON.stringify(error.data)} ${error.message}.\n\t\tUnexpected property "${error.params.additionalProperty}". Expected properties: ${expectedProperties.join(", ")}.\n`;
+              return `\tValue ${formattedValue} ${error.message}.\n\t\tUnexpected property "${error.params.additionalProperty}". Expected properties: ${expectedProperties.join(", ")}.\n`;
             }
-            return `\tValue ${JSON.stringify(error.data)} ${error.message}.\n`;
+            return `\tValue ${formattedValue} ${error.message}.\n`;
           }).join("")}`);
         }
       }
@@ -50955,6 +50959,108 @@ module.exports = {
 
 /***/ }),
 /* 777 */
+/***/ ((module) => {
+
+"use strict";
+/**
+ * @fileoverview Serialization utils.
+ * @author Bryan Mishkin
+ */
+
+
+
+/**
+ * Check if a value is a primitive or plain object created by the Object constructor.
+ * @param {any} val the value to check
+ * @returns {boolean} `true` if so
+ * @private
+ */
+function isSerializablePrimitiveOrPlainObject(val) {
+  return val === null || typeof val === "string" || typeof val === "boolean" || typeof val === "number" || typeof val === "object" && val.constructor === Object || Array.isArray(val);
+}
+
+/**
+ * Check if a value is serializable.
+ * Functions or objects like RegExp cannot be serialized by JSON.stringify().
+ * Inspired by: https://stackoverflow.com/questions/30579940/reliable-way-to-check-if-objects-is-serializable-in-javascript
+ * @param {any} val The value
+ * @param {Set<Object>} seenObjects Objects already seen in this path from the root object.
+ * @returns {boolean} `true` if the value is serializable
+ */
+function isSerializable(val, seenObjects = new Set()) {
+  if (!isSerializablePrimitiveOrPlainObject(val)) {
+    return false;
+  }
+  if (typeof val === "object" && val !== null) {
+    if (seenObjects.has(val)) {
+      /*
+       * Since this is a depth-first traversal, encountering
+       * the same object again means there is a circular reference.
+       * Objects with circular references are not serializable.
+       */
+      return false;
+    }
+    for (const property in val) {
+      if (Object.hasOwn(val, property)) {
+        if (!isSerializablePrimitiveOrPlainObject(val[property])) {
+          return false;
+        }
+        if (typeof val[property] === "object" && val[property] !== null) {
+          if (
+          /*
+           * We're creating a new Set of seen objects because we want to
+           * ensure that `val` doesn't appear again in this path, but it can appear
+           * in other paths. This allows for reusing objects in the graph, as long as
+           * there are no cycles.
+           */
+          !isSerializable(val[property], new Set([...seenObjects, val]))) {
+            return false;
+          }
+        }
+      }
+    }
+  }
+  return true;
+}
+
+/**
+ * Converts a value to a JSON string, replacing circular object references with `"[Circular]"`.
+ * @param {any} val The value to serialize.
+ * @param {number|string} [space] Indentation space passed to `JSON.stringify()`.
+ * @returns {string|undefined} The JSON string representation of `val`.
+ */
+function stringifyValue(val, space) {
+  const ancestors = [];
+
+  /**
+   * Replacer function for `JSON.stringify()` that replaces circular references.
+   * @this {Object}
+   * @param {string} key The property key being serialized.
+   * @param {any} value The property value being serialized.
+   * @returns {any} The value or `"[Circular]"` if `value` is an ancestor.
+   */
+  function replacer(key, value) {
+    if (typeof value !== "object" || value === null) {
+      return value;
+    }
+    while (ancestors.length > 0 && ancestors.at(-1) !== this) {
+      ancestors.pop();
+    }
+    if (ancestors.includes(value)) {
+      return "[Circular]";
+    }
+    ancestors.push(value);
+    return value;
+  }
+  return JSON.stringify(val, replacer, space);
+}
+module.exports = {
+  isSerializable,
+  stringifyValue
+};
+
+/***/ }),
+/* 778 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -50970,7 +51076,7 @@ module.exports = {
 //-----------------------------------------------------------------------------
 const {
   normalizeSeverityToNumber
-} = __webpack_require__(778);
+} = __webpack_require__(779);
 
 //-----------------------------------------------------------------------------
 // Type Definitions
@@ -51493,7 +51599,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 778 */
+/* 779 */
 /***/ ((module) => {
 
 "use strict";
@@ -51547,17 +51653,17 @@ module.exports = {
 };
 
 /***/ }),
-/* 779 */
+/* 780 */
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 "use strict";
 
 
-var posixPath = __webpack_require__(780);
-var windowsPath = __webpack_require__(781);
-var minimatch = __webpack_require__(782);
+var posixPath = __webpack_require__(781);
+var windowsPath = __webpack_require__(782);
+var minimatch = __webpack_require__(783);
 var createDebug = __webpack_require__(729);
-var objectSchema = __webpack_require__(790);
+var objectSchema = __webpack_require__(792);
 
 function _interopNamespaceDefault(e) {
 	var n = Object.create(null);
@@ -51642,6 +51748,8 @@ const baseSchema = Object.freeze({
 // Types
 //------------------------------------------------------------------------------
 
+/** @import * as $typests from "./types.ts"; */
+/** @typedef {$typests.FileMatcher} FileMatcher */
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -51649,8 +51757,8 @@ const baseSchema = Object.freeze({
 
 /**
  * Asserts that a given value is an array.
- * @param {*} value The value to check.
- * @returns {void}
+ * @param {unknown} value The value to check.
+ * @returns {asserts value is unknown[]} Asserts that the value is an array.
  * @throws {TypeError} When the value is not an array.
  */
 function assertIsArray(value) {
@@ -51661,8 +51769,8 @@ function assertIsArray(value) {
 
 /**
  * Asserts that a given value is an array containing only strings and functions.
- * @param {*} value The value to check.
- * @returns {void}
+ * @param {unknown} value The value to check.
+ * @returns {asserts value is FileMatcher[]} Asserts that the value is an array of file matchers.
  * @throws {TypeError} When the value is not an array of strings and functions.
  */
 function assertIsArrayOfStringsAndFunctions(value) {
@@ -51681,8 +51789,8 @@ function assertIsArrayOfStringsAndFunctions(value) {
 
 /**
  * Asserts that a given value is a non-empty array.
- * @param {*} value The value to check.
- * @returns {void}
+ * @param {unknown} value The value to check.
+ * @returns {asserts value is unknown[]} Asserts that the value is a non-empty array.
  * @throws {TypeError} When the value is not an array or an empty array.
  */
 function assertIsNonEmptyArray(value) {
@@ -51754,9 +51862,7 @@ const filesAndIgnoresSchema = Object.freeze({
 // Types
 //------------------------------------------------------------------------------
 
-/** @import * as $typests from "./types.ts"; */
 /** @typedef {$typests.ConfigObject} ConfigObject */
-/** @typedef {$typests.FileMatcher} FileMatcher */
 /** @typedef {$typests.FilesMatcher} FilesMatcher */
 /** @typedef {$typests.ExtraConfigType} ExtraConfigType */
 /** @import * as $minimatch from "minimatch"; */
@@ -51772,6 +51878,33 @@ const filesAndIgnoresSchema = Object.freeze({
  */
 /** @typedef {ObjectSchema} ObjectSchemaInstance */
 
+/**
+ * A cached pattern matcher entry. In addition to the `Minimatch` instance,
+ * it holds literal text that any matching path must contain, which allows
+ * most non-matching paths to be rejected without calling minimatch.
+ * @typedef {Object} MatcherEntry
+ * @property {Minimatch} matcher The minimatch instance for the pattern.
+ * @property {string|null} prefix The literal leading path segments, each
+ * 		followed by a slash, that a matching path must start with, or `null`
+ * 		if there is no such prefix.
+ * @property {string|null} suffix The literal text that the last segment
+ * 		of a matching path must end with, or `null` if there is no such
+ * 		suffix.
+ */
+
+/**
+ * Derived information about a config object that is expensive to compute
+ * on every file path lookup, so it's computed once per config object and
+ * cached.
+ * @typedef {Object} ConfigMetadata
+ * @property {boolean} isGlobalIgnores True if the config object only has
+ * 		`ignores` (aside from meta fields) and therefore acts as global ignores.
+ * @property {FilesMatcher[]|null} universalFiles The universal patterns found
+ * 		in `files`, or `null` if the config has no `files`.
+ * @property {FilesMatcher[]|null} nonUniversalFiles The non-universal patterns
+ * 		found in `files`, or `null` if the config has no `files`.
+ */
+
 //------------------------------------------------------------------------------
 // Helpers
 //------------------------------------------------------------------------------
@@ -51779,14 +51912,14 @@ const filesAndIgnoresSchema = Object.freeze({
 const debug = createDebug("@eslint/config-array");
 
 /**
- * A cache for minimatch instances.
- * @type {Map<string, Minimatch>}
+ * A cache for pattern matchers.
+ * @type {Map<string, MatcherEntry>}
  */
 const minimatchCache = new Map();
 
 /**
- * A cache for negated minimatch instances.
- * @type {Map<string, Minimatch>}
+ * A cache for negated pattern matchers (used with `flipNegate` semantics).
+ * @type {Map<string, MatcherEntry>}
  */
 const negatedMinimatchCache = new Map();
 
@@ -51798,6 +51931,28 @@ const MINIMATCH_OPTIONS = {
 	// matchBase: true,
 	dot: true,
 };
+
+/**
+ * Options to use with minimatch for negated patterns matched with
+ * `flipNegate` semantics.
+ * @type {MinimatchOptions}
+ */
+const NEGATED_MINIMATCH_OPTIONS = {
+	dot: true,
+	flipNegate: true,
+};
+
+// The character code for `!` (exclamation mark).
+const EXCLAMATION_POINT_CHAR_CODE = 33;
+
+// The character code for `/` (forward slash).
+const SLASH_CHAR_CODE = 47;
+
+// Matches a pattern segment that contains no glob syntax.
+const LITERAL_SEGMENT_REGEX = /^[\w.-]+$/u;
+
+// Matches a pattern segment made of a single `*` followed by literal text.
+const LITERAL_SUFFIX_SEGMENT_REGEX = /^\*([\w.-]+)$/u;
 
 /**
  * The types of config objects that are supported.
@@ -51827,6 +51982,21 @@ const CONFIG_WITH_STATUS_UNCONFIGURED = Object.freeze({
 
 // Match two leading dots followed by a slash or the end of input.
 const EXTERNAL_PATH_REGEX = /^\.\.(?:\/|$)/u;
+
+// Detects repeated slashes or `.`/`..` segments in an absolute posix path.
+const POSIX_UNSAFE_SEGMENT_REGEX = /\/\/|\/\.{1,2}(?:\/|$)/u;
+
+/*
+ * Pattern to detect universal file patterns: `*`, patterns starting with
+ * `!`, or patterns ending with `/*` or `/**`.
+ */
+const UNIVERSAL_PATTERN_REGEX = /^\*$|^!|\/\*{1,2}$/u;
+
+/**
+ * A cache for config object metadata.
+ * @type {WeakMap<Object, ConfigMetadata>}
+ */
+const configMetadataCache = new WeakMap();
 
 /**
  * Wrapper error for config validation errors that adds a name to the front of the
@@ -51889,6 +52059,7 @@ function getConfigName(config) {
  * @param {ConfigObject} config The config object to get the name of.
  * @param {number} index The index of the config object in the array.
  * @param {Error} error The error to rethrow.
+ * @returns {void}
  * @throws {ConfigError} When the error is rethrown for a config.
  */
 function rethrowConfigError(config, index, error) {
@@ -51955,31 +52126,133 @@ function assertValidBaseConfig(config, index) {
 }
 
 /**
- * Wrapper around minimatch that caches minimatch patterns for
+ * Creates a cache entry for a pattern, extracting the literal text that
+ * any matching path must contain.
+ *
+ * The extracted text depends only on general glob semantics, not on how
+ * minimatch implements them: a literal pattern segment only matches an
+ * identical path segment, and a final segment like `*.js` only matches a
+ * path segment ending in `.js`. Negated, comment, and empty patterns get
+ * no literal text, nor do patterns with `.` segments or `..` anywhere,
+ * because minimatch may rewrite those (e.g., `a/../b` is treated as `b`).
+ * The check for `..` covers the whole pattern rather than just its
+ * segments, because brace expansion can produce a `..` segment from
+ * text that isn't one (e.g., `foo/{..,bar}/a.js` expands to
+ * `foo/../a.js`, which matches `a.js`).
+ * @param {Minimatch} matcher The minimatch instance for the pattern.
+ * @returns {MatcherEntry} The cache entry.
+ */
+function createMatcherEntry(matcher) {
+	const entry = { matcher, prefix: null, suffix: null };
+
+	if (
+		matcher.negate ||
+		matcher.comment ||
+		matcher.empty ||
+		matcher.pattern.includes("..")
+	) {
+		return entry;
+	}
+
+	const segments = matcher.pattern.split("/");
+
+	// a trailing slash in the pattern doesn't add a segment to match
+	if (segments.length > 1 && segments.at(-1) === "") {
+		segments.pop();
+	}
+
+	if (segments.includes(".")) {
+		return entry;
+	}
+
+	let prefix = "";
+	let i = 0;
+
+	while (i < segments.length && LITERAL_SEGMENT_REGEX.test(segments[i])) {
+		prefix += `${segments[i]}/`;
+		i++;
+	}
+
+	if (prefix !== "") {
+		entry.prefix = prefix;
+	}
+
+	if (i < segments.length) {
+		const suffixMatch = LITERAL_SUFFIX_SEGMENT_REGEX.exec(segments.at(-1));
+
+		if (suffixMatch) {
+			entry.suffix = suffixMatch[1];
+		}
+	}
+
+	return entry;
+}
+
+/**
+ * Determines if a file path contains the literal text required by a
+ * matcher entry. A `false` result means the path cannot match the pattern;
+ * a `true` result means minimatch must decide.
+ * @param {MatcherEntry} entry The matcher entry.
+ * @param {string} filepath The file path to check.
+ * @returns {boolean} True if the path may match, false if it can't.
+ */
+function mayMatch(entry, filepath) {
+	const { prefix, suffix } = entry;
+
+	// the prefix ends with a slash, which a matching path may omit
+	if (
+		prefix !== null &&
+		!filepath.startsWith(prefix) &&
+		(filepath.length !== prefix.length - 1 || !prefix.startsWith(filepath))
+	) {
+		return false;
+	}
+
+	if (suffix !== null && !filepath.endsWith(suffix)) {
+		// a path with a trailing slash can match a pattern without one
+		return (
+			filepath.charCodeAt(filepath.length - 1) === SLASH_CHAR_CODE &&
+			filepath.endsWith(suffix, filepath.length - 1)
+		);
+	}
+
+	return true;
+}
+
+/**
+ * Wrapper around minimatch that caches compiled patterns for
  * faster matching speed over multiple file path evaluations.
+ *
+ * Paths that can't match a pattern based on its literal text are rejected
+ * without calling minimatch. All other paths are matched with
+ * `Minimatch#match()`.
  * @param {string} filepath The file path to match.
  * @param {string} pattern The glob pattern to match against.
- * @param {MinimatchOptions} options The minimatch options to use.
+ * @param {boolean} flipNegate If true, uses minimatch's `flipNegate` option,
+ * 		so the result is true when the file path matches the pattern
+ * 		without its leading `!` characters.
  * @returns {boolean} True if the file path matches, false if not.
  */
-function doMatch(filepath, pattern, options = {}) {
-	let cache = minimatchCache;
+function doMatch(filepath, pattern, flipNegate = false) {
+	const cache = flipNegate ? negatedMinimatchCache : minimatchCache;
 
-	if (options.flipNegate) {
-		cache = negatedMinimatchCache;
-	}
+	let entry = cache.get(pattern);
 
-	let matcher = cache.get(pattern);
-
-	if (!matcher) {
-		matcher = new minimatch.Minimatch(
-			pattern,
-			Object.assign({}, MINIMATCH_OPTIONS, options),
+	if (entry === undefined) {
+		entry = createMatcherEntry(
+			new minimatch.Minimatch(
+				pattern,
+				flipNegate ? NEGATED_MINIMATCH_OPTIONS : MINIMATCH_OPTIONS,
+			),
 		);
-		cache.set(pattern, matcher);
+		cache.set(pattern, entry);
 	}
 
-	return matcher.match(filepath);
+	if (!mayMatch(entry, filepath)) {
+		return false;
+	}
+
+	return entry.matcher.match(filepath);
 }
 
 /**
@@ -52005,7 +52278,6 @@ function normalizePattern(pattern) {
  * Checks if a given pattern requires normalization.
  * @param {any} pattern The pattern to check.
  * @returns {boolean} True if the pattern needs normalization, false otherwise.
- *
  */
 function needsPatternNormalization(pattern) {
 	return (
@@ -52102,6 +52374,12 @@ async function normalize(
 	const allowFunctions = extraConfigTypes.includes("function");
 	const allowArrays = extraConfigTypes.includes("array");
 
+	/**
+	 * Recursively flattens items and resolves config functions into config objects.
+	 * @param {Array} array The array to traverse.
+	 * @returns {AsyncGenerator<Object, void, void>} Async generator yielding config objects.
+	 * @throws {TypeError} If functions or arrays are not allowed, or if a config function returns another function.
+	 */
 	async function* flatTraverse(array) {
 		for (let item of array) {
 			if (typeof item === "function") {
@@ -52166,6 +52444,12 @@ function normalizeSync(
 	const allowFunctions = extraConfigTypes.includes("function");
 	const allowArrays = extraConfigTypes.includes("array");
 
+	/**
+	 * Recursively flattens items and resolves config functions into config objects.
+	 * @param {Array} array The array to traverse.
+	 * @returns {Generator<Object, void, void>} Generator yielding config objects.
+	 * @throws {TypeError} If functions or arrays are not allowed, if a config function returns another function, or if it returns a promise.
+	 */
 	function* flatTraverse(array) {
 		for (let item of array) {
 			if (typeof item === "function") {
@@ -52207,6 +52491,111 @@ function normalizeSync(
 }
 
 /**
+ * Computes the posix relative path from a base path to a path outside of it.
+ * Both paths must already be normalized absolute paths without trailing
+ * slashes (though `to` may be the root `"/"`), `from` must not be the
+ * root, and `to` must not be equal to or inside of `from`. Under those
+ * conditions the result always starts with `".."`, which lets this skip the
+ * `resolve()` calls and general-case branches of `path.relative()`.
+ * @param {string} from The base path.
+ * @param {string} to The path outside of the base path.
+ * @returns {string} The relative path.
+ */
+function posixRelativeOutside(from, to) {
+	const fromLength = from.length;
+	const toLength = to.length;
+	const length = fromLength < toLength ? fromLength : toLength;
+
+	// index of the slash that ends the deepest common ancestor directory
+	let commonSlash = 0;
+	let i = 1;
+
+	for (; i < length; i++) {
+		const code = from.charCodeAt(i);
+
+		if (code !== to.charCodeAt(i)) {
+			break;
+		}
+
+		if (code === SLASH_CHAR_CODE) {
+			commonSlash = i;
+		}
+	}
+
+	// `to` is an ancestor of `from`, e.g. from "/a/b" to "/a"
+	if (i === toLength && from.charCodeAt(i) === SLASH_CHAR_CODE) {
+		commonSlash = i;
+	}
+
+	// one ".." for each segment of `from` after the common ancestor
+	let result = "..";
+
+	for (let j = commonSlash + 1; j < fromLength; j++) {
+		if (from.charCodeAt(j) === SLASH_CHAR_CODE) {
+			result += "/..";
+		}
+	}
+
+	return commonSlash + 1 < toLength
+		? `${result}/${to.slice(commonSlash + 1)}`
+		: result;
+}
+
+/**
+ * Fast path for computing a posix relative path when the given path is
+ * an already-normalized absolute path.
+ * @param {string} filePath The absolute path to convert.
+ * @param {string} basePath The absolute base path to compute the relative path against.
+ * @returns {string|undefined} The relative path, or `undefined` if the fast
+ * 		path cannot be used and the caller must fall back to full resolution.
+ */
+function fastPosixRelative(filePath, basePath) {
+	if (
+		filePath.charCodeAt(0) !== SLASH_CHAR_CODE ||
+		POSIX_UNSAFE_SEGMENT_REGEX.test(filePath)
+	) {
+		return undefined;
+	}
+
+	// a single trailing slash is dropped by path resolution
+	let end = filePath.length;
+	if (end > 1 && filePath.charCodeAt(end - 1) === SLASH_CHAR_CODE) {
+		end--;
+	}
+
+	if (basePath === "/") {
+		return filePath.slice(1, end);
+	}
+
+	const baseLength = basePath.length;
+
+	// base paths always start with a slash in posix mode
+	if (
+		basePath.charCodeAt(baseLength - 1) === SLASH_CHAR_CODE ||
+		POSIX_UNSAFE_SEGMENT_REGEX.test(basePath)
+	) {
+		return undefined;
+	}
+
+	// the common case: the path is inside the base path
+	if (filePath.startsWith(basePath)) {
+		if (end === baseLength) {
+			return "";
+		}
+
+		if (filePath.charCodeAt(baseLength) === SLASH_CHAR_CODE) {
+			return filePath.slice(baseLength + 1, end);
+		}
+	}
+
+	// the path is outside of the base path
+	return posixRelativeOutside(
+		basePath,
+		end === filePath.length ? filePath : filePath.slice(0, end),
+	);
+}
+
+/**
  * Converts a given path to a relative path with all separator characters replaced by forward slashes (`"/"`).
  * @param {string} fileOrDirPath The unprocessed path to convert.
  * @param {string} namespacedBasePath The namespaced base path of the directory to which the calculated path shall be relative.
@@ -52214,10 +52603,62 @@ function normalizeSync(
  * @returns {string} A relative path with all separator characters replaced by forward slashes.
  */
 function toRelativePath(fileOrDirPath, namespacedBasePath, path) {
+	if (path === posixPath__namespace) {
+		const fastResult = fastPosixRelative(fileOrDirPath, namespacedBasePath);
+
+		if (fastResult !== undefined) {
+			return fastResult;
+		}
+	}
+
 	const fullPath = path.resolve(namespacedBasePath, fileOrDirPath);
 	const namespacedFullPath = path.toNamespacedPath(fullPath);
 	const relativePath = path.relative(namespacedBasePath, namespacedFullPath);
 	return relativePath.replaceAll(path.SEPARATOR, "/");
+}
+
+/**
+ * Applies a list of ignore matchers to a file path, honoring negated
+ * patterns, starting from a previous ignore state.
+ * @param {FileMatcher[]} ignores The ignore matchers to apply.
+ * @param {string} filePath The unprocessed file path to pass to functions.
+ * @param {string} relativeFilePathToCheck The relative file path to match patterns against.
+ * @param {boolean} initialShouldIgnore The ignore state to start from.
+ * @returns {boolean} True if the path should be ignored and false if not.
+ */
+function matchesIgnores(
+	ignores,
+	filePath,
+	relativeFilePathToCheck,
+	initialShouldIgnore,
+) {
+	let shouldIgnore = initialShouldIgnore;
+
+	for (let i = 0; i < ignores.length; i++) {
+		const matcher = ignores[i];
+
+		if (!shouldIgnore) {
+			if (typeof matcher === "function") {
+				shouldIgnore = matcher(filePath);
+			} else if (matcher.charCodeAt(0) !== EXCLAMATION_POINT_CHAR_CODE) {
+				shouldIgnore = doMatch(relativeFilePathToCheck, matcher);
+			} else {
+				// don't check negated patterns because we're not ignored yet
+				shouldIgnore = false;
+			}
+			continue;
+		}
+
+		// only need to check negated patterns because we're ignored
+		if (
+			typeof matcher === "string" &&
+			matcher.charCodeAt(0) === EXCLAMATION_POINT_CHAR_CODE
+		) {
+			shouldIgnore = !doMatch(relativeFilePathToCheck, matcher, true);
+		}
+	}
+
+	return shouldIgnore;
 }
 
 /**
@@ -52241,11 +52682,27 @@ function shouldIgnorePath(
 ) {
 	let shouldIgnore = false;
 
+	// lazily computed absolute version of `relativeFilePath`
+	let fullFilePath = null;
+
 	for (const config of configs) {
 		let relativeFilePathToCheck = relativeFilePath;
 		if (config.basePath) {
+			if (fullFilePath === null) {
+				/*
+				 * `relativeFilePath` is always a normalized relative path with
+				 * forward slashes, so on posix systems it can simply be
+				 * appended to the base path. If the result contains any
+				 * unexpected segments, `toRelativePath()` normalizes it.
+				 */
+				fullFilePath =
+					path === posixPath__namespace
+						? `${basePath === "/" ? "" : basePath}/${relativeFilePath}`
+						: path.resolve(basePath, relativeFilePath);
+			}
+
 			relativeFilePathToCheck = toRelativePath(
-				path.resolve(basePath, relativeFilePath),
+				fullFilePath,
 				config.basePath,
 				path,
 			);
@@ -52261,87 +52718,179 @@ function shouldIgnorePath(
 				relativeFilePathToCheck += "/";
 			}
 		}
-		shouldIgnore = config.ignores.reduce((ignored, matcher) => {
-			if (!ignored) {
-				if (typeof matcher === "function") {
-					return matcher(filePath);
-				}
-
-				// don't check negated patterns because we're not ignored yet
-				if (!matcher.startsWith("!")) {
-					return doMatch(relativeFilePathToCheck, matcher);
-				}
-
-				// otherwise we're still not ignored
-				return false;
-			}
-
-			// only need to check negated patterns because we're ignored
-			if (typeof matcher === "string" && matcher.startsWith("!")) {
-				return !doMatch(relativeFilePathToCheck, matcher, {
-					flipNegate: true,
-				});
-			}
-
-			return ignored;
-		}, shouldIgnore);
+		shouldIgnore = matchesIgnores(
+			config.ignores,
+			filePath,
+			relativeFilePathToCheck,
+			shouldIgnore,
+		);
 	}
 
 	return shouldIgnore;
 }
 
 /**
- * Determines if a given file path is matched by a config. If the config
- * has no `files` field, then it matches; otherwise, if a `files` field
- * is present then we match the globs in `files` and exclude any globs in
- * `ignores`.
+ * Matches a single file matcher against the provided file path.
+ * @param {string} filePath The unprocessed file path to pass to functions.
+ * @param {string} relativeFilePath The relative file path to match string patterns against.
+ * @param {FileMatcher} pattern The matcher pattern or function.
+ * @returns {boolean} True if the string pattern matches `relativeFilePath` or the matcher function returns true for `filePath`, false otherwise.
+ * @throws {TypeError} If the matcher is not a string or function.
+ */
+function matchFilePattern(filePath, relativeFilePath, pattern) {
+	if (isString(pattern)) {
+		return doMatch(relativeFilePath, pattern);
+	}
+
+	if (typeof pattern === "function") {
+		return pattern(filePath);
+	}
+
+	throw new TypeError(`Unexpected matcher type ${pattern}.`);
+}
+
+/**
+ * Determines if a given file path is matched by the given `files` patterns,
+ * excluding any matches from `ignores`.
  * @param {string} filePath The unprocessed file path to check.
  * @param {string} relativeFilePath The path of the file to check relative to the base path,
  * 		using forward slash (`"/"`) as a separator.
- * @param {ConfigObject & { files: FilesMatcher[] }} config The config object to check.
- * @returns {boolean} True if the file path is matched by the config,
+ * @param {FilesMatcher[]} files The `files` patterns to match against.
+ * @param {FileMatcher[]|undefined} ignores The `ignores` patterns to exclude, if any.
+ * @returns {boolean} True if the file path is matched by the patterns,
  *      false if not.
  */
-function pathMatches(filePath, relativeFilePath, config) {
-	// match both strings and functions
-	function match(pattern) {
-		if (isString(pattern)) {
-			return doMatch(relativeFilePath, pattern);
-		}
+function pathMatchesFiles(filePath, relativeFilePath, files, ignores) {
+	// check for all matches to files
+	let filePathMatchesPattern = false;
 
-		if (typeof pattern === "function") {
-			return pattern(filePath);
-		}
+	for (let i = 0; i < files.length; i++) {
+		const pattern = files[i];
 
-		throw new TypeError(`Unexpected matcher type ${pattern}.`);
+		if (Array.isArray(pattern)) {
+			let matchesAll = true;
+
+			for (let j = 0; j < pattern.length; j++) {
+				if (!matchFilePattern(filePath, relativeFilePath, pattern[j])) {
+					matchesAll = false;
+					break;
+				}
+			}
+
+			if (matchesAll) {
+				filePathMatchesPattern = true;
+				break;
+			}
+		} else if (matchFilePattern(filePath, relativeFilePath, pattern)) {
+			filePathMatchesPattern = true;
+			break;
+		}
 	}
 
-	// check for all matches to config.files
-	let filePathMatchesPattern = config.files.some(pattern => {
-		if (Array.isArray(pattern)) {
-			return pattern.every(match);
-		}
-
-		return match(pattern);
-	});
-
 	/*
-	 * If the file path matches the config.files patterns, then check to see
-	 * if there are any files to ignore.
+	 * If the file path matches the files patterns, then check to see
+	 * if there are any files to ignore. `relativeFilePath` is already
+	 * relative to any config `basePath`, so ignores are matched directly.
 	 */
-	if (filePathMatchesPattern && config.ignores) {
-		/*
-		 * Pass config object without `basePath`, because `relativeFilePath` is already
-		 * calculated as relative to it.
-		 */
-		filePathMatchesPattern = !shouldIgnorePath(
-			[{ ignores: config.ignores }],
+	if (filePathMatchesPattern && ignores) {
+		filePathMatchesPattern = !matchesIgnores(
+			ignores,
 			filePath,
 			relativeFilePath,
+			false,
 		);
 	}
 
 	return filePathMatchesPattern;
+}
+
+/**
+ * Calculates derived information about a config object.
+ * @param {Object} config The config object to calculate metadata for.
+ * @returns {ConfigMetadata} The metadata for the config object.
+ */
+function calculateConfigMetadata(config) {
+	const metadata = {
+		isGlobalIgnores: false,
+		universalFiles: null,
+		nonUniversalFiles: null,
+	};
+
+	if (config.files) {
+		/*
+		 * If a config has a files pattern * or patterns ending in /** or /*,
+		 * and the filePath only matches those patterns, then the config is only
+		 * applied if there is another config where the filePath matches
+		 * a file with a specific extensions such as *.js.
+		 */
+		const universalFiles = [];
+		const nonUniversalFiles = [];
+
+		for (const element of config.files) {
+			if (Array.isArray(element)) {
+				/*
+				 * filePath matches an element that is an array only if it matches
+				 * all patterns in it (AND operation). Therefore, if there is at least
+				 * one non-universal pattern in the array, and filePath matches the array,
+				 * then we know for sure that filePath matches at least one non-universal
+				 * pattern, so we can consider the entire array to be non-universal.
+				 * In other words, all patterns in the array need to be universal
+				 * for it to be considered universal.
+				 */
+				if (
+					element.every(pattern =>
+						UNIVERSAL_PATTERN_REGEX.test(pattern),
+					)
+				) {
+					universalFiles.push(element);
+				} else {
+					nonUniversalFiles.push(element);
+				}
+			} else if (UNIVERSAL_PATTERN_REGEX.test(element)) {
+				universalFiles.push(element);
+			} else {
+				nonUniversalFiles.push(element);
+			}
+		}
+
+		metadata.universalFiles = universalFiles;
+		metadata.nonUniversalFiles = nonUniversalFiles;
+	} else if (config.ignores) {
+		/*
+		 * We only count ignores as global if there are no other keys in the
+		 * object aside from meta fields. In this case, the config acts like
+		 * a globally ignored pattern. If there are additional keys, then
+		 * ignores act like exclusions.
+		 */
+		let nonMetaKeyCount = 0;
+
+		for (const key of Object.keys(config)) {
+			if (!META_FIELDS.has(key)) {
+				nonMetaKeyCount++;
+			}
+		}
+
+		metadata.isGlobalIgnores = nonMetaKeyCount === 1;
+	}
+
+	return metadata;
+}
+
+/**
+ * Retrieves cached metadata for a config object, calculating it first
+ * if not already cached.
+ * @param {Object} config The config object to get metadata for.
+ * @returns {ConfigMetadata} The metadata for the config object.
+ */
+function getConfigMetadata(config) {
+	let metadata = configMetadataCache.get(config);
+
+	if (metadata === undefined) {
+		metadata = calculateConfigMetadata(config);
+		configMetadataCache.set(config, metadata);
+	}
+
+	return metadata;
 }
 
 /**
@@ -52466,7 +53015,6 @@ class ConfigArray extends Array {
 
 		/**
 		 * Tracks if the array has been normalized.
-		 * @property isNormalized
 		 * @type {boolean}
 		 * @private
 		 */
@@ -52474,7 +53022,6 @@ class ConfigArray extends Array {
 
 		/**
 		 * The schema used for validating and merging configs.
-		 * @property schema
 		 * @type {ObjectSchemaInstance}
 		 * @private
 		 */
@@ -52489,7 +53036,6 @@ class ConfigArray extends Array {
 		/**
 		 * The path of the config file that this array was loaded from.
 		 * This is used to calculate filename matches.
-		 * @property basePath
 		 * @type {string}
 		 */
 		this.basePath = basePath;
@@ -52505,7 +53051,6 @@ class ConfigArray extends Array {
 
 		/**
 		 * A cache to store calculated configs for faster repeat lookup.
-		 * @property configCache
 		 * @type {Map<string, Object>}
 		 * @private
 		 */
@@ -52609,11 +53154,7 @@ class ConfigArray extends Array {
 			 * In this case, it acts like a globally ignored pattern. If there
 			 * are additional keys, then ignores act like exclusions.
 			 */
-			if (
-				config.ignores &&
-				Object.keys(config).filter(key => !META_FIELDS.has(key))
-					.length === 1
-			) {
+			if (config.ignores && getConfigMetadata(config).isGlobalIgnores) {
 				result.push(config);
 			}
 		}
@@ -52738,8 +53279,10 @@ class ConfigArray extends Array {
 		const cache = this[ConfigArraySymbol.configCache];
 
 		// first check the cache for a filename match to avoid duplicate work
-		if (cache.has(filePath)) {
-			return cache.get(filePath);
+		const cachedConfigWithStatus = cache.get(filePath);
+
+		if (cachedConfigWithStatus) {
+			return cachedConfigWithStatus;
 		}
 
 		// check to see if the file is outside the base path
@@ -52751,7 +53294,7 @@ class ConfigArray extends Array {
 		);
 
 		if (EXTERNAL_PATH_REGEX.test(relativeToBaseFilePath)) {
-			debug(`No config for file ${filePath} outside of base path`);
+			debug("No config for file %s outside of base path", filePath);
 
 			// cache and return result
 			cache.set(filePath, CONFIG_WITH_STATUS_EXTERNAL);
@@ -52762,7 +53305,7 @@ class ConfigArray extends Array {
 
 		// check if this should be ignored due to its directory
 		if (this.isDirectoryIgnored(this.#path.dirname(filePath))) {
-			debug(`Ignoring ${filePath} based on directory pattern`);
+			debug("Ignoring %s based on directory pattern", filePath);
 
 			// cache and return result
 			cache.set(filePath, CONFIG_WITH_STATUS_IGNORED);
@@ -52775,7 +53318,7 @@ class ConfigArray extends Array {
 				path: this.#path,
 			})
 		) {
-			debug(`Ignoring ${filePath} based on file pattern`);
+			debug("Ignoring %s based on file pattern", filePath);
 
 			// cache and return result
 			cache.set(filePath, CONFIG_WITH_STATUS_IGNORED);
@@ -52786,103 +53329,94 @@ class ConfigArray extends Array {
 
 		const matchingConfigIndices = [];
 		let matchFound = false;
-		const universalPattern = /^\*$|^!|\/\*{1,2}$/u;
 
-		this.forEach((config, index) => {
-			const relativeFilePath = config.basePath
-				? toRelativePath(
-						this.#path.resolve(this.#namespacedBasePath, filePath),
-						config.basePath,
-						this.#path,
-					)
-				: relativeToBaseFilePath;
+		// lazily computed absolute version of `filePath`
+		let fullFilePath = null;
 
-			if (config.basePath && EXTERNAL_PATH_REGEX.test(relativeFilePath)) {
-				debug(
-					`Skipped config found for ${filePath} (based on config's base path: ${config.basePath}`,
+		for (let index = 0; index < this.length; index++) {
+			const config = this[index];
+			let relativeFilePath = relativeToBaseFilePath;
+
+			if (config.basePath) {
+				if (fullFilePath === null) {
+					/*
+					 * `relativeToBaseFilePath` is always a normalized relative
+					 * path with forward slashes, so on posix systems it can
+					 * simply be appended to the base path. If the result
+					 * contains any unexpected segments, `toRelativePath()`
+					 * normalizes it.
+					 */
+					fullFilePath =
+						this.#path === posixPath__namespace
+							? `${this.#namespacedBasePath === "/" ? "" : this.#namespacedBasePath}/${relativeToBaseFilePath}`
+							: this.#path.resolve(
+									this.#namespacedBasePath,
+									filePath,
+								);
+				}
+
+				relativeFilePath = toRelativePath(
+					fullFilePath,
+					config.basePath,
+					this.#path,
 				);
-				return;
+
+				if (EXTERNAL_PATH_REGEX.test(relativeFilePath)) {
+					debug(
+						"Skipped config found for %s (based on config's base path: %s)",
+						filePath,
+						config.basePath,
+					);
+					continue;
+				}
 			}
 
 			if (!config.files) {
 				if (!config.ignores) {
-					debug(`Universal config found for ${filePath}`);
+					debug("Universal config found for %s", filePath);
 					matchingConfigIndices.push(index);
-					return;
+					continue;
 				}
 
-				if (
-					Object.keys(config).filter(key => !META_FIELDS.has(key))
-						.length === 1
-				) {
+				if (getConfigMetadata(config).isGlobalIgnores) {
 					debug(
-						`Skipped config found for ${filePath} (global ignores)`,
+						"Skipped config found for %s (global ignores)",
+						filePath,
 					);
-					return;
+					continue;
 				}
 
 				/*
-				 * Pass config object without `basePath`, because `relativeFilePath` is already
-				 * calculated as relative to it.
+				 * `relativeFilePath` is already calculated as relative to the
+				 * config's `basePath`, so ignores are matched directly.
 				 */
 				if (
-					shouldIgnorePath(
-						[{ ignores: config.ignores }],
+					matchesIgnores(
+						config.ignores,
 						filePath,
 						relativeFilePath,
+						false,
 					)
 				) {
 					debug(
-						`Skipped config found for ${filePath} (based on ignores: ${config.ignores})`,
+						"Skipped config found for %s (based on ignores: %s)",
+						filePath,
+						config.ignores,
 					);
-					return;
+					continue;
 				}
 
 				debug(
-					`Matching config found for ${filePath} (based on ignores: ${config.ignores})`,
+					"Matching config found for %s (based on ignores: %s)",
+					filePath,
+					config.ignores,
 				);
 				matchingConfigIndices.push(index);
-				return;
+				continue;
 			}
 
-			/*
-			 * If a config has a files pattern * or patterns ending in /** or /*,
-			 * and the filePath only matches those patterns, then the config is only
-			 * applied if there is another config where the filePath matches
-			 * a file with a specific extensions such as *.js.
-			 */
-
-			const nonUniversalFiles = [];
-			const universalFiles = config.files.filter(element => {
-				if (Array.isArray(element)) {
-					/*
-					 * filePath matches an element that is an array only if it matches
-					 * all patterns in it (AND operation). Therefore, if there is at least
-					 * one non-universal pattern in the array, and filePath matches the array,
-					 * then we know for sure that filePath matches at least one non-universal
-					 * pattern, so we can consider the entire array to be non-universal.
-					 * In other words, all patterns in the array need to be universal
-					 * for it to be considered universal.
-					 */
-					if (
-						element.every(pattern => universalPattern.test(pattern))
-					) {
-						return true;
-					}
-
-					nonUniversalFiles.push(element);
-					return false;
-				}
-
-				// element is a string
-
-				if (universalPattern.test(element)) {
-					return true;
-				}
-
-				nonUniversalFiles.push(element);
-				return false;
-			});
+			const { universalFiles, nonUniversalFiles } =
+				getConfigMetadata(config);
 
 			// universal patterns were found so we need to check the config twice
 			if (universalFiles.length) {
@@ -52891,45 +53425,55 @@ class ConfigArray extends Array {
 				// check that the config matches without the non-universal files first
 				if (
 					nonUniversalFiles.length &&
-					pathMatches(filePath, relativeFilePath, {
-						files: nonUniversalFiles,
-						ignores: config.ignores,
-					})
+					pathMatchesFiles(
+						filePath,
+						relativeFilePath,
+						nonUniversalFiles,
+						config.ignores,
+					)
 				) {
-					debug(`Matching config found for ${filePath}`);
+					debug("Matching config found for %s", filePath);
 					matchingConfigIndices.push(index);
 					matchFound = true;
-					return;
+					continue;
 				}
 
 				// if there wasn't a match then check if it matches with universal files
 				if (
-					universalFiles.length &&
-					pathMatches(filePath, relativeFilePath, {
-						files: universalFiles,
-						ignores: config.ignores,
-					})
+					pathMatchesFiles(
+						filePath,
+						relativeFilePath,
+						universalFiles,
+						config.ignores,
+					)
 				) {
-					debug(`Matching config found for ${filePath}`);
+					debug("Matching config found for %s", filePath);
 					matchingConfigIndices.push(index);
-					return;
+					continue;
 				}
 
-				// if we make here, then there was no match
-				return;
+				// if we make it here, then there was no match
+				continue;
 			}
 
 			// the normal case
-			if (pathMatches(filePath, relativeFilePath, config)) {
-				debug(`Matching config found for ${filePath}`);
+			if (
+				pathMatchesFiles(
+					filePath,
+					relativeFilePath,
+					config.files,
+					config.ignores,
+				)
+			) {
+				debug("Matching config found for %s", filePath);
 				matchingConfigIndices.push(index);
 				matchFound = true;
 			}
-		});
+		}
 
 		// if matching both files and ignores, there will be no config to create
 		if (!matchFound) {
-			debug(`No matching configs found for ${filePath}`);
+			debug("No matching configs found for %s", filePath);
 
 			// cache and return result
 			cache.set(filePath, CONFIG_WITH_STATUS_UNCONFIGURED);
@@ -52949,17 +53493,25 @@ class ConfigArray extends Array {
 
 		// otherwise construct the config
 
-		// eslint-disable-next-line array-callback-return, consistent-return -- rethrowConfigError always throws an error
-		let finalConfig = matchingConfigIndices.reduce((result, index) => {
-			try {
-				return this[ConfigArraySymbol.schema].merge(
-					result,
-					this[index],
-				);
-			} catch (validationError) {
-				rethrowConfigError(this[index], index, validationError);
-			}
-		}, {});
+		const schema = this[ConfigArraySymbol.schema];
+		let finalConfig;
+
+		try {
+			finalConfig = schema.merge(
+				{},
+				...matchingConfigIndices.map(index => this[index]),
+			);
+		} catch {
+			// merge one at a time to find the config object that caused the error
+			// eslint-disable-next-line array-callback-return, consistent-return -- rethrowConfigError always throws an error
+			finalConfig = matchingConfigIndices.reduce((result, index) => {
+				try {
+					return schema.merge(result, this[index]);
+				} catch (validationError) {
+					rethrowConfigError(this[index], index, validationError);
+				}
+			}, {});
+		}
 
 		finalConfig = this[ConfigArraySymbol.finalizeConfig](finalConfig);
 
@@ -53051,6 +53603,8 @@ class ConfigArray extends Array {
 		}
 
 		const directoryParts = relativeDirectoryPath.split("/");
+		const partCount = directoryParts.length;
+		let partIndex = 0;
 		let relativeDirectoryToCheck = "";
 		let result;
 
@@ -53064,20 +53618,24 @@ class ConfigArray extends Array {
 		 * have to recalculate everything for every call.
 		 */
 		do {
-			relativeDirectoryToCheck += `${directoryParts.shift()}/`;
+			relativeDirectoryToCheck += `${directoryParts[partIndex++]}/`;
 
-			result = shouldIgnorePath(
-				this.ignores,
-				this.#path.join(this.basePath, relativeDirectoryToCheck),
-				relativeDirectoryToCheck,
-				{
-					basePath: this.#namespacedBasePath,
-					path: this.#path,
-				},
-			);
+			result = cache.get(relativeDirectoryToCheck);
 
-			cache.set(relativeDirectoryToCheck, result);
-		} while (!result && directoryParts.length);
+			if (result === undefined) {
+				result = shouldIgnorePath(
+					this.ignores,
+					this.#path.join(this.basePath, relativeDirectoryToCheck),
+					relativeDirectoryToCheck,
+					{
+						basePath: this.#namespacedBasePath,
+						path: this.#path,
+					},
+				);
+
+				cache.set(relativeDirectoryToCheck, result);
+			}
+		} while (!result && partIndex < partCount);
 
 		// also cache the result for the requested path
 		cache.set(relativeDirectoryPath, result);
@@ -53095,14 +53653,14 @@ exports.ConfigArraySymbol = ConfigArraySymbol;
 
 
 /***/ }),
-/* 780 */
+/* 781 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
 // @ts-nocheck
 
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 function assertPath(path) {
   if (typeof path !== "string") {
@@ -53110,7 +53668,7 @@ function assertPath(path) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function stripSuffix(name, suffix) {
   if (suffix.length >= name.length) {
@@ -53148,7 +53706,7 @@ function assertArgs$1(path, suffix) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArg$3(url) {
   url = url instanceof URL ? url : new URL(url);
@@ -53158,7 +53716,7 @@ function assertArg$3(url) {
   return url;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Converts a file URL to a path string.
@@ -53178,7 +53736,7 @@ function assertArg$3(url) {
   return decodeURIComponent(url.pathname.replace(/%(?![0-9A-Fa-f]{2})/g, "%25"));
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -53197,7 +53755,7 @@ function stripTrailingSeparators(segment, isSep) {
   return segment.slice(0, end);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -53206,7 +53764,7 @@ function stripTrailingSeparators(segment, isSep) {
 const CHAR_DOT = 46; /* . */ 
 const CHAR_FORWARD_SLASH = 47; /* / */
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -53214,7 +53772,7 @@ function isPosixPathSeparator(code) {
   return code === CHAR_FORWARD_SLASH;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the last portion of a `path`.
@@ -53234,6 +53792,9 @@ function isPosixPathSeparator(code) {
  *
  * @example Working with URLs
  *
+ * Only `URL` instances with the `file:` protocol are accepted. To process a
+ * non-`file:` URL, pass it as a string or pass its `pathname` property.
+ *
  * Note: This function doesn't automatically strip hash and query parts from
  * URLs. If your URL contains a hash or query, remove them before passing the
  * URL to the function. This can be done by passing the URL to `new URL(url)`,
@@ -53247,11 +53808,13 @@ function isPosixPathSeparator(code) {
  * assertEquals(basename("https://deno.land/std/path/mod.ts", ".ts"), "mod");
  * assertEquals(basename("https://deno.land/std/path/mod.ts?a=b"), "mod.ts?a=b");
  * assertEquals(basename("https://deno.land/std/path/mod.ts#header"), "mod.ts#header");
+ * assertEquals(basename(new URL("https://deno.land/std/path/mod.ts").pathname), "mod.ts");
  * ```
  *
  * @param path The path to extract the name from.
  * @param suffix The suffix to remove from extracted name.
  * @returns The extracted name.
+ * @throws {TypeError} If `path` is a `URL` instance whose protocol is not `file:`.
  */ function basename(path, suffix = "") {
   if (path instanceof URL) {
     path = fromFileUrl(path);
@@ -53262,7 +53825,7 @@ function isPosixPathSeparator(code) {
   return suffix ? stripSuffix(strippedSegment, suffix) : strippedSegment;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * The character used to separate entries in the PATH environment variable.
@@ -53272,16 +53835,17 @@ function isPosixPathSeparator(code) {
  */ const SEPARATOR = "/";
 /**
  * A regular expression that matches one or more path separators.
- */ const SEPARATOR_PATTERN = /\/+/;
+ */ // deno-lint-ignore deno-style-guide/naming-convention
+const SEPARATOR_PATTERN = /\/+/;
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArg$2(path) {
   assertPath(path);
   if (path.length === 0) return ".";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the directory path of a `path`.
@@ -53299,6 +53863,9 @@ function assertArg$2(path) {
  *
  * @example Working with URLs
  *
+ * Only `URL` instances with the `file:` protocol are accepted. To process a
+ * non-`file:` URL, pass it as a string or pass its `pathname` property.
+ *
  * ```ts
  * import { dirname } from "@std/path/posix/dirname";
  * import { assertEquals } from "@std/assert";
@@ -53306,10 +53873,12 @@ function assertArg$2(path) {
  * assertEquals(dirname("https://deno.land/std/path/mod.ts"), "https://deno.land/std/path");
  * assertEquals(dirname("https://deno.land/std/path/mod.ts?a=b"), "https://deno.land/std/path");
  * assertEquals(dirname("https://deno.land/std/path/mod.ts#header"), "https://deno.land/std/path");
+ * assertEquals(dirname(new URL("https://deno.land/std/path/mod.ts").pathname), "/std/path");
  * ```
  *
  * @param path The path to get the directory from.
  * @returns The directory path.
+ * @throws {TypeError} If `path` is a `URL` instance whose protocol is not `file:`.
  */ function dirname(path) {
   if (path instanceof URL) {
     path = fromFileUrl(path);
@@ -53340,7 +53909,7 @@ function assertArg$2(path) {
   return stripTrailingSeparators(path.slice(0, end), isPosixPathSeparator);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the extension of the `path` with leading period.
@@ -53360,6 +53929,9 @@ function assertArg$2(path) {
  *
  * @example Working with URLs
  *
+ * Only `URL` instances with the `file:` protocol are accepted. To process a
+ * non-`file:` URL, pass it as a string or pass its `pathname` property.
+ *
  * Note: This function doesn't automatically strip hash and query parts from
  * URLs. If your URL contains a hash or query, remove them before passing the
  * URL to the function. This can be done by passing the URL to `new URL(url)`,
@@ -53372,10 +53944,12 @@ function assertArg$2(path) {
  * assertEquals(extname("https://deno.land/std/path/mod.ts"), ".ts");
  * assertEquals(extname("https://deno.land/std/path/mod.ts?a=b"), ".ts?a=b");
  * assertEquals(extname("https://deno.land/std/path/mod.ts#header"), ".ts#header");
+ * assertEquals(extname(new URL("https://deno.land/std/path/mod.ts").pathname), ".ts");
  * ```
  *
  * @param path The path to get the extension from.
  * @returns The extension (ex. for `file.ts` returns `.ts`).
+ * @throws {TypeError} If `path` is a `URL` instance whose protocol is not `file:`.
  */ function extname(path) {
   if (path instanceof URL) {
     path = fromFileUrl(path);
@@ -53423,7 +53997,7 @@ function assertArg$2(path) {
   return path.slice(startDot, end);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function _format(sep, pathObject) {
   const dir = pathObject.dir || pathObject.root;
@@ -53439,7 +54013,7 @@ function assertArg$1(pathObject) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Generate a path from `ParsedPath` object.
@@ -53466,7 +54040,7 @@ function assertArg$1(pathObject) {
   return _format("/", pathObject);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Verifies whether provided path is absolute.
@@ -53487,14 +54061,14 @@ function assertArg$1(pathObject) {
   return path.length > 0 && isPosixPathSeparator(path.charCodeAt(0));
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArg(path) {
   assertPath(path);
   if (path.length === 0) return ".";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -53553,7 +54127,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return res;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Normalize the `path`, resolving `'..'` and `'.'` segments.
@@ -53604,7 +54178,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return path;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Join all given a sequence of `paths`,then normalizes the resulting path.
@@ -53648,7 +54222,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return joined === "" ? "." : normalize(joined);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return a `ParsedPath` object of the `path`.
@@ -53752,7 +54326,18 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return ret;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
+function cwd(errorMessage) {
+  // deno-lint-ignore no-explicit-any
+  const global = globalThis;
+  const getCwd = global.process?.cwd ?? global.Deno?.cwd;
+  if (typeof getCwd !== "function") {
+    throw new TypeError(errorMessage);
+  }
+  return getCwd();
+}
+
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Resolves path segments into a `path`.
@@ -53775,12 +54360,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
     let path;
     if (i >= 0) path = pathSegments[i];
     else {
-      // deno-lint-ignore no-explicit-any
-      const { Deno } = globalThis;
-      if (typeof Deno?.cwd !== "function") {
-        throw new TypeError("Resolved a relative path without a current working directory (CWD)");
-      }
-      path = Deno.cwd();
+      path = cwd("Resolved a relative path without a current working directory (CWD)");
     }
     assertPath(path);
     // Skip empty entries
@@ -53791,7 +54371,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
     resolvedAbsolute = isPosixPathSeparator(path.charCodeAt(0));
   }
   // At this point the path should be resolved to a full absolute path, but
-  // handle relative paths to be safe (might happen when Deno.cwd() fails)
+  // handle relative paths to be safe (might happen when cwd() fails)
   // Normalize the path
   resolvedPath = normalizeString(resolvedPath, !resolvedAbsolute, "/", isPosixPathSeparator);
   if (resolvedAbsolute) {
@@ -53801,7 +54381,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   else return ".";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArgs(from, to) {
   assertPath(from);
@@ -53809,7 +54389,7 @@ function assertArgs(from, to) {
   if (from === to) return "";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the relative path from `from` to `to` based on current working directory.
@@ -53900,7 +54480,7 @@ function assertArgs(from, to) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 const WHITESPACE_ENCODINGS = {
   "\u0009": "%09",
@@ -53916,7 +54496,7 @@ function encodeWhitespace(string) {
   });
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Converts a path string to a file URL.
@@ -53928,6 +54508,7 @@ function encodeWhitespace(string) {
  *
  * assertEquals(toFileUrl("/home/foo"), new URL("file:///home/foo"));
  * assertEquals(toFileUrl("/home/foo bar"), new URL("file:///home/foo%20bar"));
+ * assertEquals(toFileUrl("//foo/bar"), new URL("file:///foo/bar"));
  * ```
  *
  * @param path The path to convert.
@@ -53937,11 +54518,11 @@ function encodeWhitespace(string) {
     throw new TypeError(`Path must be absolute: received "${path}"`);
   }
   const url = new URL("file:///");
-  url.pathname = encodeWhitespace(path.replace(/%/g, "%25").replace(/\\/g, "%5C"));
+  url.pathname = encodeWhitespace(path.replace(/^\/+/, "/").replace(/%/g, "%25").replace(/\\/g, "%5C"));
   return url;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Converts a path to a namespaced path. This function returns the path as is on posix.
@@ -53961,7 +54542,7 @@ function encodeWhitespace(string) {
   return path;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function common$1(paths, sep) {
   const [first = "", ...remaining] = paths;
@@ -53985,7 +54566,7 @@ function common$1(paths, sep) {
   return parts.slice(0, endOfPrefix).join(sep) + append;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /** Determines the common path from a set of paths for POSIX systems.
  *
@@ -54007,7 +54588,7 @@ function common$1(paths, sep) {
   return common$1(paths, SEPARATOR);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Options for {@linkcode globToRegExp}, {@linkcode joinGlobs},
@@ -54220,7 +54801,7 @@ caseInsensitive = false } = {}) {
   return new RegExp(regExpString, caseInsensitive ? "i" : "");
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 const constants = {
   sep: "/+",
@@ -54303,7 +54884,7 @@ const constants = {
   return _globToRegExp(constants, glob, options);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Test whether the given string is a glob.
@@ -54348,7 +54929,7 @@ const constants = {
   return false;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Like normalize(), but doesn't collapse "**\/.." when `globstar` is true.
@@ -54378,7 +54959,7 @@ const constants = {
   return normalize(glob.replace(badParentPattern, "\0")).replace(/\0/g, "..");
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Like join(), but doesn't collapse "**\/.." when `globstar` is true.
@@ -54438,14 +55019,14 @@ exports.toNamespacedPath = toNamespacedPath;
 
 
 /***/ }),
-/* 781 */
+/* 782 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
 // @ts-nocheck
 
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 function assertPath(path) {
   if (typeof path !== "string") {
@@ -54453,7 +55034,7 @@ function assertPath(path) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function stripSuffix(name, suffix) {
   if (suffix.length >= name.length) {
@@ -54491,7 +55072,7 @@ function assertArgs$1(path, suffix) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -54507,7 +55088,7 @@ const CHAR_BACKWARD_SLASH = 92; /* \ */
 const CHAR_COLON = 58; /* : */ 
 const CHAR_QUESTION_MARK = 63; /* ? */
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -54526,7 +55107,7 @@ function stripTrailingSeparators(segment, isSep) {
   return segment.slice(0, end);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -54540,7 +55121,7 @@ function isWindowsDeviceRoot(code) {
   return code >= CHAR_LOWERCASE_A && code <= CHAR_LOWERCASE_Z || code >= CHAR_UPPERCASE_A && code <= CHAR_UPPERCASE_Z;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArg$3(url) {
   url = url instanceof URL ? url : new URL(url);
@@ -54550,7 +55131,7 @@ function assertArg$3(url) {
   return url;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Converts a file URL to a path string.
@@ -54579,7 +55160,7 @@ function assertArg$3(url) {
   return path;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the last portion of a `path`.
@@ -54600,6 +55181,7 @@ function assertArg$3(url) {
  * @param path The path to extract the name from.
  * @param suffix The suffix to remove from extracted name.
  * @returns The extracted name.
+ * @throws {TypeError} If `path` is a `URL` instance whose protocol is not `file:`.
  */ function basename(path, suffix = "") {
   if (path instanceof URL) {
     path = fromFileUrl(path);
@@ -54620,7 +55202,7 @@ function assertArg$3(url) {
   return suffix ? stripSuffix(strippedSegment, suffix) : strippedSegment;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * The character used to separate entries in the PATH environment variable.
@@ -54630,16 +55212,17 @@ function assertArg$3(url) {
  */ const SEPARATOR = "\\";
 /**
  * A regular expression that matches one or more path separators.
- */ const SEPARATOR_PATTERN = /[\\/]+/;
+ */ // deno-lint-ignore deno-style-guide/naming-convention
+const SEPARATOR_PATTERN = /[\\/]+/;
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArg$2(path) {
   assertPath(path);
   if (path.length === 0) return ".";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the directory path of a `path`.
@@ -54655,6 +55238,7 @@ function assertArg$2(path) {
  *
  * @param path The path to get the directory from.
  * @returns The directory path.
+ * @throws {TypeError} If `path` is a `URL` instance whose protocol is not `file:`.
  */ function dirname(path) {
   if (path instanceof URL) {
     path = fromFileUrl(path);
@@ -54738,7 +55322,7 @@ function assertArg$2(path) {
   return stripTrailingSeparators(path.slice(0, end), isPosixPathSeparator);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the extension of the `path` with leading period.
@@ -54754,6 +55338,7 @@ function assertArg$2(path) {
  *
  * @param path The path to get the extension from.
  * @returns The extension of the `path`.
+ * @throws {TypeError} If `path` is a `URL` instance whose protocol is not `file:`.
  */ function extname(path) {
   if (path instanceof URL) {
     path = fromFileUrl(path);
@@ -54808,7 +55393,7 @@ function assertArg$2(path) {
   return path.slice(startDot, end);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function _format(sep, pathObject) {
   const dir = pathObject.dir || pathObject.root;
@@ -54824,7 +55409,7 @@ function assertArg$1(pathObject) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Generate a path from `ParsedPath` object.
@@ -54851,7 +55436,7 @@ function assertArg$1(pathObject) {
   return _format("\\", pathObject);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Verifies whether provided path is absolute.
@@ -54883,14 +55468,14 @@ function assertArg$1(pathObject) {
   return false;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArg(path) {
   assertPath(path);
   if (path.length === 0) return ".";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // Copyright the Browserify authors. MIT License.
 // Ported from https://github.com/browserify/path-browserify/
 // This module is browser compatible.
@@ -54949,7 +55534,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return res;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Normalize the `path`, resolving `'..'` and `'.'` segments.
@@ -55065,7 +55650,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return device + tail;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Join all given a sequence of `paths`,then normalizes the resulting path.
@@ -55137,7 +55722,7 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return normalize(joined);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return a `ParsedPath` object of the `path`.
@@ -55298,7 +55883,18 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   return ret;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
+function cwd(errorMessage) {
+  // deno-lint-ignore no-explicit-any
+  const global = globalThis;
+  const getCwd = global.process?.cwd ?? global.Deno?.cwd;
+  if (typeof getCwd !== "function") {
+    throw new TypeError(errorMessage);
+  }
+  return getCwd();
+}
+
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Resolves path segments into a `path`.
@@ -55320,20 +55916,12 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
   let resolvedAbsolute = false;
   for(let i = pathSegments.length - 1; i >= -1; i--){
     let path;
-    // deno-lint-ignore no-explicit-any
-    const { Deno } = globalThis;
     if (i >= 0) {
       path = pathSegments[i];
     } else if (!resolvedDevice) {
-      if (typeof Deno?.cwd !== "function") {
-        throw new TypeError("Resolved a drive-letter-less path without a current working directory (CWD)");
-      }
-      path = Deno.cwd();
+      path = cwd("Resolved a drive-letter-less path without a current working directory (CWD)");
     } else {
-      if (typeof Deno?.env?.get !== "function" || typeof Deno?.cwd !== "function") {
-        throw new TypeError("Resolved a relative path without a current working directory (CWD)");
-      }
-      path = Deno.cwd();
+      path = cwd("Resolved a relative path without a current working directory (CWD)");
       // Verify that a cwd was found and that it actually points
       // to our drive. If not, default to the drive's root.
       if (path === undefined || path.slice(0, 3).toLowerCase() !== `${resolvedDevice.toLowerCase()}\\`) {
@@ -55425,14 +56013,13 @@ function normalizeString(path, allowAboveRoot, separator, isPathSeparator) {
     if (resolvedAbsolute && resolvedDevice.length > 0) break;
   }
   // At this point the path should be resolved to a full absolute path,
-  // but handle relative paths to be safe (might happen when Deno.cwd()
-  // fails)
+  // but handle relative paths to be safe (might happen when cwd() fails)
   // Normalize the tail path
   resolvedTail = normalizeString(resolvedTail, !resolvedAbsolute, "\\", isPathSeparator);
   return resolvedDevice + (resolvedAbsolute ? "\\" : "") + resolvedTail || ".";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function assertArgs(from, to) {
   assertPath(from);
@@ -55440,7 +56027,7 @@ function assertArgs(from, to) {
   if (from === to) return "";
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Return the relative path from `from` to `to` based on current working directory.
@@ -55553,7 +56140,7 @@ function assertArgs(from, to) {
   }
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 const WHITESPACE_ENCODINGS = {
   "\u0009": "%09",
@@ -55569,7 +56156,7 @@ function encodeWhitespace(string) {
   });
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Converts a path string to a file URL.
@@ -55601,7 +56188,7 @@ function encodeWhitespace(string) {
   return url;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Resolves path to a namespace path
@@ -55643,7 +56230,7 @@ function encodeWhitespace(string) {
   return path;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 function common$1(paths, sep) {
   const [first = "", ...remaining] = paths;
@@ -55667,7 +56254,7 @@ function common$1(paths, sep) {
   return parts.slice(0, endOfPrefix).join(sep) + append;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Determines the common path from a set of paths for Windows systems.
@@ -55690,7 +56277,7 @@ function common$1(paths, sep) {
   return common$1(paths, SEPARATOR);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Options for {@linkcode globToRegExp}, {@linkcode joinGlobs},
@@ -55903,7 +56490,7 @@ caseInsensitive = false } = {}) {
   return new RegExp(regExpString, caseInsensitive ? "i" : "");
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 const constants = {
   sep: "(?:\\\\|/)+",
@@ -55987,7 +56574,7 @@ const constants = {
   return _globToRegExp(constants, glob, options);
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Test whether the given string is a glob.
@@ -56032,7 +56619,7 @@ const constants = {
   return false;
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Like normalize(), but doesn't collapse "**\/.." when `globstar` is true.
@@ -56062,7 +56649,7 @@ const constants = {
   return normalize(glob.replace(badParentPattern, "\0")).replace(/\0/g, "..");
 }
 
-// Copyright 2018-2025 the Deno authors. MIT license.
+// Copyright 2018-2026 the Deno authors. MIT license.
 // This module is browser compatible.
 /**
  * Like join(), but doesn't collapse "**\/.." when `globstar` is true.
@@ -56123,83 +56710,180 @@ exports.toNamespacedPath = toNamespacedPath;
 
 
 /***/ }),
-/* 782 */
+/* 783 */
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 "use strict";
 /* provided dependency */ var process = __webpack_require__(407);
-/* provided dependency */ var console = __webpack_require__(405);
 
 
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.unescape = exports.escape = exports.AST = exports.Minimatch = exports.match = exports.makeRe = exports.braceExpand = exports.defaults = exports.filter = exports.GLOBSTAR = exports.sep = exports.minimatch = void 0;
-const brace_expansion_1 = __webpack_require__(783);
-const assert_valid_pattern_js_1 = __webpack_require__(785);
-const ast_js_1 = __webpack_require__(786);
-const escape_js_1 = __webpack_require__(789);
-const unescape_js_1 = __webpack_require__(788);
-const minimatch = (p, pattern, options = {}) => {
+exports.unescape = exports.escape = exports.Minimatch = exports.match = exports.braceExpand = exports.defaults = exports.filter = exports.GLOBSTAR = exports.sep = exports.minimatch = void 0;
+const brace_expansion_1 = __webpack_require__(784);
+const nonrecursive_glob_match_1 = __webpack_require__(786);
+const assert_valid_pattern_js_1 = __webpack_require__(789);
+const escape_js_1 = __webpack_require__(790);
+const unescape_js_1 = __webpack_require__(791);
+const DEFAULT_BRACE_EXPAND_MAX = 100_000;
+const DEFAULT_GLOB_STAR_RECURSION_MAX = 200;
+// avoid the annoying deprecation flag lol
+const AWE_KEY = 'allowWindow' + 'sEscape';
+const minimatch = (p, pattern, options) => {
   (0, assert_valid_pattern_js_1.assertValidPattern)(pattern);
   // shortcut: comments match nothing.
-  if (!options.nocomment && pattern.charAt(0) === '#') {
+  if (!options?.nocomment && pattern.charAt(0) === '#') {
     return false;
   }
-  return new Minimatch(pattern, options).match(p);
+  return cachedMinimatch(pattern, options).match(p);
 };
 exports.minimatch = minimatch;
-// Optimized checking for the most common glob patterns.
-const starDotExtRE = /^\*+([^+@!?*[(]*)$/;
-const starDotExtTest = ext => f => !f.startsWith('.') && f.endsWith(ext);
-const starDotExtTestDot = ext => f => f.endsWith(ext);
-const starDotExtTestNocase = ext => {
-  ext = ext.toLowerCase();
-  return f => !f.startsWith('.') && f.toLowerCase().endsWith(ext);
+// The Minimatch objects that minimatch() used most recently, by options
+// and then by pattern. When the cache is full, it becomes the old one,
+// and the objects used from the old one are moved back to a new one.
+// So it keeps 256 to 512 objects.
+// The patterns can come from users, so the cache is also bounded by
+// the total weight of the objects (see cacheWeight()), and an object
+// that is too heavy is never kept. Otherwise a few unique patterns
+// with large brace expansions would fill the heap.
+let cache = new Map();
+let oldCache = new Map();
+let cacheSize = 0;
+let cacheTotalWeight = 0;
+const cacheMax = 256;
+const cacheMaxWeight = 1 << 15;
+const cacheMaxEntryWeight = 1 << 12;
+// About the memory that a compiled object keeps: the pattern and the
+// expanded patterns, of which each row in set is made.
+const cacheWeight = mm => {
+  let w = mm.pattern.length;
+  for (const s of mm.globSet) {
+    w += s.length + 1;
+    if (w > cacheMaxEntryWeight) break;
+  }
+  return w;
 };
-const starDotExtTestNocaseDot = ext => {
-  ext = ext.toLowerCase();
-  return f => f.toLowerCase().endsWith(ext);
+// tsc fails here if a new option is in neither type. Add it to
+// optionsKey() too.
+const allOptionsKeyed = true;
+void allOptionsKeyed;
+// 0, 1 or 2 for undefined, falsy or truthy.
+const tri = v => v === undefined ? 0 : v ? 2 : 1;
+// The weight of each boolean option's base-3 digit in the key. The
+// weights below 24 are for optimizationLevel (1), platform (3) and
+// windowsPathsNoEscape (12). tsc fails here if a boolean option is
+// not in the list.
+const booleanWeights = new Map(Object.keys({
+  nobrace: 0,
+  nocomment: 0,
+  nonegate: 0,
+  noglobstar: 0,
+  noext: 0,
+  nonull: 0,
+  partial: 0,
+  dot: 0,
+  nocase: 0,
+  nocaseMagicOnly: 0,
+  magicalBraces: 0,
+  matchBase: 0,
+  flipNegate: 0,
+  preserveMultipleSlashes: 0,
+  windowsNoMagicRoot: 0
+}).map((k, i) => [k, 24 * 3 ** i]));
+// The cache key for a set of options. It is a number, unless an
+// option is set to a value that the number can not show, such as
+// normalize or an uncommon platform. Then it is a JSON string.
+// The defaults give 0, the same key as no options.
+// It only reads the keys that are set, so that the speed does not
+// depend on the shape of the options object.
+const optionsKey = o => {
+  let n = 0;
+  let wpe = false;
+  // inherited keys too, because Minimatch reads them
+  // oxlint-disable-next-line guard-for-in
+  for (const k in o) {
+    const v = o[k];
+    switch (k) {
+      // the same test as the Minimatch constructor
+      case 'windowsPathsNoEscape':
+        if (v) wpe = true;
+        break;
+      case AWE_KEY:
+        if (v === false) wpe = true;
+        break;
+      case 'platform':
+        {
+          // the same test as the Minimatch constructor
+          const p = v || defaultPlatform;
+          if (p === defaultPlatform) break;
+          if (p === 'darwin') n += 3;else if (p === 'win32') n += 6;else if (p === 'linux') n += 9;else return JSON.stringify(o);
+          break;
+        }
+      case 'optimizationLevel':
+        // The same tests as Minimatch: 1 when undefined, then >= 2,
+        // >= 1, or else 0. The default level 1 adds 0.
+        if (v === undefined) break;
+        n += v >= 2 ? 1 : v >= 1 ? 0 : 2;
+        break;
+      case 'braceExpandMax':
+        if (v !== undefined && v !== DEFAULT_BRACE_EXPAND_MAX) {
+          return JSON.stringify(o);
+        }
+        break;
+      case 'maxGlobstarRecursion':
+        if (v !== undefined && v !== DEFAULT_GLOB_STAR_RECURSION_MAX) {
+          return JSON.stringify(o);
+        }
+        break;
+      case 'normalize':
+        if (v !== undefined) return JSON.stringify(o);
+        break;
+      default:
+        // unknown keys have no weight
+        n += (booleanWeights.get(k) ?? 0) * tri(v);
+    }
+  }
+  return wpe ? n + 12 : n;
 };
-const starDotStarRE = /^\*+\.\*+$/;
-const starDotStarTest = f => !f.startsWith('.') && f.includes('.');
-const starDotStarTestDot = f => f !== '.' && f !== '..' && f.includes('.');
-const dotStarRE = /^\.\*+$/;
-const dotStarTest = f => f !== '.' && f !== '..' && f.startsWith('.');
-const starRE = /^\*+$/;
-const starTest = f => f.length !== 0 && !f.startsWith('.');
-const starTestDot = f => f.length !== 0 && f !== '.' && f !== '..';
-const qmarksRE = /^\?+([^+@!?*[(]*)?$/;
-const qmarksTestNocase = ([$0, ext = '']) => {
-  const noext = qmarksTestNoExt([$0]);
-  if (!ext) return noext;
-  ext = ext.toLowerCase();
-  return f => noext(f) && f.toLowerCase().endsWith(ext);
+// A copy, so a later change to the options can not change it. It has
+// the inherited keys as its own keys, and no prototype. So Minimatch
+// reads from it only the values that optionsKey() read, and a
+// `__proto__` key is a plain key.
+const copyOptions = o => {
+  const copy = Object.create(null);
+  // oxlint-disable-next-line guard-for-in
+  for (const k in o) copy[k] = o[k];
+  return copy;
 };
-const qmarksTestNocaseDot = ([$0, ext = '']) => {
-  const noext = qmarksTestNoExtDot([$0]);
-  if (!ext) return noext;
-  ext = ext.toLowerCase();
-  return f => noext(f) && f.toLowerCase().endsWith(ext);
+// Used when there are no options, so that keys inherited from
+// Object.prototype are read the same as Minimatch reads them.
+const noOptions = {};
+const cachedMinimatch = (pattern, options) => {
+  options ||= noOptions;
+  const key = optionsKey(options);
+  let mm = cache.get(key)?.get(pattern);
+  if (mm) return mm;
+  mm = oldCache.get(key)?.get(pattern) ?? new Minimatch(pattern, copyOptions(options));
+  const weight = cacheWeight(mm);
+  // too big to keep, so it is compiled again each time
+  if (weight > cacheMaxEntryWeight) return mm;
+  if (cacheSize >= cacheMax || cacheTotalWeight + weight > cacheMaxWeight) {
+    oldCache = cache;
+    cache = new Map();
+    cacheSize = 0;
+    cacheTotalWeight = 0;
+  }
+  let byPattern = cache.get(key);
+  if (!byPattern) cache.set(key, byPattern = new Map());
+  byPattern.set(pattern, mm);
+  cacheSize++;
+  cacheTotalWeight += weight;
+  return mm;
 };
-const qmarksTestDot = ([$0, ext = '']) => {
-  const noext = qmarksTestNoExtDot([$0]);
-  return !ext ? noext : f => noext(f) && f.endsWith(ext);
-};
-const qmarksTest = ([$0, ext = '']) => {
-  const noext = qmarksTestNoExt([$0]);
-  return !ext ? noext : f => noext(f) && f.endsWith(ext);
-};
-const qmarksTestNoExt = ([$0]) => {
-  const len = $0.length;
-  return f => f.length === len && !f.startsWith('.');
-};
-const qmarksTestNoExtDot = ([$0]) => {
-  const len = $0.length;
-  return f => f.length === len && f !== '.' && f !== '..';
-};
-/* c8 ignore start */
-const defaultPlatform = typeof process === 'object' && process ? typeof process.env === 'object' && process.env && process.env.__MINIMATCH_TESTING_PLATFORM__ || process.platform : 'posix';
+const defaultPlatform = typeof process === 'object' && process ? process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform
+// ubq: not measured: tests always run where process exists
+: 'posix';
 const path = {
   win32: {
     sep: '\\'
@@ -56208,24 +56892,14 @@ const path = {
     sep: '/'
   }
 };
-/* c8 ignore stop */
 exports.sep = defaultPlatform === 'win32' ? path.win32.sep : path.posix.sep;
 exports.minimatch.sep = exports.sep;
 exports.GLOBSTAR = Symbol('globstar **');
 exports.minimatch.GLOBSTAR = exports.GLOBSTAR;
-// any single thing other than /
-// don't need to escape / when using new RegExp()
-const qmark = '[^/]';
-// * => any number of characters
-const star = qmark + '*?';
-// ** when dots are allowed.  Anything goes, except .. and .
-// not (^ or / followed by one or two dots followed by $ or /),
-// followed by anything, any number of times.
-const twoStarDot = '(?:(?!(?:\\/|^)(?:\\.{1,2})($|\\/)).)*?';
-// not a ^ or / followed by a dot,
-// followed by anything, any number of times.
-const twoStarNoDot = '(?:(?!(?:\\/|^)\\.).)*?';
-const filter = (pattern, options = {}) => p => (0, exports.minimatch)(p, pattern, options);
+const filter = (pattern, options) => {
+  let mm;
+  return p => (mm ??= cachedMinimatch(pattern, options)).match(p);
+};
 exports.filter = filter;
 exports.minimatch.filter = exports.filter;
 const ext = (a, b = {}) => Object.assign({}, a, b);
@@ -56244,21 +56918,10 @@ const defaults = def => {
         return orig.defaults(ext(def, options)).Minimatch;
       }
     },
-    AST: class AST extends orig.AST {
-      /* c8 ignore start */
-      constructor(type, parent, options = {}) {
-        super(type, parent, ext(def, options));
-      }
-      /* c8 ignore stop */
-      static fromGlob(pattern, options = {}) {
-        return orig.AST.fromGlob(pattern, ext(def, options));
-      }
-    },
     unescape: (s, options = {}) => orig.unescape(s, ext(def, options)),
     escape: (s, options = {}) => orig.escape(s, ext(def, options)),
     filter: (pattern, options = {}) => orig.filter(pattern, ext(def, options)),
     defaults: options => orig.defaults(ext(def, options)),
-    makeRe: (pattern, options = {}) => orig.makeRe(pattern, ext(def, options)),
     braceExpand: (pattern, options = {}) => orig.braceExpand(pattern, ext(def, options)),
     match: (list, pattern, options = {}) => orig.match(list, pattern, ext(def, options)),
     sep: orig.sep,
@@ -56285,26 +56948,55 @@ const braceExpand = (pattern, options = {}) => {
     // shortcut. no need to expand.
     return [pattern];
   }
-  return (0, brace_expansion_1.expand)(pattern, {
+  // brace-expansion turns each escaped backslash '\\' into a single '\',
+  // which then escapes the next character instead, and can turn an
+  // escaped magic character (for example '\\\*') into a live one.
+  // Double every pair, so an escaped backslash comes back out still
+  // escaped. The parity of each run of backslashes is unchanged.
+  let p = pattern.replace(/\\\\/g, '\\\\\\\\');
+  // brace-expansion does not know about [...] classes. In
+  // windowsPathsNoEscape mode, escape() writes a literal brace as '[{]'
+  // or '[}]'. Escape the brace for brace-expansion, which removes that
+  // backslash again, leaving '[{]' or '[}]'.
+  if (options.windowsPathsNoEscape || options[AWE_KEY] === false) {
+    p = p.replace(/\[([{}])\]/g, '[\\$1]');
+  }
+  return (0, brace_expansion_1.expand)(p, {
     max: options.braceExpandMax
   });
 };
 exports.braceExpand = braceExpand;
 exports.minimatch.braceExpand = exports.braceExpand;
-// parse a component of the expanded set.
-// At this point, no pattern may contain "/" in it
-// so we're going to return a 2d array, where each entry is the full
-// pattern, split on '/', and then turned into a regular expression.
-// A regexp is made at the end which joins each array with an
-// escaped /, and another full one which joins each regexp with |.
-//
-// Following the lead of Bash 4.1, note that "**" only has special meaning
-// when it is the *only* thing in a path portion.  Otherwise, any series
-// of * is equivalent to a single *.  Globstar behavior is enabled by
-// default, and can be disabled by setting options.noglobstar.
-const makeRe = (pattern, options = {}) => new Minimatch(pattern, options).makeRe();
-exports.makeRe = makeRe;
-exports.minimatch.makeRe = exports.makeRe;
+// A numeric range with at least this many values is matched as one
+// pattern portion, rather than expanded. For a glob walk, that is
+// one directory read, in place of a stat for each value.
+const RANGE_MIN = 100;
+// a {lo..hi} range that is not escaped, and not a ${...} variable
+const rangeRe = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g;
+// true if a range mark in this portion is inside a `!(...)`,
+// `*(...)` or `+(...)` extglob. Those repeat or negate their
+// contents, so one Matcher for the whole range does not match the
+// same strings as the union of one pattern per value. For example,
+// `*({1..100})` would match `510` as `5` then `10`, and `!({1..100})`
+// would not match `5`, but every expanded pattern except `!(5)` does.
+// `@(...)` and `?(...)` are fine: they pick one value at most.
+const inRepeatOrNegExt = (portion, mark) => {
+  const stack = [];
+  for (let i = 0; i < portion.length; i++) {
+    const c = portion.charAt(i);
+    if (c === '\\') {
+      i++;
+    } else if (c === mark) {
+      if (stack.some(t => t !== '@' && t !== '?')) return true;
+    } else if (portion.charAt(i + 1) === '(' && '!?+*@'.includes(c)) {
+      stack.push(c);
+      i++;
+    } else if (c === ')') {
+      stack.pop();
+    }
+  }
+  return false;
+};
 const match = (list, pattern, options = {}) => {
   const mm = new Minimatch(pattern, options);
   list = list.filter(f => mm.match(f));
@@ -56315,9 +57007,183 @@ const match = (list, pattern, options = {}) => {
 };
 exports.match = match;
 exports.minimatch.match = exports.match;
-// replace stuff like \* with *
 const globMagic = /[?*]|[+@!]\(.*?\)|\[|\]/;
-const regExpEscape = s => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+// Index of the `]` that closes the class that starts at `start`,
+// or -1 if it is not closed. Posix classes such as `[:alpha:]` are
+// not skipped, so this can find a `]` before the real end. That
+// only makes a class look less like a literal.
+const classEnd = (pattern, start) => {
+  let i = start + 1;
+  if (pattern.charAt(i) === '!' || pattern.charAt(i) === '^') i++;
+  let sawStart = false;
+  for (; i < pattern.length; i++) {
+    const c = pattern.charAt(i);
+    if (c === ']' && sawStart) return i;
+    sawStart = true;
+    if (c === '\\') i++;
+  }
+  return -1;
+};
+// If a path portion pattern has no magic, return the string it
+// matches. Otherwise, return undefined. This can report magic for
+// a pattern that is in fact literal (eg, `[]`), but never the
+// reverse, so a string result is always safe to compare directly.
+const literal = (pattern, noext) => {
+  if (!noext && (pattern === '+()' || pattern === '@()')) return pattern;
+  let lit = '';
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern.charAt(i);
+    if (c === '\\') {
+      // a trailing \ is a literal \
+      lit += pattern.charAt(++i) || c;
+    } else if (c === '*' || c === '?') {
+      return undefined;
+    } else if (c === '[') {
+      const close = classEnd(pattern, i);
+      if (close === -1) {
+        // not closed, so the [ is a literal
+        lit += c;
+        continue;
+      }
+      // a class of one char, such as `[*]` or `[\b]`, is a literal
+      let body = pattern.slice(i + 1, close);
+      if (body.startsWith('\\')) body = body.slice(1);
+      if ([...body].length !== 1 || '!^'.includes(pattern.charAt(i + 1))) {
+        return undefined;
+      }
+      lit += body;
+      i = close;
+    } else if (!noext && '+@!'.includes(c) && pattern.charAt(i + 1) === '(' && pattern.includes(')', i + 2)) {
+      return undefined;
+    } else {
+      lit += c;
+    }
+  }
+  return lit;
+};
+// The matching engine compiles and walks extglobs recursively, so a
+// path portion with very many extglobs (nested, such as `*(*(*(a)))`,
+// or in a row, such as `?(a)?(a)?(a)`) can exhaust the call stack.
+// Portions with more than this many extglobs are rejected.
+const MAX_EXTGLOBS = 256;
+// The number of extglob openers, such as `*(`, in a path portion
+// pattern. Chars in a class are counted too, so this can be more than
+// the number of extglobs, but never less.
+const extglobCount = pattern => {
+  let n = 0;
+  for (let i = 0; i < pattern.length - 1; i++) {
+    const c = pattern.charAt(i);
+    if (c === '\\') {
+      i++;
+    } else if ('+@!?*'.includes(c) && pattern.charAt(i + 1) === '(') {
+      n++;
+      i++;
+    }
+  }
+  return n;
+};
+const assertValidExtglobs = pattern => {
+  if (extglobCount(pattern) > MAX_EXTGLOBS) {
+    throw new TypeError('pattern has too many extglobs');
+  }
+};
+// True if the portion pattern has the same meaning as an alternative
+// inside `@(...)`. It must not have a `|` or `)` that is not in a
+// closed extglob (those are literal at the top level), an extglob
+// that is not closed (the `)` of the `@(...)` would close it), or a
+// trailing `\` (it would escape the next `|`). A pattern that is
+// only an empty extglob, such as `?()`, is literal on its own, but
+// not in `@(...)`. Posix classes such as `[:alpha:]` can hide a `]`
+// from classEnd, so patterns with them are not merged.
+const extSafe = pattern => {
+  if (/^[?*+@]\(\)$/.test(pattern) || pattern.includes('[:')) return false;
+  let depth = 0;
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern.charAt(i);
+    if (c === '\\') {
+      if (++i === pattern.length) return false;
+    } else if (c === '[') {
+      const close = classEnd(pattern, i);
+      if (close !== -1) i = close;
+    } else if ('+@!?*'.includes(c) && pattern.charAt(i + 1) === '(') {
+      depth++;
+      i++;
+    } else if (c === ')') {
+      if (!depth--) return false;
+    } else if (c === '|' && !depth) {
+      return false;
+    }
+  }
+  return !depth;
+};
+// The last path that Minimatch#match split, and its parts. A path is
+// often tested against many patterns in a row (such as a list of
+// ignore patterns), so this saves splitting it again. The parts are
+// never changed, so they can be shared.
+let lastSplit;
+// The last path that Minimatch#match checked before splitting it. If
+// the same path is checked again, it is being tested against many
+// patterns, so it is split and the parts are kept for the others.
+let lastChecked;
+// true if a pattern portion that is not ** matches a path portion.
+// An empty path portion only matches an empty pattern portion. A path
+// portion never has a `/`, so the Matcher does not need to check it.
+const portionMatch = (p, f) => typeof p === 'string' ? f === p : f !== '' && p.testUnchecked(f);
+// Where the last portion of a row matches in a path: the start of the
+// last portion of the path, or of the one before a trailing `/`. -1 if
+// it matches neither.
+const endIndex = (p, last, lastStart, prev, prevStart) => portionMatch(p, last) ? lastStart : prev !== undefined && portionMatch(p, prev) ? prevStart : -1;
+const isDots = p => p === '.' || p === '..';
+// a Windows drive letter portion, like `c:`
+const isDrive = p => typeof p === 'string' && /^[a-z]:$/i.test(p);
+// true for the `UNC` portion of a long UNC root, //?/UNC/host/share
+const isLongUNC = p => typeof p === 'string' && /^unc$/i.test(p);
+// The index of the host in a row or split path that starts with a
+// Windows UNC root: 2 for `//host/share`, and 4 for
+// `//?/UNC/host/share`. Otherwise -1. `//?/c:` is not one.
+const uncHost = p => {
+  if (p[0] !== '' || p[1] !== '') return -1;
+  const h = p[2] !== '?' ? 2 : isLongUNC(p[3]) ? 4 : -1;
+  const host = p[h];
+  const share = p[h + 1];
+  return h !== -1 && host !== undefined && host !== '' && host !== exports.GLOBSTAR && share !== undefined && share !== '' && share !== exports.GLOBSTAR ? h : -1;
+};
+// true if ** can walk the path portion: not `.` or `..`, and not a
+// dotfile unless `dot` is set
+const walkable = (p, dot) => !isDots(p) && (dot || !p.startsWith('.'));
+// True if a portion of the path from `start` to `end` can not be
+// walked by **: one that starts with `.`, or with `dot`, one that is
+// `.` or `..`. `start` is the start of a portion, and `end` is the end
+// of the path, or just after a separator.
+const dotPortion = (f, start, end, dot, sep) => {
+  for (let k = start; k < end;) {
+    if (f.charCodeAt(k) === 46) {
+      if (!dot) return true;
+      const n = f.charCodeAt(k + 1) === 46 ? k + 2 : k + 1;
+      if (n >= end || isSep(f.charCodeAt(n), sep)) return true;
+    }
+    // the start of the next portion, after any run of separators
+    const s = nextSep(f, k, sep);
+    if (s === -1) return false;
+    k = s + 1;
+    while (k < end && isSep(f.charCodeAt(k), sep)) k++;
+  }
+  return false;
+};
+const isSep = (c, sep) => sep === '/' ? c === 47 : sep === '\\' ? c === 92 : c === 47 || c === 92;
+// the index of the first separator at or after `from`, or -1
+const nextSep = (f, from, sep) => {
+  if (sep !== 'both') return f.indexOf(sep, from);
+  const s = f.indexOf('/', from);
+  const b = f.indexOf('\\', from);
+  return s === -1 ? b : b === -1 ? s : Math.min(s, b);
+};
+// the index of the last separator at or before `from`, or -1
+const lastSep = (f, from, sep) => sep !== 'both' ? f.lastIndexOf(sep, from) : Math.max(f.lastIndexOf('/', from), f.lastIndexOf('\\', from));
+// What parse() returns in place of a Matcher while make() builds and
+// merges the rows. Most of the Matchers in rows that are merged would
+// never be used, so they are only made for the rows that are left.
+const PENDING = {};
 class Minimatch {
   options;
   set;
@@ -56336,23 +57202,42 @@ class Minimatch {
   platform;
   windowsNoMagicRoot;
   maxGlobstarRecursion;
-  regexp;
+  // the path can be checked against the last portion, and the string
+  // portions, of each row before it is split. See #canMatch.
+  #endCheck;
+  #literalCheck;
+  // level 2 resolves `.` and `..` portions in the path
+  #level2;
+  // the unicode normalization form, if any
+  #form;
+  // the string portions of each row in the set
+  #literals = [];
+  // the rows that #canMatch can match without splitting the path
+  #shapes = [];
+  // the rows whose last portion can be checked against the path's
+  #endRows = [];
+  // brace expansion can make the same portion in many rows, so they
+  // share one Matcher, and the states that it caches
+  #matchers = new Map();
+  // parse() returns PENDING in place of a Matcher
+  #pending = false;
+  // the char that marks numeric ranges in globSet, if any
+  #rangeMark;
+  // the GlobstarParts of each pattern row, by start index and partial
+  #globstarParts = new WeakMap();
   constructor(pattern, options = {}) {
     (0, assert_valid_pattern_js_1.assertValidPattern)(pattern);
     options = options || {};
     this.options = options;
-    this.maxGlobstarRecursion = options.maxGlobstarRecursion ?? 200;
+    this.maxGlobstarRecursion = options.maxGlobstarRecursion ?? DEFAULT_GLOB_STAR_RECURSION_MAX;
     this.pattern = pattern;
     this.platform = options.platform || defaultPlatform;
     this.isWindows = this.platform === 'win32';
-    // avoid the annoying deprecation flag lol
-    const awe = 'allowWindow' + 'sEscape';
-    this.windowsPathsNoEscape = !!options.windowsPathsNoEscape || options[awe] === false;
+    this.windowsPathsNoEscape = !!options.windowsPathsNoEscape || options[AWE_KEY] === false;
     if (this.windowsPathsNoEscape) {
       this.pattern = this.pattern.replace(/\\/g, '/');
     }
     this.preserveMultipleSlashes = !!options.preserveMultipleSlashes;
-    this.regexp = null;
     this.negate = false;
     this.nonegate = !!options.nonegate;
     this.comment = false;
@@ -56363,8 +57248,63 @@ class Minimatch {
     this.globSet = [];
     this.globParts = [];
     this.set = [];
-    // make the set of regexps etc.
+    this.#endCheck = !this.preserveMultipleSlashes;
+    this.#level2 = (options.optimizationLevel ?? 1) >= 2;
+    const n = options.normalize;
+    this.#form = n === true ? 'NFC' : n || undefined;
+    // make the set of Matchers etc.
     this.make();
+    // On Windows, the portions of a row up to its drive letter or UNC
+    // share are skipped or compared without case, if the path has one
+    // too. So the checks only use the portions after it.
+    const drives = this.set.map(row => this.#rootIndex(row));
+    this.#endRows = this.set.map((row, r) => this.#endCheck && row.length - 1 > drives[r]);
+    // with the end check, the last portion is already checked
+    this.#literals = this.set.map((row, r) => {
+      const end = this.#endRows[r] ? row.length - 1 : row.length;
+      const lits = row.slice(drives[r] + 1, end).filter(p => typeof p === 'string' && !!p);
+      return [...new Set(lits)];
+    });
+    this.#literalCheck = this.#literals.some(l => l.length);
+    this.#shapes = this.set.map((row, r) => {
+      const [p0, p1, p2] = row;
+      if (this.#endRows[r] && row.length === 2) {
+        if (p0 === exports.GLOBSTAR && p1 !== exports.GLOBSTAR) return 'tail';
+      }
+      // the basename of a path that is split on / is its last portion,
+      // or the one before a trailing /, the same as the end check
+      if (this.#endRows[r] && options.matchBase && row.length === 1 && p0 !== exports.GLOBSTAR && p0 !== '') {
+        return 'base';
+      }
+      // the portion must not be a root, or '', which can be a
+      // different portion on Windows (where //x paths get an extra '')
+      if (!this.#endCheck || drives[r] !== -1) return undefined;
+      if (row.length === 3 && p0 === exports.GLOBSTAR && p2 === exports.GLOBSTAR && p1 !== exports.GLOBSTAR && p1 !== '' &&
+      // the portion between is only matched below this limit
+      this.maxGlobstarRecursion > 0) {
+        return 'mid';
+      }
+      if (row.length === 2 && p1 === exports.GLOBSTAR && p0 !== exports.GLOBSTAR && p0 !== '') {
+        return 'head';
+      }
+      return undefined;
+    });
+  }
+  // a string portion of a pattern, normalized if the option is set
+  #norm(p) {
+    return this.#form ? p.normalize(this.#form) : p;
+  }
+  // On Windows, the index of the last root portion of a row, as
+  // #matchRow finds it: 0 for `c:/...`, 3 for `//?/c:/...` and
+  // `//host/share/...`, and 5 for `//?/UNC/host/share/...`. Otherwise
+  // -1.
+  #rootIndex(row) {
+    if (!this.isWindows) return -1;
+    if (isDrive(row[0])) return 0;
+    const uncDrive = row[0] === '' && row[1] === '' && row[2] === '?' && isDrive(row[3]);
+    if (uncDrive) return 3;
+    const h = uncHost(row);
+    return h === -1 ? -1 : h + 1;
   }
   hasMagic() {
     if (this.options.magicalBraces && this.set.length > 1) {
@@ -56377,7 +57317,6 @@ class Minimatch {
     }
     return false;
   }
-  debug(..._) {}
   make() {
     const pattern = this.pattern;
     const options = this.options;
@@ -56393,51 +57332,161 @@ class Minimatch {
     // step 1: figure out negation, etc.
     this.parseNegate();
     // step 2: expand braces
-    this.globSet = [...new Set(this.braceExpand())];
-    if (options.debug) {
-      //oxlint-disable-next-line no-console
-      this.debug = (...args) => console.error(...args);
-    }
-    this.debug(this.pattern, this.globSet);
+    this.globSet = [...new Set(this.#expandBraces())];
     // step 3: now we have a set, so turn each one into a series of
     // path-portion matching patterns.
-    // These will be regexps, except in the case of "**", which is
+    // These will be Matchers, except in the case of "**", which is
     // set to the GLOBSTAR object for globstar behavior,
     // and will not contain any / characters
     //
     // First, we preprocess to make the glob pattern sets a bit simpler
     // and deduped.  There are some perf-killing patterns that can cause
     // problems with a glob walk, but we can simplify them down a bit.
-    const rawGlobParts = this.globSet.map(s => this.slashSplit(s));
+    const rawGlobParts = this.globSet.map(s => this.#slashSplit(s));
     this.globParts = this.preprocess(rawGlobParts);
-    this.debug(this.pattern, this.globParts);
-    // glob --> regexps
+    // glob --> Matchers
+    this.#pending = true;
     let set = this.globParts.map((s, _, __) => {
       if (this.isWindows && this.windowsNoMagicRoot) {
-        // check if it's a drive or unc path.
-        const isUNC = s[0] === '' && s[1] === '' && (s[2] === '?' || !globMagic.test(s[2])) && !globMagic.test(s[3]);
+        // check if it's a drive or unc path. The root of a long UNC
+        // path, //?/UNC/host/share, is 6 portions.
+        const n = s[2] === '?' && isLongUNC(s[3]) ? 6 : 4;
+        const isUNC = s[0] === '' && s[1] === '' && (s[2] === '?' || !globMagic.test(s[2])) && s.slice(3, n).every(p => !globMagic.test(p));
         const isDrive = /^[a-z]:/i.test(s[0]);
         if (isUNC) {
-          return [...s.slice(0, 4), ...s.slice(4).map(ss => this.parse(ss))];
+          return [...s.slice(0, n).map(p => this.#norm(p)), ...s.slice(n).map(ss => this.parse(ss))];
         } else if (isDrive) {
-          return [s[0], ...s.slice(1).map(ss => this.parse(ss))];
+          return [this.#norm(s[0]), ...s.slice(1).map(ss => this.parse(ss))];
         }
       }
       return s.map(ss => this.parse(ss));
     });
-    this.debug(this.pattern, set);
     // filter out everything that didn't compile properly.
     this.set = set.filter(s => s.indexOf(false) === -1);
     // do not treat the ? in UNC paths as magic
     if (this.isWindows) {
       for (let i = 0; i < this.set.length; i++) {
         const p = this.set[i];
-        if (p[0] === '' && p[1] === '' && this.globParts[i][2] === '?' && typeof p[3] === 'string' && /^[a-z]:$/i.test(p[3])) {
+        if (p[0] === '' && p[1] === '' && this.globParts[i][2] === '?' && (isDrive(p[3]) || isLongUNC(this.globParts[i][3]))) {
+          if (isLongUNC(this.globParts[i][3])) p[3] = 'UNC';
           p[2] = '?';
         }
       }
     }
-    this.debug(this.pattern, this.set);
+    // with noext, `@(...)` would be literal
+    if (!options.noext) this.mergeRows();
+    this.#pending = false;
+    this.set.forEach((row, i) => {
+      for (let k = 0; k < row.length; k++) {
+        if (row[k] === PENDING) {
+          row[k] = this.parse(this.globParts[i][k]);
+        }
+      }
+    });
+  }
+  // Merge rows that only differ in one portion, where each of them
+  // is a Matcher, into one row that matches any of them with
+  // `@(a|b|...)`. Then a path is only walked once for all of them,
+  // for example with `**/*.{js,ts}`.
+  mergeRows() {
+    let merged = true;
+    while (merged) {
+      merged = false;
+      // a single row cannot be merged with anything
+      if (this.set.length < 2) return;
+      let keys = this.#mergeKeys();
+      const len = Math.max(0, ...this.set.map(r => r.length));
+      for (let k = 0; k < len; k++) {
+        // the rows that are the same other than at portion k, keyed
+        // by the ids of the parts before k and the parts after k,
+        // which are at most the number of rows
+        const groups = new Map();
+        const R = this.set.length + 1;
+        this.set.forEach((row, i) => {
+          if (!(row[k] instanceof nonrecursive_glob_match_1.Matcher || row[k] === PENDING) || !extSafe(this.globParts[i][k])) {
+            return;
+          }
+          const {
+            pre,
+            suf
+          } = keys[i];
+          const key = pre[k] * R + suf[k + 1];
+          const g = groups.get(key);
+          if (g) g.push(i);else groups.set(key, [i]);
+        });
+        const drop = new Set();
+        for (const g of groups.values()) {
+          if (g.length < 2) continue;
+          const [first, ...rest] = g;
+          const alts = g.map(i => this.globParts[i][k]);
+          const glob = `@(${alts.join('|')})`;
+          // merging is only an optimization, so leave the rows as they
+          // are if the merged portion would have too many extglobs
+          if (extglobCount(glob) > MAX_EXTGLOBS) continue;
+          this.globParts[first][k] = glob;
+          this.set[first][k] = this.parse(glob);
+          for (const i of rest) drop.add(i);
+        }
+        if (drop.size) {
+          merged = true;
+          this.set = this.set.filter((_, i) => !drop.has(i));
+          this.globParts = this.globParts.filter((_, i) => !drop.has(i));
+          // every merge drops a row, so this happens at most once per row
+          if (this.set.length < 2) return;
+          keys = this.#mergeKeys();
+        }
+      }
+    }
+  }
+  // For each row, number ids for its prefixes and suffixes, such that
+  // pre[k] identifies parts[0..k) and suf[k] identifies parts[k..n).
+  // Two rows are the same other than at portion k exactly when they
+  // have the same pre[k] and suf[k + 1]. This is linear in the size of
+  // the rows, where joining the whole row for every k was quadratic.
+  #mergeKeys() {
+    const partIds = new Map();
+    const ids = this.globParts.map(parts => parts.map(s => {
+      let id = partIds.get(s);
+      if (id === undefined) partIds.set(s, id = partIds.size);
+      return id;
+    }));
+    // ids are only compared at the same k, so they are numbered per
+    // portion, with 0 for the empty prefix or suffix. Then they are
+    // at most the number of rows, and id * P + part id is a safe
+    // integer key for any set that fits in memory.
+    const P = partIds.size;
+    const len = Math.max(0, ...ids.map(r => r.length));
+    const keys = ids.map(r => ({
+      pre: [0],
+      suf: new Array(r.length + 1).fill(0)
+    }));
+    for (let k = 0; k < len; k++) {
+      const m = new Map();
+      ids.forEach((r, i) => {
+        if (k >= r.length) return;
+        const {
+          pre
+        } = keys[i];
+        const key = pre[k] * P + r[k];
+        let id = m.get(key);
+        if (id === undefined) m.set(key, id = m.size + 1);
+        pre.push(id);
+      });
+    }
+    for (let k = len - 1; k >= 0; k--) {
+      const m = new Map();
+      ids.forEach((r, i) => {
+        if (k >= r.length) return;
+        const {
+          suf
+        } = keys[i];
+        const key = suf[k + 1] * P + r[k];
+        let id = m.get(key);
+        if (id === undefined) m.set(key, id = m.size + 1);
+        suf[k] = id;
+      });
+    }
+    return keys;
   }
   // various transforms to equivalent pattern sets that are
   // faster to process in a filesystem walk.  The goal is to
@@ -56490,13 +57539,15 @@ class Minimatch {
   // get rid of adjascent ** and resolve .. portions
   levelOneOptimize(globParts) {
     return globParts.map(parts => {
+      // .. can not remove the root of a Windows path
+      const root = this.#rootIndex(parts) + 1;
       parts = parts.reduce((set, part) => {
         const prev = set[set.length - 1];
         if (part === '**' && prev === '**') {
           return set;
         }
         if (part === '..') {
-          if (prev && prev !== '..' && prev !== '.' && prev !== '**') {
+          if (set.length > root && prev && prev !== '..' && prev !== '.' && prev !== '**') {
             set.pop();
             return set;
           }
@@ -56507,10 +57558,187 @@ class Minimatch {
       return parts.length === 0 ? [''] : parts;
     });
   }
-  levelTwoFileOptimize(parts) {
-    if (!Array.isArray(parts)) {
-      parts = this.slashSplit(parts);
+  // Check the path against each row before it is split. 'no' if no
+  // row can match, so it does not need to be split. 'yes' if a row of
+  // `**` and one more portion matches. 'maybe' if it must be split to
+  // know. None of this applies with partial, where the path can end
+  // before the row does.
+  //
+  // On Windows, `\` is a separator in the path too, and the portions of
+  // a row up to its drive letter or UNC share are not checked (see
+  // #rootIndex).
+  //
+  // Each string portion of a row must be a portion of the path, so the
+  // path must contain it. Level 2 can only take portions out of the
+  // path, so this is still true then.
+  //
+  // The last portion of a row must match the last portion of the path,
+  // or the one before a trailing `/` (as a/* and a/**/* match a/b/).
+  // This does not apply to rows that end in **, rows that end in a
+  // root, or preserveMultipleSlashes (which can leave more
+  // than one '' at the end). At level 2, it does not apply if that
+  // portion is `.` or `..`, which can be
+  // resolved away. Level 2 only takes other portions out of the
+  // middle of the path.
+  //
+  // A row of `**/x` then matches if the ** can walk the portions
+  // before the one that x matches, the same as #matchGlobstar. At
+  // level 2, this is only known if none of them are `.` or `..`, so
+  // that the path does not change when it is resolved.
+  #canMatch(f) {
+    const sep = !this.isWindows || !f.includes('\\') ? '/' : f.includes('/') ? 'both' : '\\';
+    // the portions that f.split(/\/+/) would end with, and where they
+    // start in f, found when a row needs them. `ends` is 0 until they
+    // are found, then 1, or -1 if they can not be used.
+    let ends = this.#endCheck ? 0 : -1;
+    let last = '';
+    let lastStart = 0;
+    let prev;
+    let prevStart = 0;
+    const dot = !!this.options.dot;
+    // A string compare is cheaper than includes(), and a Matcher test
+    // costs more, so the cheaper check goes first.
+    ROWS: for (let r = 0; r < this.set.length; r++) {
+      const row = this.set[r];
+      const p = row[row.length - 1];
+      let end = ends !== -1 && this.#endRows[r] && p !== exports.GLOBSTAR;
+      if (end && ends === 0) {
+        const i = lastSep(f, f.length, sep);
+        lastStart = i + 1;
+        last = f.slice(lastStart);
+        if (last === '' && i >= 0) {
+          let j = i;
+          while (j > 0 && isSep(f.charCodeAt(j - 1), sep)) j--;
+          prevStart = j === 0 ? 0 : lastSep(f, j - 1, sep) + 1;
+          prev = f.slice(prevStart, j);
+        }
+        const resolves = this.#level2 && (isDots(last) || last === '' && prev !== undefined && isDots(prev));
+        ends = resolves ? -1 : 1;
+        end = !resolves;
+      }
+      let tailStart = -1;
+      if (end && typeof p === 'string') {
+        tailStart = endIndex(p, last, lastStart, prev, prevStart);
+        if (tailStart === -1) continue;
+      }
+      if (this.#literalCheck) {
+        for (const l of this.#literals[r]) {
+          if (!f.includes(l)) continue ROWS;
+        }
+      }
+      if (end && typeof p === 'object') {
+        tailStart = endIndex(p, last, lastStart, prev, prevStart);
+        if (tailStart === -1) continue;
+      }
+      const shape = this.#shapes[r];
+      if (shape === 'base' && end) return 'yes';
+      if (shape === 'tail' && end) {
+        if (this.#level2 && dotPortion(f, 0, tailStart, true, sep)) {
+          return 'maybe';
+        }
+        if (!dotPortion(f, 0, tailStart, dot, sep)) return 'yes';
+        continue;
+      }
+      if (shape === 'mid' || shape === 'head') {
+        const m = this.#walk(f, row, shape === 'head', dot, sep);
+        if (m !== 'no') return m;
+        continue;
+      }
+      return 'maybe';
     }
+    return 'no';
+  }
+  // Match a row of a known shape against the split path, the same as
+  // #matchGlobstar and #matchGlobStarBodySections do. None of these
+  // rows have a drive letter, so they start at the first portion.
+  #matchShape(file, row, shape) {
+    const dot = !!this.options.dot;
+    const n = file.length;
+    if (shape === 'head') {
+      // x, then at least one portion that ** can walk
+      if (n < 2 || !portionMatch(row[0], file[0])) {
+        return false;
+      }
+      for (let i = 1; i < n; i++) if (!walkable(file[i], dot)) return false;
+      return true;
+    }
+    const x = row[1];
+    if (shape === 'tail') {
+      // x is the last portion, or the one before a trailing ''
+      let t = n - 1;
+      if (!portionMatch(x, file[t])) {
+        if (file[t] !== '' || n === 1 || !portionMatch(x, file[--t])) {
+          return false;
+        }
+      }
+      for (let i = 0; i < t; i++) if (!walkable(file[i], dot)) return false;
+      return true;
+    }
+    // mid: the first x that ** can walk to, with a portion after it,
+    // and ** can walk all of those
+    for (let k = 0; k < n; k++) {
+      if (portionMatch(x, file[k]) && k + 1 < n) {
+        let i = k + 1;
+        while (i < n && walkable(file[i], dot)) i++;
+        if (i === n) return true;
+      }
+      if (!walkable(file[k], dot)) return false;
+    }
+    return false;
+  }
+  // Match a row of `**/x/**` or `x/**` against the path, the same as
+  // #matchGlobstar and #matchGlobStarBodySections do once it is split.
+  // x must match a portion (the first one, for `x/**`), the ** before
+  // it must be able to walk the portions before that one, and there
+  // must be a portion after it, which the ** after it can walk. At
+  // level 2, this is only known if no portion is `.` or `..`.
+  #walk(f, row, head, dot, sep) {
+    if (this.#level2 && dotPortion(f, 0, f.length, true, sep)) return 'maybe';
+    const x = row[head ? 0 : 1];
+    // the last portion has none after it, so it can not be x
+    let s = 0;
+    for (let e = nextSep(f, s, sep); e !== -1; e = nextSep(f, s, sep)) {
+      // the start of the next portion
+      let next = e + 1;
+      while (next < f.length && isSep(f.charCodeAt(next), sep)) next++;
+      const hit = typeof x === 'string' ? e - s === x.length && f.startsWith(x, s) : e > s && x.testUnchecked(f.slice(s, e));
+      if (hit && !dotPortion(f, next, f.length, dot, sep)) return 'yes';
+      if (head || dotPortion(f, s, next, dot, sep)) return 'no';
+      s = next;
+    }
+    return 'no';
+  }
+  // the last split, if it was the same path with the same split
+  // settings
+  #cachedSplit(f) {
+    const last = lastSplit;
+    return last?.f === f && last.isWindows === this.isWindows && last.preserveMultipleSlashes === this.preserveMultipleSlashes && last.normalize === this.#form ? last : undefined;
+  }
+  // split a path for match(), and keep the parts for the next call
+  #split(f) {
+    const {
+      isWindows,
+      preserveMultipleSlashes
+    } = this;
+    // windows: need to use /, not \
+    let parts = this.#slashSplit(isWindows ? f.split('\\').join('/') : f);
+    // normalize each portion, so that a char that normalizes to `/`
+    // does not make a new portion
+    const normalize = this.#form;
+    if (normalize) parts = parts.map(p => p.normalize(normalize));
+    lastSplit = {
+      f,
+      isWindows,
+      preserveMultipleSlashes,
+      normalize,
+      parts
+    };
+    return lastSplit;
+  }
+  // resolve `.` and `..` portions of a path, for level 2
+  #levelTwoFileOptimize(file) {
+    // work on a copy, so that the cached parts do not change
+    const parts = [...file];
     let didSomething = false;
     do {
       didSomething = false;
@@ -56532,13 +57760,15 @@ class Minimatch {
         }
       }
       // <pre>/<p>/../<rest> -> <pre>/<rest>
-      let dd = 0;
+      // .. can not remove the root of a Windows path
+      const root = this.#rootIndex(parts) + 1;
+      let dd = root;
       while (-1 !== (dd = parts.indexOf('..', dd + 1))) {
         const p = parts[dd - 1];
-        if (p && p !== '.' && p !== '..' && p !== '**' && !(this.isWindows && /^[a-z]:$/i.test(p))) {
+        if (p && p !== '.' && p !== '..' && p !== '**') {
           didSomething = true;
           parts.splice(dd - 1, 2);
-          dd -= 2;
+          dd = Math.max(dd - 2, root);
         }
       }
     } while (didSomething);
@@ -56563,6 +57793,15 @@ class Minimatch {
   // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
   // this WOULD be allowed if ** did follow symlinks, or * didn't
   firstPhasePreProcess(globParts) {
+    // each **/.. split doubles the patterns, and adds a copy of the
+    // whole pattern. Throw if either gets too large. A partial split
+    // would match some paths and not others, depending on which rows
+    // the pass reached first.
+    const {
+      braceExpandMax = DEFAULT_BRACE_EXPAND_MAX
+    } = this.options;
+    let splitCells = 0;
+    const maxSplitCells = 1_000_000;
     let didSomething = false;
     do {
       didSomething = false;
@@ -56587,11 +57826,17 @@ class Minimatch {
           if (!p || p === '.' || p === '..' || !p2 || p2 === '.' || p2 === '..') {
             continue;
           }
+          // Check before changing parts or allocating the new row.
+          const addedCells = parts.length - 1;
+          if (globParts.length >= braceExpandMax || splitCells + addedCells > maxSplitCells) {
+            throw new RangeError(`optimizationLevel 2: too many patterns from '**/..'`);
+          }
           didSomething = true;
           // edit parts in place, and push the new one
           parts.splice(gs, 1);
           const other = parts.slice(0);
           other[gs] = '**';
+          splitCells += addedCells;
           globParts.push(other);
           gs--;
         }
@@ -56613,7 +57858,9 @@ class Minimatch {
           }
         }
         // <pre>/<p>/../<rest> -> <pre>/<rest>
-        let dd = 0;
+        // .. can not remove the root of a Windows path
+        const root = this.#rootIndex(parts) + 1;
+        let dd = root;
         while (-1 !== (dd = parts.indexOf('..', dd + 1))) {
           const p = parts[dd - 1];
           if (p && p !== '.' && p !== '..' && p !== '**') {
@@ -56622,7 +57869,7 @@ class Minimatch {
             const splin = needDot ? ['.'] : [];
             parts.splice(dd - 1, 2, ...splin);
             if (parts.length === 0) parts.push('');
-            dd -= 2;
+            dd = Math.max(dd - 2, root);
           }
         }
       }
@@ -56630,60 +57877,54 @@ class Minimatch {
     return globParts;
   }
   // second phase: multi-pattern dedupes
-  // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
   // {<pre>/<rest>,<pre>/<rest>} -> <pre>/<rest>
-  // {<pre>/**/<rest>,<pre>/<rest>} -> <pre>/**/<rest>
-  //
-  // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
-  // ^-- not valid because ** doens't follow symlinks
+  // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
   secondPhasePreProcess(globParts) {
-    for (let i = 0; i < globParts.length - 1; i++) {
-      for (let j = i + 1; j < globParts.length; j++) {
-        const matched = this.partsMatch(globParts[i], globParts[j], !this.preserveMultipleSlashes);
-        if (matched) {
-          globParts[i] = [];
-          globParts[j] = matched;
-          break;
+    const keys = new Set();
+    const rows = globParts.filter(parts => {
+      const key = parts.join('/');
+      if (keys.has(key)) return false;
+      keys.add(key);
+      return true;
+    });
+    // A row is covered by another row that has `*` at some positions,
+    // and is the same at all others. Collect each distinct set of `*`
+    // positions, then look up each row with `*` put at those positions.
+    const stars = new Map();
+    for (const parts of rows) {
+      const s = [];
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i] === '*') s.push(i);
+      }
+      if (s.length) stars.set(s.join(','), s);
+    }
+    // Each row is checked against each set of `*` positions, so skip
+    // this if there are too many. The patterns match the same paths
+    // either way.
+    if (!stars.size || rows.length * stars.size > 100_000) return rows;
+    const {
+      dot
+    } = this.options;
+    return rows.filter(parts => {
+      for (const s of stars.values()) {
+        if (s[s.length - 1] >= parts.length) continue;
+        const c = [...parts];
+        let ok = true;
+        let changed = false;
+        for (const i of s) {
+          const p = parts[i];
+          if (p === '*') continue;
+          if (!p || p === '**' || !dot && p.startsWith('.')) {
+            ok = false;
+            break;
+          }
+          c[i] = '*';
+          changed = true;
         }
+        if (ok && changed && keys.has(c.join('/'))) return false;
       }
-    }
-    return globParts.filter(gs => gs.length);
-  }
-  partsMatch(a, b, emptyGSMatch = false) {
-    let ai = 0;
-    let bi = 0;
-    let result = [];
-    let which = '';
-    while (ai < a.length && bi < b.length) {
-      if (a[ai] === b[bi]) {
-        result.push(which === 'b' ? b[bi] : a[ai]);
-        ai++;
-        bi++;
-      } else if (emptyGSMatch && a[ai] === '**' && b[bi] === a[ai + 1]) {
-        result.push(a[ai]);
-        ai++;
-      } else if (emptyGSMatch && b[bi] === '**' && a[ai] === b[bi + 1]) {
-        result.push(b[bi]);
-        bi++;
-      } else if (a[ai] === '*' && b[bi] && (this.options.dot || !b[bi].startsWith('.')) && b[bi] !== '**') {
-        if (which === 'b') return false;
-        which = 'a';
-        result.push(a[ai]);
-        ai++;
-        bi++;
-      } else if (b[bi] === '*' && a[ai] && (this.options.dot || !a[ai].startsWith('.')) && a[ai] !== '**') {
-        if (which === 'a') return false;
-        which = 'b';
-        result.push(b[bi]);
-        ai++;
-        bi++;
-      } else {
-        return false;
-      }
-    }
-    // if we fall out of the loop, it means they two are identical
-    // as long as their lengths match
-    return a.length === b.length && result;
+      return true;
+    });
   }
   parseNegate() {
     if (this.nonegate) return;
@@ -56697,18 +57938,33 @@ class Minimatch {
     if (negateOffset) this.pattern = pattern.slice(negateOffset);
     this.negate = negate;
   }
-  // set partial to true to test if, for example,
-  // "/a/b" matches the start of "/*/b/*/d"
-  // Partial means, if you run out of file before you run
-  // out of pattern, then that's fine, as long as all
-  // the parts match.
-  matchOne(file, pattern, partial = false) {
+  // Match the parts of a path against one row of the set. `resolved`
+  // is the parts after level 2 resolves `.` and `..` in them, or the
+  // same parts below level 2. Set partial to true to test if, for
+  // example, "/a/b" matches the start of "/*/b/*/d". Partial means, if
+  // you run out of file before you run out of pattern, then that's
+  // fine, as long as all the parts match.
+  #matchRow(file, resolved, pattern, partial) {
     let fileStartIndex = 0;
     let patternStartIndex = 0;
-    // UNC paths like //?/X:/... can match X:/... and vice versa
-    // Drive letters in absolute drive or unc paths are always compared
-    // case-insensitively.
-    if (this.isWindows) {
+    // UNC paths like //?/X:/... can match X:/... and vice versa, and
+    // //?/UNC/host/share/... can match //host/share/... and vice versa.
+    // Drive letters in absolute drive or unc paths, and the host and
+    // share of UNC paths, are always compared case-insensitively.
+    const fh = this.isWindows ? uncHost(resolved) : -1;
+    const ph = fh === -1 ? -1 : uncHost(pattern);
+    if (ph !== -1) {
+      const host = pattern[ph];
+      const share = pattern[ph + 1];
+      if (typeof host !== 'string' || typeof share !== 'string') {
+        // a host or share with magic is matched as usual
+        fileStartIndex = fh;
+        patternStartIndex = ph;
+      } else if (resolved[fh].toLowerCase() === host.toLowerCase() && resolved[fh + 1].toLowerCase() === share.toLowerCase()) {
+        fileStartIndex = fh + 2;
+        patternStartIndex = ph + 2;
+      }
+    } else if (this.isWindows) {
       const fileDrive = typeof file[0] === 'string' && /^[a-z]:$/i.test(file[0]);
       const fileUNC = !fileDrive && file[0] === '' && file[1] === '' && file[2] === '?' && /^[a-z]:$/i.test(file[3]);
       const patternDrive = typeof pattern[0] === 'string' && /^[a-z]:$/i.test(pattern[0]);
@@ -56717,39 +57973,32 @@ class Minimatch {
       const pdi = patternUNC ? 3 : patternDrive ? 0 : undefined;
       if (typeof fdi === 'number' && typeof pdi === 'number') {
         const [fd, pd] = [file[fdi], pattern[pdi]];
-        // start matching at the drive letter index of each
+        // the drives match, so start matching after them
         if (fd.toLowerCase() === pd.toLowerCase()) {
-          pattern[pdi] = fd;
-          patternStartIndex = pdi;
-          fileStartIndex = fdi;
+          patternStartIndex = pdi + 1;
+          fileStartIndex = fdi + 1;
         }
       }
     }
-    // resolve and reduce . and .. portions in the file as well.
-    // don't need to do the second phase, because it's only one string[]
-    const {
-      optimizationLevel = 1
-    } = this.options;
-    if (optimizationLevel >= 2) {
-      file = this.levelTwoFileOptimize(file);
-    }
+    // the drive letters are found in the parts before level 2 resolves
+    // them, and the match uses the resolved parts
+    file = resolved;
     if (pattern.includes(exports.GLOBSTAR)) {
       return this.#matchGlobstar(file, pattern, partial, fileStartIndex, patternStartIndex);
     }
     return this.#matchOne(file, pattern, partial, fileStartIndex, patternStartIndex);
   }
   #matchGlobstar(file, pattern, partial, fileIndex, patternIndex) {
-    // split the pattern into head, tail, and middle of ** delimited parts
-    const firstgs = pattern.indexOf(exports.GLOBSTAR, patternIndex);
-    const lastgs = pattern.lastIndexOf(exports.GLOBSTAR);
-    // split the pattern up into globstar-delimited sections
-    // the tail has to be at the end, and the others just have
-    // to be found in order from the head.
-    const [head, body, tail] = partial ? [pattern.slice(patternIndex, firstgs), pattern.slice(firstgs + 1), []] : [pattern.slice(patternIndex, firstgs), pattern.slice(firstgs + 1, lastgs), pattern.slice(lastgs + 1)];
+    const {
+      head,
+      body,
+      tail,
+      segments
+    } = this.#getGlobstarParts(pattern, partial, patternIndex);
     // check the head, from the current file/pattern index.
     if (head.length) {
-      const fileHead = file.slice(fileIndex, fileIndex + head.length);
-      if (!this.#matchOne(fileHead, head, partial, 0, 0)) {
+      const headEnd = fileIndex + head.length;
+      if (!this.#matchOne(file, head, partial, fileIndex, 0, headEnd)) {
         return false;
       }
       fileIndex += head.length;
@@ -56802,35 +58051,67 @@ class Minimatch {
     // now we know that there's one or more body sections, which can
     // be matched anywhere from the 0 index (because the head was pruned)
     // through to the length-fileTailMatch index.
-    // split the body up into sections, and note the minimum index it can
-    // be found at (start with the length of all previous segments)
-    // [section, before, after]
-    const bodySegments = [[[], 0]];
-    let currentBody = bodySegments[0];
+    return !!this.#matchGlobStarBodySections(file, segments, file.length - fileTailMatch, fileIndex, 0, partial, 0, !!fileTailMatch, new Set());
+  }
+  // Split the pattern into head, tail, and middle of ** delimited
+  // parts. The tail has to be at the end, and the others just have to
+  // be found in order from the head. These only depend on the pattern
+  // row, so they are kept for the next path.
+  #getGlobstarParts(pattern, partial, patternIndex) {
+    let byStart = this.#globstarParts.get(pattern);
+    if (!byStart) {
+      byStart = [];
+      this.#globstarParts.set(pattern, byStart);
+    }
+    const key = patternIndex * 2 + (partial ? 1 : 0);
+    const found = byStart[key];
+    if (found) return found;
+    const firstgs = pattern.indexOf(exports.GLOBSTAR, patternIndex);
+    const lastgs = pattern.lastIndexOf(exports.GLOBSTAR);
+    const head = pattern.slice(patternIndex, firstgs);
+    const body = pattern.slice(firstgs + 1, partial ? undefined : lastgs);
+    const tail = partial ? [] : pattern.slice(lastgs + 1);
+    // split the body up into sections, and note the number of
+    // portions that must come after the start of each one
+    const segments = [[[], 0]];
+    let current = segments[0];
     let nonGsParts = 0;
     const nonGsPartsSums = [0];
     for (const b of body) {
       if (b === exports.GLOBSTAR) {
         nonGsPartsSums.push(nonGsParts);
-        currentBody = [[], 0];
-        bodySegments.push(currentBody);
+        current = [[], 0];
+        segments.push(current);
       } else {
-        currentBody[0].push(b);
+        current[0].push(b);
         nonGsParts++;
       }
     }
-    let i = bodySegments.length - 1;
-    const fileLength = file.length - fileTailMatch;
-    for (const b of bodySegments) {
-      b[1] = fileLength - (nonGsPartsSums[i--] + b[0].length);
-    }
-    return !!this.#matchGlobStarBodySections(file, bodySegments, fileIndex, 0, partial, 0, !!fileTailMatch);
+    // the portions in this section and the ones after it
+    segments.forEach((b, i) => {
+      b[1] = nonGsParts - nonGsPartsSums[i];
+    });
+    const parts = {
+      head,
+      body,
+      tail,
+      segments
+    };
+    byStart[key] = parts;
+    return parts;
   }
   // return false for "nope, not matching"
   // return null for "not matching, cannot keep trying"
   #matchGlobStarBodySections(file,
-  // pattern section, last possible position for it
-  bodySegments, fileIndex, bodyIndex, partial, globStarDepth, sawTail) {
+  // pattern section, and the portions that it and the rest need
+  bodySegments,
+  // the end of the file portions that the body can match
+  fileLength, fileIndex, bodyIndex, partial, globStarDepth, sawTail,
+  // the places that a walk has already tried, as
+  // bodyIndex * (file.length + 1) + fileIndex. A walk from a place
+  // does the same no matter how it got there, and it only comes back
+  // if it found no match, so a walk that gets to one stops.
+  tried) {
     // take the first body segment, and walk from fileIndex to its "after"
     // value at the end
     // If it doesn't match at that position, we increment, until we hit
@@ -56842,8 +58123,15 @@ class Minimatch {
     // can't possibly be a valid matching condition.
     const bs = bodySegments[bodyIndex];
     if (!bs) {
-      // just make sure that there's no bad dots
-      for (let i = fileIndex; i < file.length; i++) {
+      // with partial, the body is the rest of the pattern, so it
+      // matches if no portions are left, or only the '' of a trailing
+      // / (as a/* matches a/b/). A ** at the end walks them as its own
+      // empty section.
+      if (partial) {
+        return fileIndex >= fileLength || fileIndex === fileLength - 1 && file[fileIndex] === '';
+      }
+      // just make sure that there's no bad dots before the tail
+      for (let i = fileIndex; i < fileLength; i++) {
         sawTail = true;
         const f = file[i];
         if (f === '.' || f === '..' || !this.options.dot && f.startsWith('.')) {
@@ -56852,19 +58140,27 @@ class Minimatch {
       }
       return sawTail;
     }
-    // have a non-globstar body section to test
-    const [body, after] = bs;
+    // have a non-globstar body section to test, up to the last index
+    // where it can start
+    const [body, need] = bs;
+    // with partial, the path can end before the body does
+    const after = partial ? fileLength : fileLength - need;
     while (fileIndex <= after) {
-      const m = this.#matchOne(file.slice(0, fileIndex + body.length), body, partial, fileIndex, 0);
+      const key = bodyIndex * (file.length + 1) + fileIndex;
+      if (tried.has(key)) return false;
+      tried.add(key);
+      const m = this.#matchOne(file, body, partial, fileIndex, 0, fileIndex + body.length);
       // if limit exceeded, no match. intentional false negative,
       // acceptable break in correctness for security.
       if (m && globStarDepth < this.maxGlobstarRecursion) {
         // match! see if the rest match. if so, we're done!
-        const sub = this.#matchGlobStarBodySections(file, bodySegments, fileIndex + body.length, bodyIndex + 1, partial, globStarDepth + 1, sawTail);
+        const sub = this.#matchGlobStarBodySections(file, bodySegments, fileLength, fileIndex + body.length, bodyIndex + 1, partial, globStarDepth + 1, sawTail, tried);
         if (sub !== false) {
           return sub;
         }
       }
+      // the ** does not walk past the last place the body can start
+      if (fileIndex === after) break;
       const f = file[fileIndex];
       if (f === '.' || f === '..' || !this.options.dot && f.startsWith('.')) {
         return false;
@@ -56874,35 +58170,24 @@ class Minimatch {
     // walked off. no point continuing
     return partial || null;
   }
-  #matchOne(file, pattern, partial, fileIndex, patternIndex) {
+  #matchOne(file, pattern, partial, fileIndex, patternIndex,
+  // only match the file portions before this index
+  fileEnd = file.length) {
     let fi;
     let pi;
     let pl;
     let fl;
-    for (fi = fileIndex, pi = patternIndex, fl = file.length, pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
-      this.debug('matchOne loop');
+    for (fi = fileIndex, pi = patternIndex, fl = Math.min(fileEnd, file.length), pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
       let p = pattern[pi];
       let f = file[fi];
-      this.debug(pattern, p, f);
-      // should be impossible.
-      // some invalid regexp stuff in the set.
-      /* c8 ignore start */
+      // ubq: not measured: should be impossible
       if (p === false || p === exports.GLOBSTAR) {
         return false;
       }
-      /* c8 ignore stop */
       // something other than **
       // non-magic patterns just have to match exactly
-      // patterns with magic have been turned into regexps.
-      let hit;
-      if (typeof p === 'string') {
-        hit = f === p;
-        this.debug('string match', p, f, hit);
-      } else {
-        hit = p.test(f);
-        this.debug('pattern match', p, f, hit);
-      }
-      if (!hit) return false;
+      // patterns with magic have been turned into Matchers.
+      if (!portionMatch(p, f)) return false;
     }
     // Note: ending in / means that we'll get a final ""
     // at the end of the pattern.  This can only match a
@@ -56910,9 +58195,8 @@ class Minimatch {
     // If the file ends in /, then it can only match a
     // a pattern that ends in /, unless the pattern just
     // doesn't have any more for it. But, a/b/ should *not*
-    // match "a/b/*", even though "" matches against the
-    // [^/]*? pattern, except in partial mode, where it might
-    // simply not be reached yet.
+    // match "a/b/*", even though * can match "", except in
+    // partial mode, where it might simply not be reached yet.
     // However, a/b/ should still satisfy a/*
     // now either we fell off the end of the pattern, or we're done.
     if (fi === fl && pi === pl) {
@@ -56930,15 +58214,53 @@ class Minimatch {
       // empty segment of a file with a trailing slash.
       // a/* should match a/b/
       return fi === fl - 1 && file[fi] === '';
-      /* c8 ignore start */
     } else {
-      // should be unreachable.
+      // ubq: not measured: should be unreachable
       throw new Error('wtf?');
     }
-    /* c8 ignore stop */
   }
   braceExpand() {
     return (0, exports.braceExpand)(this.pattern, this.options);
+  }
+  // Expand braces, except numeric ranges such as {0..999} with at
+  // least RANGE_MIN values. Each of those stays in its pattern as
+  // `<mark>0..999<mark>`, for the Matcher to test. If a range might
+  // be inside a [...] class, expand all of them instead.
+  #expandBraces() {
+    const {
+      pattern
+    } = this;
+    if (this.options.nobrace) return this.braceExpand();
+    let code = 0xe000;
+    while (pattern.includes(String.fromCharCode(code))) {
+      if (++code > 0xf8ff) return this.braceExpand();
+    }
+    const mark = String.fromCharCode(code);
+    let found = false;
+    const marked = pattern.replace(rangeRe, (m, lo, hi) => {
+      const a = Number(lo);
+      const b = Number(hi);
+      if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || Math.abs(a - b) + 1 < RANGE_MIN) {
+        return m;
+      }
+      found = true;
+      return `${mark}${lo}..${hi}${mark}`;
+    });
+    if (!found) return this.braceExpand();
+    const set = (0, exports.braceExpand)(marked, this.options);
+    for (const p of set) {
+      for (const portion of p.split('/')) {
+        const c = portion.indexOf('[');
+        if (c !== -1 && c < portion.lastIndexOf(mark)) {
+          return this.braceExpand();
+        }
+        if (!this.options.noext && inRepeatOrNegExt(portion, mark)) {
+          return this.braceExpand();
+        }
+      }
+    }
+    this.#rangeMark = mark;
+    return set;
   }
   parse(pattern) {
     (0, assert_valid_pattern_js_1.assertValidPattern)(pattern);
@@ -56946,114 +58268,38 @@ class Minimatch {
     // shortcuts
     if (pattern === '**') return exports.GLOBSTAR;
     if (pattern === '') return '';
-    // far and away, the most common glob pattern parts are
-    // *, *.*, and *.<ext>  Add a fast check method for those.
-    let m;
-    let fastTest = null;
-    if (m = pattern.match(starRE)) {
-      fastTest = options.dot ? starTestDot : starTest;
-    } else if (m = pattern.match(starDotExtRE)) {
-      fastTest = (options.nocase ? options.dot ? starDotExtTestNocaseDot : starDotExtTestNocase : options.dot ? starDotExtTestDot : starDotExtTest)(m[1]);
-    } else if (m = pattern.match(qmarksRE)) {
-      fastTest = (options.nocase ? options.dot ? qmarksTestNocaseDot : qmarksTestNocase : options.dot ? qmarksTestDot : qmarksTest)(m);
-    } else if (m = pattern.match(starDotStarRE)) {
-      fastTest = options.dot ? starDotStarTestDot : starDotStarTest;
-    } else if (m = pattern.match(dotStarRE)) {
-      fastTest = dotStarTest;
+    const {
+      nocase,
+      nocaseMagicOnly,
+      noext = false,
+      dot,
+      normalize
+    } = options;
+    const rangeMark = this.#rangeMark;
+    const lit = rangeMark && pattern.includes(rangeMark) ? undefined : literal(pattern, noext);
+    // in nocase mode, a literal with cased chars still needs a
+    // Matcher, unless nocaseMagicOnly is set.
+    if (lit !== undefined && !(nocase && !nocaseMagicOnly && pattern.toUpperCase() !== pattern.toLowerCase())) {
+      return this.#norm(lit);
     }
-    const re = ast_js_1.AST.fromGlob(pattern, this.options).toMMPattern();
-    if (fastTest && typeof re === 'object') {
-      // Avoids overriding in frozen environments
-      Reflect.defineProperty(re, 'test', {
-        value: fastTest
+    if (this.#pending) return PENDING;
+    let m = this.#matchers.get(pattern);
+    if (!m) {
+      if (!noext) assertValidExtglobs(pattern);
+      m = new nonrecursive_glob_match_1.Matcher(pattern, {
+        nocase,
+        noext,
+        dot,
+        normalize,
+        ...(rangeMark && {
+          rangeMark
+        })
       });
+      this.#matchers.set(pattern, m);
     }
-    return re;
+    return m;
   }
-  makeRe() {
-    if (this.regexp || this.regexp === false) return this.regexp;
-    // at this point, this.set is a 2d array of partial
-    // pattern strings, or "**".
-    //
-    // It's better to use .match().  This function shouldn't
-    // be used, really, but it's pretty convenient sometimes,
-    // when you just want to work with a regex.
-    const set = this.set;
-    if (!set.length) {
-      this.regexp = false;
-      return this.regexp;
-    }
-    const options = this.options;
-    const twoStar = options.noglobstar ? star : options.dot ? twoStarDot : twoStarNoDot;
-    const flags = new Set(options.nocase ? ['i'] : []);
-    // regexpify non-globstar patterns
-    // if ** is only item, then we just do one twoStar
-    // if ** is first, and there are more, prepend (\/|twoStar\/)? to next
-    // if ** is last, append (\/twoStar|) to previous
-    // if ** is in the middle, append (\/|\/twoStar\/) to previous
-    // then filter out GLOBSTAR symbols
-    let re = set.map(pattern => {
-      const pp = pattern.map(p => {
-        if (p instanceof RegExp) {
-          for (const f of p.flags.split('')) flags.add(f);
-        }
-        return typeof p === 'string' ? regExpEscape(p) : p === exports.GLOBSTAR ? exports.GLOBSTAR : p._src;
-      });
-      pp.forEach((p, i) => {
-        const next = pp[i + 1];
-        const prev = pp[i - 1];
-        if (p !== exports.GLOBSTAR || prev === exports.GLOBSTAR) {
-          return;
-        }
-        if (prev === undefined) {
-          if (next !== undefined && next !== exports.GLOBSTAR) {
-            pp[i + 1] = '(?:\\/|' + twoStar + '\\/)?' + next;
-          } else {
-            pp[i] = twoStar;
-          }
-        } else if (next === undefined) {
-          pp[i - 1] = prev + '(?:\\/|\\/' + twoStar + ')?';
-        } else if (next !== exports.GLOBSTAR) {
-          pp[i - 1] = prev + '(?:\\/|\\/' + twoStar + '\\/)' + next;
-          pp[i + 1] = exports.GLOBSTAR;
-        }
-      });
-      const filtered = pp.filter(p => p !== exports.GLOBSTAR);
-      // For partial matches, we need to make the pattern match
-      // any prefix of the full path. We do this by generating
-      // alternative patterns that match progressively longer prefixes.
-      if (this.partial && filtered.length >= 1) {
-        const prefixes = [];
-        for (let i = 1; i <= filtered.length; i++) {
-          prefixes.push(filtered.slice(0, i).join('/'));
-        }
-        return '(?:' + prefixes.join('|') + ')';
-      }
-      return filtered.join('/');
-    }).join('|');
-    // need to wrap in parens if we had more than one thing with |,
-    // otherwise only the first will be anchored to ^ and the last to $
-    const [open, close] = set.length > 1 ? ['(?:', ')'] : ['', ''];
-    // must match entire pattern
-    // ending in a * or ** will make it less strict.
-    re = '^' + open + re + close + '$';
-    // In partial mode, '/' should always match as it's a valid prefix for any pattern
-    if (this.partial) {
-      re = '^(?:\\/|' + open + re.slice(1, -1) + close + ')$';
-    }
-    // can match anything, as long as it's not this.
-    if (this.negate) re = '^(?!' + re + ').+$';
-    try {
-      this.regexp = new RegExp(re, [...flags].join(''));
-      /* c8 ignore start */
-    } catch {
-      // should be impossible
-      this.regexp = false;
-    }
-    /* c8 ignore stop */
-    return this.regexp;
-  }
-  slashSplit(p) {
+  #slashSplit(p) {
     // if p starts with // on windows, we preserve that
     // so that UNC paths aren't broken.  Otherwise, any number of
     // / characters are coalesced into one, unless
@@ -57068,7 +58314,6 @@ class Minimatch {
     }
   }
   match(f, partial = this.partial) {
-    this.debug('match', f, this.pattern);
     // short-circuit in the case of busted things.
     // comments, etc.
     if (this.comment) {
@@ -57081,19 +58326,29 @@ class Minimatch {
       return true;
     }
     const options = this.options;
-    // windows: need to use /, not \
-    if (this.isWindows) {
-      f = f.split('\\').join('/');
+    // treat the test path as a set of pathparts. If it was not just
+    // split or checked, check that it can match before splitting it.
+    let split = this.#cachedSplit(f);
+    if (!split) {
+      // the checks look at the path as given, so not if it is
+      // normalized
+      if (!partial && !this.#form && (this.#endCheck || this.#literalCheck) && lastChecked !== f) {
+        lastChecked = f;
+        const can = this.#canMatch(f);
+        if (can === 'no') return options.flipNegate ? false : this.negate;
+        if (can === 'yes') return options.flipNegate ? true : !this.negate;
+      }
+      split = this.#split(f);
     }
-    // treat the test path as a set of pathparts.
-    const ff = this.slashSplit(f);
-    this.debug(this.pattern, 'split', ff);
+    const ff = split.parts;
+    // the parts after level 2 resolves them, kept for the next pattern
+    // that tests the same path
+    const resolved = this.#level2 ? split.resolved ??= this.#levelTwoFileOptimize(ff) : ff;
     // just ONE of the pattern sets in this.set needs to match
     // in order for it to be valid.  If negating, then just one
     // match means that we have failed.
     // Either way, return on the first hit.
     const set = this.set;
-    this.debug(this.pattern, 'set', set);
     // Find the basename of the path by looking for the last non-empty segment
     let filename = ff[ff.length - 1];
     if (!filename) {
@@ -57101,12 +58356,11 @@ class Minimatch {
         filename = ff[i];
       }
     }
-    for (const pattern of set) {
-      let file = ff;
-      if (options.matchBase && pattern.length === 1) {
-        file = [filename];
-      }
-      const hit = this.matchOne(file, pattern, partial);
+    for (let r = 0; r < set.length; r++) {
+      const pattern = set[r];
+      const shape = partial ? undefined : this.#shapes[r];
+      // level 2 does not change a path of one portion
+      const hit = shape === 'base' ? portionMatch(pattern[0], filename) : shape ? this.#matchShape(resolved, pattern, shape) : options.matchBase && pattern.length === 1 ? this.#matchRow([filename], [filename], pattern, partial) : this.#matchRow(ff, resolved, pattern, partial);
       if (hit) {
         if (options.flipNegate) {
           return true;
@@ -57126,36 +58380,26 @@ class Minimatch {
   }
 }
 exports.Minimatch = Minimatch;
-/* c8 ignore start */
-var ast_js_2 = __webpack_require__(786);
-Object.defineProperty(exports, "AST", ({
-  enumerable: true,
-  get: function () {
-    return ast_js_2.AST;
-  }
-}));
-var escape_js_2 = __webpack_require__(789);
+var escape_js_2 = __webpack_require__(790);
 Object.defineProperty(exports, "escape", ({
   enumerable: true,
   get: function () {
     return escape_js_2.escape;
   }
 }));
-var unescape_js_2 = __webpack_require__(788);
+var unescape_js_2 = __webpack_require__(791);
 Object.defineProperty(exports, "unescape", ({
   enumerable: true,
   get: function () {
     return unescape_js_2.unescape;
   }
 }));
-/* c8 ignore stop */
-exports.minimatch.AST = ast_js_1.AST;
 exports.minimatch.Minimatch = Minimatch;
 exports.minimatch.escape = escape_js_1.escape;
 exports.minimatch.unescape = unescape_js_1.unescape;
 
 /***/ }),
-/* 783 */
+/* 784 */
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 "use strict";
@@ -57166,7 +58410,7 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports.EXPANSION_MAX_REWRITES = exports.EXPANSION_MAX_DEPTH = exports.EXPANSION_MAX_LENGTH = exports.EXPANSION_MAX = void 0;
 exports.expand = expand;
-const balanced_match_1 = __webpack_require__(784);
+const balanced_match_1 = __webpack_require__(785);
 const escSlash = '\0SLASH' + Math.random() + '\0';
 const escOpen = '\0OPEN' + Math.random() + '\0';
 const escClose = '\0CLOSE' + Math.random() + '\0';
@@ -57481,7 +58725,7 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
 }
 
 /***/ }),
-/* 784 */
+/* 785 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
@@ -57549,7 +58793,1022 @@ const range = (a, b, str) => {
 exports.range = range;
 
 /***/ }),
-/* 785 */
+/* 786 */
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.Matcher = void 0;
+const numeric_range_js_1 = __webpack_require__(787);
+const parse_class_js_1 = __webpack_require__(788);
+// the end of the pattern, or of a negated sub-pattern
+const MATCH = {
+  t: 'match',
+  id: 0
+};
+const extTypes = '!?+*@';
+const lit = ch => ({
+  t: 'lit',
+  ch
+});
+const reEscape = s => s.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
+// a RegExp that only matches `s`, with unicode case folding
+const newFoldRe = s => new RegExp(`^${reEscape(s)}$`, 'iu');
+// foldRe for one literal char. The same chars are in most patterns,
+// so keep them. A RegExp without the `g` or `y` flag has no state to
+// share.
+const foldCache = new Map();
+const foldRe = ch => {
+  let re = foldCache.get(ch);
+  if (!re) {
+    re = newFoldRe(ch);
+    if (foldCache.size >= 1000) foldCache.clear();
+    foldCache.set(ch, re);
+  }
+  return re;
+};
+const litMatch = (l, c) => {
+  if (c === l.ch) return true;
+  if (!l.re) return false;
+  const code = c.charCodeAt(0);
+  if (code >= 128) return l.re.test(c);
+  const ascii = l.ascii ??= new Uint8Array(128);
+  ascii[code] ||= l.re.test(c) ? 1 : 2;
+  return ascii[code] === 1;
+};
+const tokenize = (p, nocase, noext, form, mark) => {
+  const toks = [];
+  for (let i = 0; i < p.length;) {
+    const c = String.fromCodePoint(p.codePointAt(i));
+    if (mark) {
+      // a \ before a range would only escape its first char
+      const m = c === '\\' && p.startsWith(mark, i + 1) ? 1 : 0;
+      if (m || c === mark) {
+        const start = i + m + mark.length;
+        const end = p.indexOf(mark, start);
+        const r = /^(-?\d+)\.\.(-?\d+)$/.exec(p.slice(start, end));
+        const alts = end !== -1 && r && (0, numeric_range_js_1.numericRange)(r[1], r[2]);
+        if (alts) {
+          toks.push({
+            t: 'ext',
+            type: '@',
+            alts
+          });
+          i = end + mark.length;
+          continue;
+        }
+      }
+    }
+    if (c === '\\') {
+      // a trailing \ is a literal \
+      const e = p.codePointAt(i + 1);
+      const ch = e === undefined ? c : String.fromCodePoint(e);
+      toks.push(lit(ch));
+      i += 1 + ch.length;
+      continue;
+    }
+    if (c === '[') {
+      const [re, consumed] = (0, parse_class_js_1.parseClass)(p, i, nocase, form);
+      if (consumed) {
+        toks.push({
+          t: 'class',
+          re
+        });
+        i += consumed;
+        continue;
+      }
+    }
+    if (!noext && extTypes.includes(c) && p[i + 1] === '(') {
+      toks.push({
+        t: 'open',
+        type: c
+      });
+      i += 2;
+      continue;
+    }
+    toks.push(!noext && c === '|' ? {
+      t: 'bar'
+    } : !noext && c === ')' ? {
+      t: 'close'
+    } : c === '*' ? {
+      t: 'star'
+    } : c === '?' ? {
+      t: 'any'
+    } : lit(c));
+    i += c.length;
+  }
+  return toks;
+};
+// map each open token index to the index of its close token
+const pair = toks => {
+  const pairs = new Map();
+  const stack = [];
+  toks.forEach((tok, i) => {
+    if (tok.t === 'open') stack.push(i);else if (tok.t === 'close' && stack.length) pairs.set(stack.pop(), i);
+  });
+  return pairs;
+};
+// build the alternatives between start and end. An open token that
+// is not closed is never inside a closed extglob, so bar and close
+// tokens are only literal at the top level.
+const build = (toks, pairs, start, end, top) => {
+  let seq = [];
+  const alts = [seq];
+  for (let i = start; i < end; i++) {
+    const tok = toks[i];
+    const close = pairs.get(i);
+    if (tok.t === 'open' && close !== undefined) {
+      const sub = build(toks, pairs, i + 1, close, false);
+      seq.push({
+        t: 'ext',
+        type: tok.type,
+        alts: sub
+      });
+      i = close;
+    } else if (tok.t === 'bar' && !top) {
+      alts.push(seq = []);
+    } else if (tok.t === 'open') {
+      seq.push(lit(tok.type), lit('('));
+    } else if (tok.t === 'bar') {
+      seq.push(lit('|'));
+    } else if (tok.t === 'close') {
+      seq.push(lit(')'));
+    } else {
+      seq.push(tok);
+    }
+  }
+  return alts;
+};
+// normalize each run of literal chars as one string, so that a char
+// and the combining marks after it compose (or decompose) together.
+// Syntax is already parsed, so a char that normalizes to a syntax
+// char (such as full-width `＊` in NFKC) stays a literal.
+const normalize = (items, form) => {
+  const out = [];
+  let run = '';
+  const flush = () => {
+    for (const ch of run.normalize(form)) out.push(lit(ch));
+    run = '';
+  };
+  for (const it of items) {
+    if (it.t === 'lit') {
+      run += it.ch;
+      continue;
+    }
+    flush();
+    out.push(it.t === 'ext' ? {
+      ...it,
+      alts: it.alts.map(a => normalize(a, form))
+    } : it);
+  }
+  flush();
+  return out;
+};
+// the start node, and the number of node ids. Ids are dense, from 0
+// for the match node.
+const compile = (items, nocase) => {
+  let id = 1;
+  const split = out => ({
+    t: 'split',
+    id: id++,
+    out
+  });
+  const seq = (items, next) => items.reduceRight((next, it) => item(it, next), next);
+  const item = (it, next) => {
+    switch (it.t) {
+      case 'lit':
+        const re = nocase ? foldRe(it.ch) : undefined;
+        return {
+          t: 'lit',
+          id: id++,
+          ch: it.ch,
+          re,
+          next
+        };
+      case 'any':
+      case 'star':
+        return {
+          t: it.t,
+          id: id++,
+          next
+        };
+      case 'class':
+        return {
+          t: 'class',
+          id: id++,
+          re: it.re,
+          next
+        };
+    }
+    const alts = next => it.alts.map(a => seq(a, next));
+    switch (it.type) {
+      case '@':
+        return split(alts(next));
+      case '?':
+        return split([next, ...alts(next)]);
+      case '!':
+        return {
+          t: 'neg',
+          id: id++,
+          sub: split(alts(MATCH)),
+          next
+        };
+    }
+    // * and +, loop back after each match
+    const after = split([]);
+    const entry = split(alts(after));
+    after.out.push(next, entry);
+    return it.type === '*' ? after : entry;
+  };
+  const start = seq(items, MATCH);
+  return [start, id];
+};
+// one line per node, in the order that a walk from the start
+// reaches them. Edges point to node ids. The nodes of a negated
+// sub-pattern are indented under their negation.
+const show = start => {
+  const lines = [];
+  const seen = new Set();
+  const ref = n => n.t === 'match' ? 'match' : String(n.id);
+  const walk = (n, indent) => {
+    if (n.t === 'match' || seen.has(n)) return;
+    seen.add(n);
+    const line = desc => lines.push(`${indent}${n.id}: ${desc}`);
+    switch (n.t) {
+      case 'split':
+        line(`split -> ${n.out.map(ref).join(', ')}`);
+        for (const o of n.out) walk(o, indent);
+        return;
+      case 'neg':
+        line(`!(${ref(n.sub)}) -> ${ref(n.next)}`);
+        walk(n.sub, indent + '  ');
+        return walk(n.next, indent);
+      case 'lit':
+        line(`${JSON.stringify(n.ch)} -> ${ref(n.next)}`);
+        break;
+      case 'class':
+        line(`${n.re} -> ${ref(n.next)}`);
+        break;
+      default:
+        line(`${n.t === 'any' ? '?' : '*'} -> ${ref(n.next)}`);
+    }
+    walk(n.next, indent);
+  };
+  walk(start, '');
+  return [`start -> ${ref(start)}`, ...lines].join('\n');
+};
+// The threads at one position in the string. Each node thread is
+// only kept once, and runs with the same state are only kept once,
+// so that identical threads merge. The match node is not in
+// `threads`, because it can not step. It sets `match` instead.
+class State {
+  // set by the Sim, to mark the nodes that this state has
+  gen;
+  threads = [];
+  match = false;
+  runs = [];
+  // the sorted ids of the threads, with 0 for a match, once the
+  // state is done
+  ids = [];
+  constructor(gen) {
+    this.gen = gen;
+  }
+  // no threads, so nothing more can match
+  get dead() {
+    return !this.threads.length && !this.match && !this.runs.length;
+  }
+}
+// true if the two states hold the same threads
+const sameState = (a, b) => {
+  if (a.ids.length !== b.ids.length) return false;
+  if (a.runs.length !== b.runs.length) return false;
+  if (a.ids.some((id, i) => id !== b.ids[i])) return false;
+  return a.runs.every(r => b.runs.some(o => o.neg === r.neg && sameState(o.state, r.state)));
+};
+const marks = size => ({
+  has: new Float64Array(size),
+  seen: new Float64Array(size),
+  gen: 0
+});
+class Sim {
+  // `.` and `..` only match literal dots, even with `dot:true`
+  dots;
+  // the string starts with `.`, and `dot:true` is not set
+  dotStart;
+  #marks;
+  constructor(dots, dotStart, marks) {
+    this.dots = dots;
+    this.dotStart = dotStart;
+    this.#marks = marks;
+  }
+  state() {
+    return new State(++this.#marks.gen);
+  }
+  // sort the ids of a state, once it has all of its threads
+  done(state) {
+    state.ids = state.threads.map(n => n.id).sort((a, b) => a - b);
+    if (state.match) state.ids.unshift(MATCH.id);
+    return state;
+  }
+  // true the first time that the state walks through the node, so
+  // that loops in the graph stop
+  #visit(state, node) {
+    const {
+      seen
+    } = this.#marks;
+    if (seen[node.id] === state.gen) return false;
+    seen[node.id] = state.gen;
+    return true;
+  }
+  #addThread(state, node) {
+    const {
+      has
+    } = this.#marks;
+    if (has[node.id] === state.gen) return false;
+    has[node.id] = state.gen;
+    state.threads.push(node);
+    return true;
+  }
+  // wildcards only match a leading dot if `dot:true`. In a negated
+  // sub-pattern, this does not apply, because the negation itself
+  // can not match a leading dot.
+  restricted(i, top) {
+    return top && (this.dots || this.dotStart && i === 0);
+  }
+  add(state, node, i, top) {
+    switch (node.t) {
+      case 'split':
+        if (!this.#visit(state, node)) return;
+        for (const o of node.out) this.add(state, o, i, top);
+        return;
+      case 'neg':
+        if (!this.#visit(state, node)) return;
+        const sub = this.state();
+        this.add(sub, node.sub, i, false);
+        this.done(sub);
+        return this.addRun(state, {
+          t: 'run',
+          neg: node,
+          state: sub
+        }, i, top);
+      case 'star':
+        // a * can not start a dotfile, even if it matches nothing
+        if (this.restricted(i, top)) return;
+        if (this.#addThread(state, node)) this.add(state, node.next, i, top);
+        return;
+      case 'match':
+        state.match = true;
+        return;
+      default:
+        this.#addThread(state, node);
+    }
+  }
+  addRun(state, run, i, top) {
+    for (const r of state.runs) {
+      if (r.neg === run.neg && sameState(r.state, run.state)) return;
+    }
+    state.runs.push(run);
+    if (!run.state.match) {
+      this.add(state, run.neg.next, i, top);
+    }
+  }
+  // the threads after char `c`, at index `i`
+  step(state, c, i, top) {
+    const next = this.state();
+    for (const th of state.threads) {
+      switch (th.t) {
+        case 'lit':
+          if (litMatch(th, c)) {
+            this.add(next, th.next, i + 1, top);
+          }
+          break;
+        case 'any':
+          if (!this.restricted(i, top)) this.add(next, th.next, i + 1, top);
+          break;
+        case 'class':
+          if (!this.restricted(i, top) && th.re.test(c)) {
+            this.add(next, th.next, i + 1, top);
+          }
+          break;
+        case 'star':
+          if (!this.restricted(i, top)) this.add(next, th, i + 1, top);
+      }
+    }
+    if (!this.restricted(i, top)) {
+      for (const run of state.runs) {
+        // a sub-pattern with no threads can not match again, so the
+        // run stays the same
+        if (run.state.dead) {
+          this.addRun(next, run, i + 1, top);
+          continue;
+        }
+        const sub = this.step(run.state, c, i, false);
+        this.addRun(next, {
+          t: 'run',
+          neg: run.neg,
+          state: sub
+        }, i + 1, top);
+      }
+    }
+    return this.done(next);
+  }
+}
+// A canonical key for the threads in a state. States with the same
+// key hold the same threads, so they match the same strings.
+const stateKey = state => {
+  const ids = state.ids.join();
+  if (!state.runs.length) return ids;
+  const runs = state.runs.map(r => `${r.neg.id}(${stateKey(r.state)})`);
+  return `${ids}|${runs.sort().join('|')}`;
+};
+// The cache can hold about this many chars of state keys and
+// transitions. When it is full, it is cleared, so that a pattern
+// can not use an unbounded amount of memory.
+const DFA_BUDGET = 1 << 18;
+// A cache of the states that the simulation reaches, built as the
+// matcher is used. Each char of a string is then one Map lookup,
+// once the states that it leads to are known.
+//
+// The dot rules only restrict the first char of a dotfile (strings
+// that are only `.` or `..` do not use the cache). So a dotfile
+// starts at its own state, which takes its first step with the
+// restriction, and every other state takes steps without it.
+class Dfa {
+  #start;
+  #states = new Map();
+  #size = 0;
+  #plain;
+  #dotStart;
+  #sim;
+  #dotSim;
+  constructor(start, marks) {
+    this.#start = start;
+    this.#sim = new Sim(false, false, marks);
+    this.#dotSim = new Sim(false, true, marks);
+  }
+  #make(state) {
+    return {
+      state,
+      match: state.match,
+      dead: state.dead,
+      next: new Map()
+    };
+  }
+  #intern(state) {
+    const key = stateKey(state);
+    const found = this.#states.get(key);
+    if (found) return found;
+    if (this.#size > DFA_BUDGET) this.#clear();
+    const d = this.#make(state);
+    this.#states.set(key, d);
+    this.#size += key.length + 1;
+    return d;
+  }
+  #clear() {
+    this.#states.clear();
+    this.#size = 0;
+    this.#plain = undefined;
+    this.#dotStart = undefined;
+  }
+  start(dotStart) {
+    if (dotStart) {
+      if (this.#dotStart) return this.#dotStart;
+      const state = this.#dotSim.state();
+      this.#dotSim.add(state, this.#start, 0, true);
+      return this.#dotStart = this.#make(this.#dotSim.done(state));
+    }
+    if (this.#plain) return this.#plain;
+    const state = this.#sim.state();
+    this.#sim.add(state, this.#start, 0, true);
+    return this.#plain = this.#intern(this.#sim.done(state));
+  }
+  // the next state, after a miss in `d.ascii`
+  next(d, c) {
+    const code = c.charCodeAt(0);
+    const found = code < 128 ? undefined : d.next.get(c);
+    if (found) return found;
+    // the dotfile start is not in the cache, so it is never shared
+    const n = d === this.#dotStart ? this.#intern(this.#dotSim.step(d.state, c, 0, true)) : this.#intern(this.#sim.step(d.state, c, 1, true));
+    if (code < 128) {
+      if (!d.ascii) {
+        d.ascii = new Array(128);
+        this.#size += 128;
+      }
+      d.ascii[code] = n;
+    } else {
+      d.next.set(c, n);
+    }
+    this.#size++;
+    return n;
+  }
+}
+// the nodes in order, if the graph is a single chain
+const linear = start => {
+  const nodes = [];
+  for (let n = start; n.t !== 'match'; n = n.next) {
+    if (n.t === 'split' || n.t === 'neg') return undefined;
+    nodes.push(n);
+  }
+  return nodes;
+};
+// Match a chain of nodes. Each node other than `*` matches exactly
+// one char, so on a failure it is enough to go back to the last `*`
+// and let it match one more char. This takes at most
+// nodes.length * chars.length steps.
+const testLinear = (nodes, chars, start, end) => {
+  let ni = 0;
+  let ci = start;
+  let starNi = -1;
+  let starCi = 0;
+  while (ci < end) {
+    const n = nodes[ni];
+    if (n?.t === 'star') {
+      starNi = ni++;
+      starCi = ci;
+      continue;
+    }
+    const c = chars[ci];
+    if (n && (n.t === 'any' || n.t === 'lit' && litMatch(n, c) || n.t === 'class' && n.re.test(c))) {
+      ni++;
+      ci++;
+      continue;
+    }
+    if (starNi === -1) return false;
+    ni = starNi + 1;
+    ci = ++starCi;
+  }
+  while (nodes[ni]?.t === 'star') ni++;
+  return ni === nodes.length;
+};
+// The least and most chars that the items can match. These are only
+// bounds: a negation can match a string of any length, so it counts
+// as 0 to Infinity.
+const lengths = items => {
+  let min = 0;
+  let max = 0;
+  for (const it of items) {
+    const [lo, hi] = itemLengths(it);
+    min += lo;
+    max += hi;
+  }
+  return [min, max];
+};
+const itemLengths = it => {
+  if (it.t === 'star') return [0, Infinity];
+  if (it.t !== 'ext') return [1, 1];
+  if (it.type === '!') return [0, Infinity];
+  const alts = it.alts.map(lengths);
+  const min = Math.min(...alts.map(a => a[0]));
+  const max = Math.max(...alts.map(a => a[1]));
+  // a loop of alternatives that only match the empty string is empty
+  const loop = max === 0 ? 0 : Infinity;
+  return it.type === '@' ? [min, max] : it.type === '?' ? [0, max] : it.type === '*' ? [0, loop] : [min, loop];
+};
+// true if the chars from `start` match the literals
+const hasAffix = (lits, chars, start) => {
+  for (let j = 0; j < lits.length; j++) {
+    if (!litMatch(lits[j], chars[start + j])) return false;
+  }
+  return true;
+};
+// a `/`, or half of a surrogate pair
+const slashOrSurrogate = /[/\ud800-\udfff]/;
+const surrogate = /[\ud800-\udfff]/;
+// a string can be indexed by code point, unless it has surrogate
+// pairs
+const codePoints = s => surrogate.test(s) ? [...s] : s;
+const noSlash = s => {
+  if (s.includes('/')) {
+    throw new Error('can only match a single path portion, got: ' + s);
+  }
+};
+class Matcher {
+  pattern;
+  options;
+  #start;
+  // the number of node ids
+  #size;
+  #marks;
+  // the Sim for strings that are only `.` or `..`
+  #dotsSim;
+  // the string to compare, if the pattern has no magic. With
+  // `nocase:true`, the RegExp that folds case is made when it is
+  // first used.
+  #literal;
+  #literalFold = false;
+  #literalRe;
+  // the nodes between the prefix and suffix, if the graph is a
+  // single chain
+  #linear;
+  // the linear nodes are only `*` and `?`, so the length bounds and
+  // the prefix and suffix decide the match
+  #wild = false;
+  // the least and most chars that a match can have
+  #min = 0;
+  #max = Infinity;
+  // the literals that a match must start and end with. Each one
+  // matches exactly one char, and they are distinct items in the
+  // pattern, so a string that does not have them can not match.
+  #prefix = [];
+  #suffix = [];
+  // the prefix and suffix as strings, if they do not fold case
+  #prefixStr;
+  #suffixStr;
+  // there is a prefix or suffix to check
+  #affix = false;
+  #dfa;
+  #form;
+  constructor(pattern, options = {}) {
+    if (pattern.includes('/')) {
+      throw new Error('can only match a single path portion, got pattern: ' + pattern);
+    }
+    this.pattern = pattern;
+    this.options = options;
+    const {
+      nocase = false,
+      noext = false,
+      normalize: n
+    } = options;
+    this.#form = n === true ? 'NFC' : n || undefined;
+    // a pattern that is only an empty extglob is a literal string,
+    // except for `!()`, which matches any non-empty string
+    const literal = /^[?*+@]\(\)$/.test(pattern);
+    const toks = tokenize(pattern, nocase, noext || literal, this.#form, options.rangeMark);
+    let [items] = build(toks, pair(toks), 0, toks.length, true);
+    if (this.#form) items = normalize(items, this.#form);
+    const [start, size] = compile(items, nocase);
+    this.#start = start;
+    this.#size = size;
+    if (items.every(it => it.t === 'lit')) {
+      this.#literal = items.map(it => it.ch).join('');
+      this.#literalFold = nocase;
+    } else {
+      const lit = it => it.t !== 'lit' ? undefined : nocase ? {
+        ch: it.ch,
+        re: foldRe(it.ch)
+      } : {
+        ch: it.ch
+      };
+      for (const it of items) {
+        const l = lit(it);
+        if (!l) break;
+        this.#prefix.push(l);
+      }
+      for (let j = items.length - 1; j >= 0; j--) {
+        const l = lit(items[j]);
+        if (!l) break;
+        this.#suffix.unshift(l);
+      }
+      this.#affix = !!(this.#prefix.length || this.#suffix.length);
+      if (!nocase) {
+        this.#prefixStr = this.#prefix.map(l => l.ch).join('');
+        this.#suffixStr = this.#suffix.map(l => l.ch).join('');
+      }
+      this.#linear = linear(this.#start)?.slice(this.#prefix.length, -this.#suffix.length || undefined);
+      this.#wild = !!this.#linear?.every(n => n.t === 'star' || n.t === 'any');
+      const [min, max] = lengths(items);
+      this.#min = min;
+      this.#max = max;
+    }
+  }
+  test(s) {
+    // The `/` check uses the string as given, so with normalization it
+    // is a separate step. Otherwise, one scan finds both a `/` and the
+    // surrogate pairs that stop the string being indexed by code point.
+    if (this.#form) {
+      noSlash(s);
+      return this.#test(s.normalize(this.#form));
+    }
+    if (slashOrSurrogate.test(s)) {
+      noSlash(s);
+      return this.#test(s, [...s]);
+    }
+    return this.#test(s, s);
+  }
+  /**
+   * The same as {@link Matcher#test}, but the string is not checked
+   * for `/` chars, so the result for a string that has one is not
+   * defined. Only use it for a string that is known to be one path
+   * portion, such as a part of a path that was split on `/`. It can
+   * be faster, because some patterns do not need to look at each char
+   * of the string.
+   */
+  testUnchecked(s) {
+    return this.#test(this.#form ? s.normalize(this.#form) : s);
+  }
+  // Test a string that has no `/`. `chars` indexes it by code point.
+  // If it is not given, it is only found if a step needs it.
+  #test(s, chars) {
+    if (this.#literal !== undefined) {
+      return this.#literalFold ? (this.#literalRe ??= newFoldRe(this.#literal)).test(s) : s === this.#literal;
+    }
+    // the length check means that the prefix and suffix do not
+    // overlap. Without the chars, the length in code points is from
+    // half of the UTF-16 length (if each one is a surrogate pair) to
+    // all of it, which is often enough to know.
+    const min = this.#min;
+    const max = this.#max;
+    if (chars === undefined) {
+      const most = s.length;
+      const least = most + 1 >> 1;
+      if (most < min || least > max) return false;
+      if (least < min || most > max) chars = codePoints(s);
+    }
+    if (chars !== undefined && (chars.length < min || chars.length > max)) {
+      return false;
+    }
+    const prefix = this.#prefix.length;
+    if (this.#affix) {
+      if (this.#prefixStr !== undefined && this.#suffixStr !== undefined) {
+        if (!s.startsWith(this.#prefixStr) || !s.endsWith(this.#suffixStr)) {
+          return false;
+        }
+      } else {
+        chars ??= codePoints(s);
+        const end = chars.length - this.#suffix.length;
+        if (!hasAffix(this.#prefix, chars, 0) || !hasAffix(this.#suffix, chars, end)) {
+          return false;
+        }
+      }
+    }
+    const dotStart = !this.options.dot && s.startsWith('.');
+    if (this.#linear) {
+      // `.` and `..` only match literal dots, even with `dot:true`
+      if (s === '.' || s === '..') return false;
+      // only a literal can match the leading dot. A `*` can not
+      // start a dotfile, even if it matches nothing.
+      if (dotStart && !prefix) return false;
+      if (this.#wild) return true;
+      chars ??= codePoints(s);
+      const end = chars.length - this.#suffix.length;
+      return testLinear(this.#linear, chars, prefix, end);
+    }
+    chars ??= codePoints(s);
+    if (s === '.' || s === '..') {
+      this.#marks ??= marks(this.#size);
+      const sim = this.#dotsSim ??= new Sim(true, false, this.#marks);
+      const start = sim.state();
+      sim.add(start, this.#start, 0, true);
+      let state = sim.done(start);
+      for (let i = 0; i < chars.length; i++) {
+        state = sim.step(state, chars[i], i, true);
+      }
+      return state.match;
+    }
+    this.#marks ??= marks(this.#size);
+    const dfa = this.#dfa ??= new Dfa(this.#start, this.#marks);
+    let d = dfa.start(dotStart);
+    // read char codes from the string, so that a one-char string is
+    // only made for a cache miss
+    const str = chars === s;
+    for (let i = 0; i < chars.length; i++) {
+      if (d.dead) return false;
+      const code = str ? s.charCodeAt(i) : chars[i].charCodeAt(0);
+      d = d.ascii?.[code] ?? dfa.next(d, chars[i]);
+    }
+    return d.match;
+  }
+  /** a readable listing of the state machine */
+  toString() {
+    return show(this.#start);
+  }
+}
+exports.Matcher = Matcher;
+
+/***/ }),
+/* 787 */
+/***/ ((__unused_webpack_module, exports) => {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.numericRange = void 0;
+// One digit, or a class of digits from a to b.
+const digit = (a, b) => a === b ? {
+  t: 'lit',
+  ch: String(a)
+} : {
+  t: 'class',
+  re: new RegExp(`^[${a}-${b}]$`)
+};
+const prefix = (d, alts) => alts.map(s => [digit(d, d), ...s]);
+// The digit strings from a to b, which have the same length.
+const fixed = (a, b) => {
+  if (!a) return [[]];
+  let lo = +a[0];
+  let hi = +b[0];
+  const ra = a.slice(1);
+  const rb = b.slice(1);
+  if (lo === hi) return prefix(lo, fixed(ra, rb));
+  const zeros = '0'.repeat(ra.length);
+  const nines = '9'.repeat(ra.length);
+  const out = [];
+  if (ra !== zeros) out.push(...prefix(lo++, fixed(ra, nines)));
+  const last = rb === nines ? [] : prefix(hi--, fixed(zeros, rb));
+  if (lo <= hi) {
+    out.push([digit(lo, hi), ...Array.from(ra, () => digit(0, 9))]);
+  }
+  out.push(...last);
+  return out;
+};
+// The numbers from a to b, where 0 <= a <= b. If width is set, each
+// one has leading zeros to make it that many digits.
+const nonneg = (a, b, width) => {
+  if (width) {
+    return fixed(String(a).padStart(width, '0'), String(b).padStart(width, '0'));
+  }
+  const out = [];
+  for (let len = String(a).length; len <= String(b).length; len++) {
+    const lo = Math.max(a, len === 1 ? 0 : 10 ** (len - 1));
+    const hi = Math.min(b, 10 ** len - 1);
+    out.push(...fixed(String(lo), String(hi)));
+  }
+  return out;
+};
+/**
+ * The strings that the bash brace expansion `{lo..hi}` makes, as
+ * the alternatives of an `@(...)` extglob. Each one is a sequence of
+ * digits and digit classes, so there are only a few of them, even for
+ * a large range.
+ *
+ * If either end has a leading zero, such as `{01..10}`, each number
+ * has leading zeros to make it as long as the longer end, counting a
+ * `-` sign. So `{-05..3}` makes `-05` to `-01`, then `000` to `003`.
+ *
+ * Returns undefined if either end is not a safe integer.
+ */
+const numericRange = (loStr, hiStr) => {
+  let lo = Number(loStr);
+  let hi = Number(hiStr);
+  if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(hi)) return;
+  if (lo > hi) [lo, hi] = [hi, lo];
+  const padded = /^-?0\d/.test(loStr) || /^-?0\d/.test(hiStr);
+  const width = padded ? Math.max(loStr.length, hiStr.length) : 0;
+  const out = [];
+  if (lo < 0) {
+    const neg = nonneg(Math.max(-hi, 1), -lo, width && width - 1);
+    out.push(...neg.map(s => [{
+      t: 'lit',
+      ch: '-'
+    }, ...s]));
+  }
+  if (hi >= 0) out.push(...nonneg(Math.max(lo, 0), hi, width));
+  return out;
+};
+exports.numericRange = numericRange;
+
+/***/ }),
+/* 788 */
+/***/ ((__unused_webpack_module, exports) => {
+
+"use strict";
+
+
+// translate the various posix character classes into unicode properties
+// this works across all unicode locales
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.parseClass = void 0;
+// { <posix class>: [<translation>, negated]
+const posixClasses = {
+  '[:alnum:]': ['\\p{L}\\p{Nl}\\p{Nd}'],
+  '[:alpha:]': ['\\p{L}\\p{Nl}'],
+  '[:ascii:]': ['\\x' + '00-\\x' + '7f'],
+  '[:blank:]': ['\\p{Zs}\\t'],
+  '[:cntrl:]': ['\\p{Cc}'],
+  '[:digit:]': ['\\p{Nd}'],
+  '[:graph:]': ['\\p{Z}\\p{C}', true],
+  '[:lower:]': ['\\p{Ll}'],
+  '[:print:]': ['\\p{C}', true],
+  '[:punct:]': ['\\p{P}\\p{S}'],
+  '[:space:]': ['\\p{Z}\\t\\r\\n\\v\\f'],
+  '[:upper:]': ['\\p{Lu}'],
+  '[:word:]': ['\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}'],
+  '[:xdigit:]': ['A-Fa-f0-9']
+};
+// only need to escape a few things inside of brace expressions
+// escapes: [ \ ] -
+const braceEscape = s => s.replace(/[[\]\\-]/g, '\\$&');
+const noMatch = /$./;
+// Takes a glob string at a posix brace expression. Returns a RegExp
+// that tests one character, and the number of glob chars consumed.
+// If the class is not closed, consumed is 0, and the `[` must be
+// treated as a literal character.
+// Out of order ranges are removed. If nothing is left, the RegExp
+// is `/$./`, and the rest of the glob is consumed, so that the
+// whole glob cannot match.
+const parseClass = (glob, position, nocase = false, form) => {
+  // normalize one class member, if it stays one code point
+  const norm = c => {
+    const n = form ? c.normalize(form) : c;
+    return [...n].length === 1 ? n : c;
+  };
+  const pos = position;
+  /* c8 ignore start */
+  if (glob.charAt(pos) !== '[') {
+    throw new Error('not in a brace expression');
+  }
+  /* c8 ignore stop */
+  const ranges = [];
+  const negs = [];
+  let i = pos + 1;
+  let sawStart = false;
+  let escaping = false;
+  let negate = false;
+  let endPos = pos;
+  let rangeStart = '';
+  WHILE: while (i < glob.length) {
+    const c = String.fromCodePoint(glob.codePointAt(i));
+    if ((c === '!' || c === '^') && i === pos + 1) {
+      negate = true;
+      i++;
+      continue;
+    }
+    if (c === ']' && sawStart && !escaping) {
+      endPos = i + 1;
+      break;
+    }
+    sawStart = true;
+    if (c === '\\') {
+      if (!escaping) {
+        escaping = true;
+        i++;
+        continue;
+      }
+      // escaped \ char, fall through and treat like normal char
+    }
+    if (c === '[' && !escaping) {
+      // either a posix class, a collation equivalent, or just a [
+      for (const [cls, [unip, neg]] of Object.entries(posixClasses)) {
+        if (glob.startsWith(cls, i)) {
+          // invalid, [a-[] is fine, but not [a-[:alpha]]
+          if (rangeStart) {
+            return [noMatch, glob.length - pos];
+          }
+          i += cls.length;
+          if (neg) negs.push(unip);else ranges.push(unip);
+          continue WHILE;
+        }
+      }
+    }
+    // now it's just a normal character, effectively
+    escaping = false;
+    const n = norm(c);
+    if (rangeStart) {
+      // throw this range away if it's not valid, but others
+      // can still match.
+      if (n.codePointAt(0) > rangeStart.codePointAt(0)) {
+        ranges.push(braceEscape(rangeStart) + '-' + braceEscape(n));
+      } else if (n === rangeStart) {
+        ranges.push(braceEscape(n));
+      }
+      rangeStart = '';
+      i += c.length;
+      continue;
+    }
+    // now might be the start of a range.
+    // can be either c-d or c-] or c<more...>] or c] at this point
+    if (glob.startsWith('-]', i + c.length)) {
+      ranges.push(braceEscape(n + '-'));
+      i += c.length + 1;
+      continue;
+    }
+    if (glob.startsWith('-', i + c.length)) {
+      rangeStart = n;
+      i += c.length + 1;
+      continue;
+    }
+    // not the start of a range, just a single character
+    ranges.push(braceEscape(n));
+    i += c.length;
+  }
+  if (endPos < i) {
+    // didn't see the end of the class, not a valid class,
+    // but might still be valid as a literal match.
+    return [noMatch, 0];
+  }
+  // if we got no ranges and no negates, then we have a range that
+  // cannot possibly match anything, and that poisons the whole glob
+  if (!ranges.length && !negs.length) {
+    return [noMatch, glob.length - pos];
+  }
+  const sranges = '[' + (negate ? '^' : '') + ranges.join('') + ']';
+  const snegs = '[' + (negate ? '' : '^') + negs.join('') + ']';
+  const comb = '^' + (ranges.length && negs.length ? '(' + sranges + '|' + snegs + ')' : ranges.length ? sranges : snegs);
+  return [new RegExp(comb, nocase ? 'iu' : 'u'), endPos - pos];
+};
+exports.parseClass = parseClass;
+
+/***/ }),
+/* 789 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
@@ -57571,866 +59830,59 @@ const assertValidPattern = pattern => {
 exports.assertValidPattern = assertValidPattern;
 
 /***/ }),
-/* 786 */
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
-
-"use strict";
-
-
-// parse a single path portion
-var _a;
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.AST = void 0;
-const brace_expressions_js_1 = __webpack_require__(787);
-const unescape_js_1 = __webpack_require__(788);
-const types = new Set(['!', '?', '+', '*', '@']);
-const isExtglobType = c => types.has(c);
-const isExtglobAST = c => isExtglobType(c.type);
-// Map of which extglob types can adopt the children of a nested extglob
-//
-// anything but ! can adopt a matching type:
-// +(a|+(b|c)|d) => +(a|b|c|d)
-// *(a|*(b|c)|d) => *(a|b|c|d)
-// @(a|@(b|c)|d) => @(a|b|c|d)
-// ?(a|?(b|c)|d) => ?(a|b|c|d)
-//
-// * can adopt anything, because 0 or repetition is allowed
-// *(a|?(b|c)|d) => *(a|b|c|d)
-// *(a|+(b|c)|d) => *(a|b|c|d)
-// *(a|@(b|c)|d) => *(a|b|c|d)
-//
-// + can adopt @, because 1 or repetition is allowed
-// +(a|@(b|c)|d) => +(a|b|c|d)
-//
-// + and @ CANNOT adopt *, because 0 would be allowed
-// +(a|*(b|c)|d) => would match "", on *(b|c)
-// @(a|*(b|c)|d) => would match "", on *(b|c)
-//
-// + and @ CANNOT adopt ?, because 0 would be allowed
-// +(a|?(b|c)|d) => would match "", on ?(b|c)
-// @(a|?(b|c)|d) => would match "", on ?(b|c)
-//
-// ? can adopt @, because 0 or 1 is allowed
-// ?(a|@(b|c)|d) => ?(a|b|c|d)
-//
-// ? and @ CANNOT adopt * or +, because >1 would be allowed
-// ?(a|*(b|c)|d) => would match bbb on *(b|c)
-// @(a|*(b|c)|d) => would match bbb on *(b|c)
-// ?(a|+(b|c)|d) => would match bbb on +(b|c)
-// @(a|+(b|c)|d) => would match bbb on +(b|c)
-//
-// ! CANNOT adopt ! (nothing else can either)
-// !(a|!(b|c)|d) => !(a|b|c|d) would fail to match on b (not not b|c)
-//
-// ! can adopt @
-// !(a|@(b|c)|d) => !(a|b|c|d)
-//
-// ! CANNOT adopt *
-// !(a|*(b|c)|d) => !(a|b|c|d) would match on bbb, not allowed
-//
-// ! CANNOT adopt +
-// !(a|+(b|c)|d) => !(a|b|c|d) would match on bbb, not allowed
-//
-// ! CANNOT adopt ?
-// x!(a|?(b|c)|d) => x!(a|b|c|d) would fail to match "x"
-const adoptionMap = new Map([['!', ['@']], ['?', ['?', '@']], ['@', ['@']], ['*', ['*', '+', '?', '@']], ['+', ['+', '@']]]);
-// nested extglobs that can be adopted in, but with the addition of
-// a blank '' element.
-const adoptionWithSpaceMap = new Map([['!', ['?']], ['@', ['?']], ['+', ['?', '*']]]);
-// union of the previous two maps
-const adoptionAnyMap = new Map([['!', ['?', '@']], ['?', ['?', '@']], ['@', ['?', '@']], ['*', ['*', '+', '?', '@']], ['+', ['+', '@', '?', '*']]]);
-// Extglobs that can take over their parent if they are the only child
-// the key is parent, value maps child to resulting extglob parent type
-// '@' is omitted because it's a special case. An `@` extglob with a single
-// member can always be usurped by that subpattern.
-const usurpMap = new Map([['!', new Map([['!', '@']])], ['?', new Map([['*', '*'], ['+', '*']])], ['@', new Map([['!', '!'], ['?', '?'], ['@', '@'], ['*', '*'], ['+', '+']])], ['+', new Map([['?', '*'], ['*', '*']])]]);
-// Patterns that get prepended to bind to the start of either the
-// entire string, or just a single path portion, to prevent dots
-// and/or traversal patterns, when needed.
-// Exts don't need the ^ or / bit, because the root binds that already.
-const startNoTraversal = '(?!(?:^|/)\\.\\.?(?:$|/))';
-const startNoDot = '(?!\\.)';
-// characters that indicate a start of pattern needs the "no dots" bit,
-// because a dot *might* be matched. ( is not in the list, because in
-// the case of a child extglob, it will handle the prevention itself.
-const addPatternStart = new Set(['[', '.']);
-// cases where traversal is A-OK, no dot prevention needed
-const justDots = new Set(['..', '.']);
-const reSpecials = new Set('().*{}+?[]^$\\!');
-const regExpEscape = s => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-// any single thing other than /
-const qmark = '[^/]';
-// * => any number of characters
-const star = qmark + '*?';
-// use + when we need to ensure that *something* matches, because the * is
-// the only thing in the path portion.
-const starNoEmpty = qmark + '+?';
-// remove the \ chars that we added if we end up doing a nonmagic compare
-// const deslash = (s: string) => s.replace(/\\(.)/g, '$1')
-let ID = 0;
-class AST {
-  type;
-  #root;
-  #hasMagic;
-  #uflag = false;
-  #parts = [];
-  #parent;
-  #parentIndex;
-  #negs;
-  #filledNegs = false;
-  #options;
-  #toString;
-  // set to true if it's an extglob with no children
-  // (which really means one child of '')
-  #emptyExt = false;
-  id = ++ID;
-  get depth() {
-    return (this.#parent?.depth ?? -1) + 1;
-  }
-  [Symbol.for('nodejs.util.inspect.custom')]() {
-    return {
-      '@@type': 'AST',
-      id: this.id,
-      type: this.type,
-      root: this.#root.id,
-      parent: this.#parent?.id,
-      depth: this.depth,
-      partsLength: this.#parts.length,
-      parts: this.#parts
-    };
-  }
-  constructor(type, parent, options = {}) {
-    this.type = type;
-    // extglobs are inherently magical
-    if (type) this.#hasMagic = true;
-    this.#parent = parent;
-    this.#root = this.#parent ? this.#parent.#root : this;
-    this.#options = this.#root === this ? options : this.#root.#options;
-    this.#negs = this.#root === this ? [] : this.#root.#negs;
-    if (type === '!' && !this.#root.#filledNegs) this.#negs.push(this);
-    this.#parentIndex = this.#parent ? this.#parent.#parts.length : 0;
-  }
-  get hasMagic() {
-    /* c8 ignore start */
-    if (this.#hasMagic !== undefined) return this.#hasMagic;
-    /* c8 ignore stop */
-    for (const p of this.#parts) {
-      if (typeof p === 'string') continue;
-      if (p.type || p.hasMagic) return this.#hasMagic = true;
-    }
-    // note: will be undefined until we generate the regexp src and find out
-    return this.#hasMagic;
-  }
-  // reconstructs the pattern
-  toString() {
-    return this.#toString !== undefined ? this.#toString : !this.type ? this.#toString = this.#parts.map(p => String(p)).join('') : this.#toString = this.type + '(' + this.#parts.map(p => String(p)).join('|') + ')';
-  }
-  #fillNegs() {
-    /* c8 ignore start */
-    if (this !== this.#root) throw new Error('should only call on root');
-    if (this.#filledNegs) return this;
-    /* c8 ignore stop */
-    // call toString() once to fill this out
-    this.toString();
-    this.#filledNegs = true;
-    let n;
-    while (n = this.#negs.pop()) {
-      if (n.type !== '!') continue;
-      // walk up the tree, appending everthing that comes AFTER parentIndex
-      let p = n;
-      let pp = p.#parent;
-      while (pp) {
-        for (let i = p.#parentIndex + 1; !pp.type && i < pp.#parts.length; i++) {
-          for (const part of n.#parts) {
-            /* c8 ignore start */
-            if (typeof part === 'string') {
-              throw new Error('string part in extglob AST??');
-            }
-            /* c8 ignore stop */
-            part.copyIn(pp.#parts[i]);
-          }
-        }
-        p = pp;
-        pp = p.#parent;
-      }
-    }
-    return this;
-  }
-  push(...parts) {
-    for (const p of parts) {
-      if (p === '') continue;
-      /* c8 ignore start */
-      if (typeof p !== 'string' && !(p instanceof _a && p.#parent === this)) {
-        throw new Error('invalid part: ' + p);
-      }
-      /* c8 ignore stop */
-      this.#parts.push(p);
-    }
-  }
-  toJSON() {
-    const ret = this.type === null ? this.#parts.slice().map(p => typeof p === 'string' ? p : p.toJSON()) : [this.type, ...this.#parts.map(p => p.toJSON())];
-    if (this.isStart() && !this.type) ret.unshift([]);
-    if (this.isEnd() && (this === this.#root || this.#root.#filledNegs && this.#parent?.type === '!')) {
-      ret.push({});
-    }
-    return ret;
-  }
-  isStart() {
-    if (this.#root === this) return true;
-    // if (this.type) return !!this.#parent?.isStart()
-    if (!this.#parent?.isStart()) return false;
-    if (this.#parentIndex === 0) return true;
-    // if everything AHEAD of this is a negation, then it's still the "start"
-    const p = this.#parent;
-    for (let i = 0; i < this.#parentIndex; i++) {
-      const pp = p.#parts[i];
-      if (!(pp instanceof _a && pp.type === '!')) {
-        return false;
-      }
-    }
-    return true;
-  }
-  isEnd() {
-    if (this.#root === this) return true;
-    if (this.#parent?.type === '!') return true;
-    if (!this.#parent?.isEnd()) return false;
-    if (!this.type) return this.#parent?.isEnd();
-    // if not root, it'll always have a parent
-    /* c8 ignore start */
-    const pl = this.#parent ? this.#parent.#parts.length : 0;
-    /* c8 ignore stop */
-    return this.#parentIndex === pl - 1;
-  }
-  copyIn(part) {
-    if (typeof part === 'string') this.push(part);else this.push(part.clone(this));
-  }
-  clone(parent) {
-    const c = new _a(this.type, parent);
-    for (const p of this.#parts) {
-      c.copyIn(p);
-    }
-    return c;
-  }
-  static #parseAST(str, ast, pos, opt, extDepth) {
-    const maxDepth = opt.maxExtglobRecursion ?? 2;
-    let escaping = false;
-    let inBrace = false;
-    let braceStart = -1;
-    let braceNeg = false;
-    if (ast.type === null) {
-      // outside of a extglob, append until we find a start
-      let i = pos;
-      let acc = '';
-      while (i < str.length) {
-        const c = str.charAt(i++);
-        // still accumulate escapes at this point, but we do ignore
-        // starts that are escaped
-        if (escaping || c === '\\') {
-          escaping = !escaping;
-          acc += c;
-          continue;
-        }
-        if (inBrace) {
-          if (i === braceStart + 1) {
-            if (c === '^' || c === '!') {
-              braceNeg = true;
-            }
-          } else if (c === ']' && !(i === braceStart + 2 && braceNeg)) {
-            inBrace = false;
-          }
-          acc += c;
-          continue;
-        } else if (c === '[') {
-          inBrace = true;
-          braceStart = i;
-          braceNeg = false;
-          acc += c;
-          continue;
-        }
-        // we don't have to check for adoption here, because that's
-        // done at the other recursion point.
-        const doRecurse = !opt.noext && isExtglobType(c) && str.charAt(i) === '(' && extDepth <= maxDepth;
-        if (doRecurse) {
-          ast.push(acc);
-          acc = '';
-          const ext = new _a(c, ast);
-          i = _a.#parseAST(str, ext, i, opt, extDepth + 1);
-          ast.push(ext);
-          continue;
-        }
-        acc += c;
-      }
-      ast.push(acc);
-      return i;
-    }
-    // some kind of extglob, pos is at the (
-    // find the next | or )
-    let i = pos + 1;
-    let part = new _a(null, ast);
-    const parts = [];
-    let acc = '';
-    while (i < str.length) {
-      const c = str.charAt(i++);
-      // still accumulate escapes at this point, but we do ignore
-      // starts that are escaped
-      if (escaping || c === '\\') {
-        escaping = !escaping;
-        acc += c;
-        continue;
-      }
-      if (inBrace) {
-        if (i === braceStart + 1) {
-          if (c === '^' || c === '!') {
-            braceNeg = true;
-          }
-        } else if (c === ']' && !(i === braceStart + 2 && braceNeg)) {
-          inBrace = false;
-        }
-        acc += c;
-        continue;
-      } else if (c === '[') {
-        inBrace = true;
-        braceStart = i;
-        braceNeg = false;
-        acc += c;
-        continue;
-      }
-      const doRecurse = !opt.noext && isExtglobType(c) && str.charAt(i) === '(' && (/* c8 ignore start - the maxDepth is sufficient here */
-      extDepth <= maxDepth || ast && ast.#canAdoptType(c));
-      /* c8 ignore stop */
-      if (doRecurse) {
-        const depthAdd = ast && ast.#canAdoptType(c) ? 0 : 1;
-        part.push(acc);
-        acc = '';
-        const ext = new _a(c, part);
-        part.push(ext);
-        i = _a.#parseAST(str, ext, i, opt, extDepth + depthAdd);
-        continue;
-      }
-      if (c === '|') {
-        part.push(acc);
-        acc = '';
-        parts.push(part);
-        part = new _a(null, ast);
-        continue;
-      }
-      if (c === ')') {
-        if (acc === '' && ast.#parts.length === 0) {
-          ast.#emptyExt = true;
-        }
-        part.push(acc);
-        acc = '';
-        ast.push(...parts, part);
-        return i;
-      }
-      acc += c;
-    }
-    // unfinished extglob
-    // if we got here, it was a malformed extglob! not an extglob, but
-    // maybe something else in there.
-    ast.type = null;
-    ast.#hasMagic = undefined;
-    ast.#parts = [str.substring(pos - 1)];
-    return i;
-  }
-  #canAdoptWithSpace(child) {
-    return this.#canAdopt(child, adoptionWithSpaceMap);
-  }
-  #canAdopt(child, map = adoptionMap) {
-    if (!child || typeof child !== 'object' || child.type !== null || child.#parts.length !== 1 || this.type === null) {
-      return false;
-    }
-    const gc = child.#parts[0];
-    if (!gc || typeof gc !== 'object' || gc.type === null) {
-      return false;
-    }
-    return this.#canAdoptType(gc.type, map);
-  }
-  #canAdoptType(c, map = adoptionAnyMap) {
-    return !!map.get(this.type)?.includes(c);
-  }
-  #adoptWithSpace(child, index) {
-    const gc = child.#parts[0];
-    const blank = new _a(null, gc, this.options);
-    blank.#parts.push('');
-    gc.push(blank);
-    this.#adopt(child, index);
-  }
-  #adopt(child, index) {
-    const gc = child.#parts[0];
-    this.#parts.splice(index, 1, ...gc.#parts);
-    for (const p of gc.#parts) {
-      if (typeof p === 'object') p.#parent = this;
-    }
-    this.#toString = undefined;
-  }
-  #canUsurpType(c) {
-    const m = usurpMap.get(this.type);
-    return !!m?.has(c);
-  }
-  #canUsurp(child) {
-    if (!child || typeof child !== 'object' || child.type !== null || child.#parts.length !== 1 || this.type === null || this.#parts.length !== 1) {
-      return false;
-    }
-    const gc = child.#parts[0];
-    if (!gc || typeof gc !== 'object' || gc.type === null) {
-      return false;
-    }
-    return this.#canUsurpType(gc.type);
-  }
-  #usurp(child) {
-    const m = usurpMap.get(this.type);
-    const gc = child.#parts[0];
-    const nt = m?.get(gc.type);
-    /* c8 ignore start - impossible */
-    if (!nt) return false;
-    /* c8 ignore stop */
-    this.#parts = gc.#parts;
-    for (const p of this.#parts) {
-      if (typeof p === 'object') {
-        p.#parent = this;
-      }
-    }
-    this.type = nt;
-    this.#toString = undefined;
-    this.#emptyExt = false;
-  }
-  static fromGlob(pattern, options = {}) {
-    const ast = new _a(null, undefined, options);
-    _a.#parseAST(pattern, ast, 0, options, 0);
-    return ast;
-  }
-  // returns the regular expression if there's magic, or the unescaped
-  // string if not.
-  toMMPattern() {
-    // should only be called on root
-    /* c8 ignore start */
-    if (this !== this.#root) return this.#root.toMMPattern();
-    /* c8 ignore stop */
-    const glob = this.toString();
-    const [re, body, hasMagic, uflag] = this.toRegExpSource();
-    // if we're in nocase mode, and not nocaseMagicOnly, then we do
-    // still need a regular expression if we have to case-insensitively
-    // match capital/lowercase characters.
-    const anyMagic = hasMagic || this.#hasMagic || this.#options.nocase && !this.#options.nocaseMagicOnly && glob.toUpperCase() !== glob.toLowerCase();
-    if (!anyMagic) {
-      return body;
-    }
-    const flags = (this.#options.nocase ? 'i' : '') + (uflag ? 'u' : '');
-    return Object.assign(new RegExp(`^${re}$`, flags), {
-      _src: re,
-      _glob: glob
-    });
-  }
-  get options() {
-    return this.#options;
-  }
-  // returns the string match, the regexp source, whether there's magic
-  // in the regexp (so a regular expression is required) and whether or
-  // not the uflag is needed for the regular expression (for posix classes)
-  // TODO: instead of injecting the start/end at this point, just return
-  // the BODY of the regexp, along with the start/end portions suitable
-  // for binding the start/end in either a joined full-path makeRe context
-  // (where we bind to (^|/), or a standalone matchPart context (where
-  // we bind to ^, and not /).  Otherwise slashes get duped!
-  //
-  // In part-matching mode, the start is:
-  // - if not isStart: nothing
-  // - if traversal possible, but not allowed: ^(?!\.\.?$)
-  // - if dots allowed or not possible: ^
-  // - if dots possible and not allowed: ^(?!\.)
-  // end is:
-  // - if not isEnd(): nothing
-  // - else: $
-  //
-  // In full-path matching mode, we put the slash at the START of the
-  // pattern, so start is:
-  // - if first pattern: same as part-matching mode
-  // - if not isStart(): nothing
-  // - if traversal possible, but not allowed: /(?!\.\.?(?:$|/))
-  // - if dots allowed or not possible: /
-  // - if dots possible and not allowed: /(?!\.)
-  // end is:
-  // - if last pattern, same as part-matching mode
-  // - else nothing
-  //
-  // Always put the (?:$|/) on negated tails, though, because that has to be
-  // there to bind the end of the negated pattern portion, and it's easier to
-  // just stick it in now rather than try to inject it later in the middle of
-  // the pattern.
-  //
-  // We can just always return the same end, and leave it up to the caller
-  // to know whether it's going to be used joined or in parts.
-  // And, if the start is adjusted slightly, can do the same there:
-  // - if not isStart: nothing
-  // - if traversal possible, but not allowed: (?:/|^)(?!\.\.?$)
-  // - if dots allowed or not possible: (?:/|^)
-  // - if dots possible and not allowed: (?:/|^)(?!\.)
-  //
-  // But it's better to have a simpler binding without a conditional, for
-  // performance, so probably better to return both start options.
-  //
-  // Then the caller just ignores the end if it's not the first pattern,
-  // and the start always gets applied.
-  //
-  // But that's always going to be $ if it's the ending pattern, or nothing,
-  // so the caller can just attach $ at the end of the pattern when building.
-  //
-  // So the todo is:
-  // - better detect what kind of start is needed
-  // - return both flavors of starting pattern
-  // - attach $ at the end of the pattern when creating the actual RegExp
-  //
-  // Ah, but wait, no, that all only applies to the root when the first pattern
-  // is not an extglob. If the first pattern IS an extglob, then we need all
-  // that dot prevention biz to live in the extglob portions, because eg
-  // +(*|.x*) can match .xy but not .yx.
-  //
-  // So, return the two flavors if it's #root and the first child is not an
-  // AST, otherwise leave it to the child AST to handle it, and there,
-  // use the (?:^|/) style of start binding.
-  //
-  // Even simplified further:
-  // - Since the start for a join is eg /(?!\.) and the start for a part
-  // is ^(?!\.), we can just prepend (?!\.) to the pattern (either root
-  // or start or whatever) and prepend ^ or / at the Regexp construction.
-  toRegExpSource(allowDot) {
-    const dot = allowDot ?? !!this.#options.dot;
-    if (this.#root === this) {
-      this.#flatten();
-      this.#fillNegs();
-    }
-    if (!isExtglobAST(this)) {
-      const noEmpty = this.isStart() && this.isEnd() && !this.#parts.some(s => typeof s !== 'string');
-      const src = this.#parts.map(p => {
-        const [re, _, hasMagic, uflag] = typeof p === 'string' ? _a.#parseGlob(p, this.#hasMagic, noEmpty) : p.toRegExpSource(allowDot);
-        this.#hasMagic = this.#hasMagic || hasMagic;
-        this.#uflag = this.#uflag || uflag;
-        return re;
-      }).join('');
-      let start = '';
-      if (this.isStart()) {
-        if (typeof this.#parts[0] === 'string') {
-          // this is the string that will match the start of the pattern,
-          // so we need to protect against dots and such.
-          // '.' and '..' cannot match unless the pattern is that exactly,
-          // even if it starts with . or dot:true is set.
-          const dotTravAllowed = this.#parts.length === 1 && justDots.has(this.#parts[0]);
-          if (!dotTravAllowed) {
-            const aps = addPatternStart;
-            // check if we have a possibility of matching . or ..,
-            // and prevent that.
-            const needNoTrav =
-            // dots are allowed, and the pattern starts with [ or .
-            dot && aps.has(src.charAt(0)) ||
-            // the pattern starts with \., and then [ or .
-            src.startsWith('\\.') && aps.has(src.charAt(2)) ||
-            // the pattern starts with \.\., and then [ or .
-            src.startsWith('\\.\\.') && aps.has(src.charAt(4));
-            // no need to prevent dots if it can't match a dot, or if a
-            // sub-pattern will be preventing it anyway.
-            const needNoDot = !dot && !allowDot && aps.has(src.charAt(0));
-            start = needNoTrav ? startNoTraversal : needNoDot ? startNoDot : '';
-          }
-        }
-      }
-      // append the "end of path portion" pattern to negation tails
-      let end = '';
-      if (this.isEnd() && this.#root.#filledNegs && this.#parent?.type === '!') {
-        end = '(?:$|\\/)';
-      }
-      const final = start + src + end;
-      return [final, (0, unescape_js_1.unescape)(src), this.#hasMagic = !!this.#hasMagic, this.#uflag];
-    }
-    // We need to calculate the body *twice* if it's a repeat pattern
-    // at the start, once in nodot mode, then again in dot mode, so a
-    // pattern like *(?) can match 'x.y'
-    const repeated = this.type === '*' || this.type === '+';
-    // some kind of extglob
-    const start = this.type === '!' ? '(?:(?!(?:' : '(?:';
-    let body = this.#partsToRegExp(dot);
-    if (this.isStart() && this.isEnd() && !body && this.type !== '!') {
-      // invalid extglob, has to at least be *something* present, if it's
-      // the entire path portion.
-      const s = this.toString();
-      const me = this;
-      me.#parts = [s];
-      me.type = null;
-      me.#hasMagic = undefined;
-      return [s, (0, unescape_js_1.unescape)(this.toString()), false, false];
-    }
-    let bodyDotAllowed = !repeated || allowDot || dot || !startNoDot ? '' : this.#partsToRegExp(true);
-    if (bodyDotAllowed === body) {
-      bodyDotAllowed = '';
-    }
-    if (bodyDotAllowed) {
-      body = `(?:${body})(?:${bodyDotAllowed})*?`;
-    }
-    // an empty !() is exactly equivalent to a starNoEmpty
-    let final = '';
-    if (this.type === '!' && this.#emptyExt) {
-      final = (this.isStart() && !dot ? startNoDot : '') + starNoEmpty;
-    } else {
-      const close = this.type === '!' ?
-      // !() must match something,but !(x) can match ''
-      '))' + (this.isStart() && !dot && !allowDot ? startNoDot : '') + star + ')' : this.type === '@' ? ')' : this.type === '?' ? ')?' : this.type === '+' && bodyDotAllowed ? ')' : this.type === '*' && bodyDotAllowed ? `)?` : `)${this.type}`;
-      final = start + body + close;
-    }
-    return [final, (0, unescape_js_1.unescape)(body), this.#hasMagic = !!this.#hasMagic, this.#uflag];
-  }
-  #flatten() {
-    if (!isExtglobAST(this)) {
-      for (const p of this.#parts) {
-        if (typeof p === 'object') {
-          p.#flatten();
-        }
-      }
-    } else {
-      // do up to 10 passes to flatten as much as possible
-      let iterations = 0;
-      let done = false;
-      do {
-        done = true;
-        for (let i = 0; i < this.#parts.length; i++) {
-          const c = this.#parts[i];
-          if (typeof c === 'object') {
-            c.#flatten();
-            if (this.#canAdopt(c)) {
-              done = false;
-              this.#adopt(c, i);
-            } else if (this.#canAdoptWithSpace(c)) {
-              done = false;
-              this.#adoptWithSpace(c, i);
-            } else if (this.#canUsurp(c)) {
-              done = false;
-              this.#usurp(c);
-            }
-          }
-        }
-      } while (!done && ++iterations < 10);
-    }
-    this.#toString = undefined;
-  }
-  #partsToRegExp(dot) {
-    return this.#parts.map(p => {
-      // extglob ASTs should only contain parent ASTs
-      /* c8 ignore start */
-      if (typeof p === 'string') {
-        throw new Error('string type in extglob ast??');
-      }
-      /* c8 ignore stop */
-      // can ignore hasMagic, because extglobs are already always magic
-      const [re, _, _hasMagic, uflag] = p.toRegExpSource(dot);
-      this.#uflag = this.#uflag || uflag;
-      return re;
-    }).filter(p => !(this.isStart() && this.isEnd()) || !!p).join('|');
-  }
-  static #parseGlob(glob, hasMagic, noEmpty = false) {
-    let escaping = false;
-    let re = '';
-    let uflag = false;
-    // multiple stars that aren't globstars coalesce into one *
-    let inStar = false;
-    for (let i = 0; i < glob.length; i++) {
-      const c = glob.charAt(i);
-      if (escaping) {
-        escaping = false;
-        re += (reSpecials.has(c) ? '\\' : '') + c;
-        continue;
-      }
-      if (c === '*') {
-        if (inStar) continue;
-        inStar = true;
-        re += noEmpty && /^[*]+$/.test(glob) ? starNoEmpty : star;
-        hasMagic = true;
-        continue;
-      } else {
-        inStar = false;
-      }
-      if (c === '\\') {
-        if (i === glob.length - 1) {
-          re += '\\\\';
-        } else {
-          escaping = true;
-        }
-        continue;
-      }
-      if (c === '[') {
-        const [src, needUflag, consumed, magic] = (0, brace_expressions_js_1.parseClass)(glob, i);
-        if (consumed) {
-          re += src;
-          uflag = uflag || needUflag;
-          i += consumed - 1;
-          hasMagic = hasMagic || magic;
-          continue;
-        }
-      }
-      if (c === '?') {
-        re += qmark;
-        hasMagic = true;
-        continue;
-      }
-      re += regExpEscape(c);
-    }
-    return [re, (0, unescape_js_1.unescape)(glob), !!hasMagic, uflag];
-  }
-}
-exports.AST = AST;
-_a = AST;
-
-/***/ }),
-/* 787 */
+/* 790 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
 
 
-// translate the various posix character classes into unicode properties
-// this works across all unicode locales
 Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
-exports.parseClass = void 0;
-// { <posix class>: [<translation>, /u flag required, negated]
-const posixClasses = {
-  '[:alnum:]': ['\\p{L}\\p{Nl}\\p{Nd}', true],
-  '[:alpha:]': ['\\p{L}\\p{Nl}', true],
-  '[:ascii:]': ['\\x' + '00-\\x' + '7f', false],
-  '[:blank:]': ['\\p{Zs}\\t', true],
-  '[:cntrl:]': ['\\p{Cc}', true],
-  '[:digit:]': ['\\p{Nd}', true],
-  '[:graph:]': ['\\p{Z}\\p{C}', true, true],
-  '[:lower:]': ['\\p{Ll}', true],
-  '[:print:]': ['\\p{C}', true],
-  '[:punct:]': ['\\p{P}', true],
-  '[:space:]': ['\\p{Z}\\t\\r\\n\\v\\f', true],
-  '[:upper:]': ['\\p{Lu}', true],
-  '[:word:]': ['\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}', true],
-  '[:xdigit:]': ['A-Fa-f0-9', false]
+exports.escape = void 0;
+/**
+ * Escape all magic characters in a glob pattern.
+ *
+ * If the {@link MinimatchOptions.windowsPathsNoEscape}
+ * option is used, then characters are escaped by wrapping in `[]`, because
+ * a magic character wrapped in a character class can only be satisfied by
+ * that exact character.  In this mode, `\` is _not_ escaped, because it is
+ * not interpreted as a magic character, but instead as a path separator.
+ *
+ * If the {@link MinimatchOptions.magicalBraces} option is used,
+ * then braces (`{` and `}`) will be escaped.
+ *
+ * A leading `#` or `!` is escaped as well, so that the result is never a
+ * comment or a negated pattern. In `windowsPathsNoEscape` mode, a leading
+ * `!` is written as `@(!)`, because `[!` starts a negated class.
+ */
+const escape = (s, {
+  windowsPathsNoEscape = false,
+  magicalBraces = false
+} = {}) => {
+  // don't need to escape +@! because we escape the parens
+  // that make those magic, and escaping ! as [!] isn't valid,
+  // because [!]] is a valid glob class meaning not ']'.
+  // However, at the start of the pattern, '!' negates the pattern and
+  // '#' makes it a comment, so the first character is handled below.
+  const e = magicalBraces ? windowsPathsNoEscape ? s.replace(/[?*()[\]{}]/g, '[$&]') : s.replace(/[?*()[\]\\{}]/g, '\\$&') : windowsPathsNoEscape ? s.replace(/[?*()[\]]/g, '[$&]') : s.replace(/[?*()[\]\\]/g, '\\$&');
+  const c = e.charAt(0);
+  if (c === '#') {
+    return (windowsPathsNoEscape ? '[#]' : '\\#') + e.slice(1);
+  }
+  if (c === '!') {
+    // '[!]' can not be used, because '[!' starts a negated class, and
+    // '\' is a path separator in windowsPathsNoEscape mode. '@(!)'
+    // matches only '!'. If extglobs are disabled with `noext`, it
+    // matches nothing, rather than everything.
+    return (windowsPathsNoEscape ? '@(!)' : '\\!') + e.slice(1);
+  }
+  return e;
 };
-// only need to escape a few things inside of brace expressions
-// escapes: [ \ ] -
-const braceEscape = s => s.replace(/[[\]\\-]/g, '\\$&');
-// escape all regexp magic characters
-const regexpEscape = s => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-// everything has already been escaped, we just have to join
-const rangesToString = ranges => ranges.join('');
-// takes a glob string at a posix brace expression, and returns
-// an equivalent regular expression source, and boolean indicating
-// whether the /u flag needs to be applied, and the number of chars
-// consumed to parse the character class.
-// This also removes out of order ranges, and returns ($.) if the
-// entire class just no good.
-const parseClass = (glob, position) => {
-  const pos = position;
-  /* c8 ignore start */
-  if (glob.charAt(pos) !== '[') {
-    throw new Error('not in a brace expression');
-  }
-  /* c8 ignore stop */
-  const ranges = [];
-  const negs = [];
-  let i = pos + 1;
-  let sawStart = false;
-  let uflag = false;
-  let escaping = false;
-  let negate = false;
-  let endPos = pos;
-  let rangeStart = '';
-  WHILE: while (i < glob.length) {
-    const c = glob.charAt(i);
-    if ((c === '!' || c === '^') && i === pos + 1) {
-      negate = true;
-      i++;
-      continue;
-    }
-    if (c === ']' && sawStart && !escaping) {
-      endPos = i + 1;
-      break;
-    }
-    sawStart = true;
-    if (c === '\\') {
-      if (!escaping) {
-        escaping = true;
-        i++;
-        continue;
-      }
-      // escaped \ char, fall through and treat like normal char
-    }
-    if (c === '[' && !escaping) {
-      // either a posix class, a collation equivalent, or just a [
-      for (const [cls, [unip, u, neg]] of Object.entries(posixClasses)) {
-        if (glob.startsWith(cls, i)) {
-          // invalid, [a-[] is fine, but not [a-[:alpha]]
-          if (rangeStart) {
-            return ['$.', false, glob.length - pos, true];
-          }
-          i += cls.length;
-          if (neg) negs.push(unip);else ranges.push(unip);
-          uflag = uflag || u;
-          continue WHILE;
-        }
-      }
-    }
-    // now it's just a normal character, effectively
-    escaping = false;
-    if (rangeStart) {
-      // throw this range away if it's not valid, but others
-      // can still match.
-      if (c > rangeStart) {
-        ranges.push(braceEscape(rangeStart) + '-' + braceEscape(c));
-      } else if (c === rangeStart) {
-        ranges.push(braceEscape(c));
-      }
-      rangeStart = '';
-      i++;
-      continue;
-    }
-    // now might be the start of a range.
-    // can be either c-d or c-] or c<more...>] or c] at this point
-    if (glob.startsWith('-]', i + 1)) {
-      ranges.push(braceEscape(c + '-'));
-      i += 2;
-      continue;
-    }
-    if (glob.startsWith('-', i + 1)) {
-      rangeStart = c;
-      i += 2;
-      continue;
-    }
-    // not the start of a range, just a single character
-    ranges.push(braceEscape(c));
-    i++;
-  }
-  if (endPos < i) {
-    // didn't see the end of the class, not a valid class,
-    // but might still be valid as a literal match.
-    return ['', false, 0, false];
-  }
-  // if we got no ranges and no negates, then we have a range that
-  // cannot possibly match anything, and that poisons the whole glob
-  if (!ranges.length && !negs.length) {
-    return ['$.', false, glob.length - pos, true];
-  }
-  // if we got one positive range, and it's a single character, then that's
-  // not actually a magic pattern, it's just that one literal character.
-  // we should not treat that as "magic", we should just return the literal
-  // character. [_] is a perfectly valid way to escape glob magic chars.
-  if (negs.length === 0 && ranges.length === 1 && /^\\?.$/.test(ranges[0]) && !negate) {
-    const r = ranges[0].length === 2 ? ranges[0].slice(-1) : ranges[0];
-    return [regexpEscape(r), false, endPos - pos, false];
-  }
-  const sranges = '[' + (negate ? '^' : '') + rangesToString(ranges) + ']';
-  const snegs = '[' + (negate ? '' : '^') + rangesToString(negs) + ']';
-  const comb = ranges.length && negs.length ? '(' + sranges + '|' + snegs + ')' : ranges.length ? sranges : snegs;
-  return [comb, uflag, endPos - pos, true];
-};
-exports.parseClass = parseClass;
+exports.escape = escape;
 
 /***/ }),
-/* 788 */
+/* 791 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
@@ -58463,6 +59915,13 @@ const unescape = (s, {
   windowsPathsNoEscape = false,
   magicalBraces = true
 } = {}) => {
+  // escape() writes a leading '!' as '@(!)' in windowsPathsNoEscape mode
+  if (windowsPathsNoEscape && s.startsWith('@(!)')) {
+    return '!' + (0, exports.unescape)(s.slice(4), {
+      windowsPathsNoEscape,
+      magicalBraces
+    });
+  }
   if (magicalBraces) {
     return windowsPathsNoEscape ? s.replace(/\[([^/\\])\]/g, '$1') : s.replace(/((?!\\).|^)\[([^/\\])\]/g, '$1$2').replace(/\\([^/])/g, '$1');
   }
@@ -58471,44 +59930,7 @@ const unescape = (s, {
 exports.unescape = unescape;
 
 /***/ }),
-/* 789 */
-/***/ ((__unused_webpack_module, exports) => {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports.escape = void 0;
-/**
- * Escape all magic characters in a glob pattern.
- *
- * If the {@link MinimatchOptions.windowsPathsNoEscape}
- * option is used, then characters are escaped by wrapping in `[]`, because
- * a magic character wrapped in a character class can only be satisfied by
- * that exact character.  In this mode, `\` is _not_ escaped, because it is
- * not interpreted as a magic character, but instead as a path separator.
- *
- * If the {@link MinimatchOptions.magicalBraces} option is used,
- * then braces (`{` and `}`) will be escaped.
- */
-const escape = (s, {
-  windowsPathsNoEscape = false,
-  magicalBraces = false
-} = {}) => {
-  // don't need to escape +@! because we escape the parens
-  // that make those magic, and escaping ! as [!] isn't valid,
-  // because [!]] is a valid glob class meaning not ']'.
-  if (magicalBraces) {
-    return windowsPathsNoEscape ? s.replace(/[?*()[\]{}]/g, '[$&]') : s.replace(/[?*()[\]\\{}]/g, '\\$&');
-  }
-  return windowsPathsNoEscape ? s.replace(/[?*()[\]]/g, '[$&]') : s.replace(/[?*()[\]\\]/g, '\\$&');
-};
-exports.escape = escape;
-
-/***/ }),
-/* 790 */
+/* 792 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
@@ -58985,14 +60407,14 @@ exports.ValidationStrategy = ValidationStrategy;
 
 
 /***/ }),
-/* 791 */
+/* 793 */
 /***/ ((module) => {
 
 "use strict";
 module.exports = /*#__PURE__*/JSON.parse('{"rules":{"generator-star":["generator-star-spacing"],"global-strict":["strict"],"no-arrow-condition":["no-confusing-arrow","no-constant-condition"],"no-comma-dangle":["comma-dangle"],"no-empty-class":["no-empty-character-class"],"no-empty-label":["no-labels"],"no-extra-strict":["strict"],"no-reserved-keys":["quote-props"],"no-space-before-semi":["semi-spacing"],"no-wrap-func":["no-extra-parens"],"space-after-function-name":["space-before-function-paren"],"space-after-keywords":["keyword-spacing"],"space-before-function-parentheses":["space-before-function-paren"],"space-before-keywords":["keyword-spacing"],"space-in-brackets":["object-curly-spacing","array-bracket-spacing","computed-property-spacing"],"space-return-throw-case":["keyword-spacing"],"space-unary-word-ops":["space-unary-ops"],"spaced-line-comment":["spaced-comment"]}}');
 
 /***/ }),
-/* 792 */
+/* 794 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -59005,8 +60427,8 @@ module.exports = /*#__PURE__*/JSON.parse('{"rules":{"generator-star":["generator
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const Ajv = __webpack_require__(793),
-  metaSchema = __webpack_require__(839);
+const Ajv = __webpack_require__(795),
+  metaSchema = __webpack_require__(841);
 
 //------------------------------------------------------------------------------
 // Public Interface
@@ -59029,22 +60451,22 @@ module.exports = (additionalOptions = {}) => {
 };
 
 /***/ }),
-/* 793 */
+/* 795 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 /* provided dependency */ var console = __webpack_require__(405);
 
 
-var compileSchema = __webpack_require__(794),
-  resolve = __webpack_require__(795),
-  Cache = __webpack_require__(805),
-  SchemaObject = __webpack_require__(800),
-  stableStringify = __webpack_require__(803),
-  formats = __webpack_require__(806),
-  rules = __webpack_require__(807),
-  $dataMetaSchema = __webpack_require__(832),
-  util = __webpack_require__(798);
+var compileSchema = __webpack_require__(796),
+  resolve = __webpack_require__(797),
+  Cache = __webpack_require__(807),
+  SchemaObject = __webpack_require__(802),
+  stableStringify = __webpack_require__(805),
+  formats = __webpack_require__(808),
+  rules = __webpack_require__(809),
+  $dataMetaSchema = __webpack_require__(834),
+  util = __webpack_require__(800);
 module.exports = Ajv;
 Ajv.prototype.validate = validate;
 Ajv.prototype.compile = compile;
@@ -59057,13 +60479,13 @@ Ajv.prototype.addFormat = addFormat;
 Ajv.prototype.errorsText = errorsText;
 Ajv.prototype._addSchema = _addSchema;
 Ajv.prototype._compile = _compile;
-Ajv.prototype.compileAsync = __webpack_require__(833);
-var customKeyword = __webpack_require__(834);
+Ajv.prototype.compileAsync = __webpack_require__(835);
+var customKeyword = __webpack_require__(836);
 Ajv.prototype.addKeyword = customKeyword.add;
 Ajv.prototype.getKeyword = customKeyword.get;
 Ajv.prototype.removeKeyword = customKeyword.remove;
 Ajv.prototype.validateKeyword = customKeyword.validate;
-var errorClasses = __webpack_require__(802);
+var errorClasses = __webpack_require__(804);
 Ajv.ValidationError = errorClasses.Validation;
 Ajv.MissingRefError = errorClasses.MissingRef;
 Ajv.$dataMetaSchema = $dataMetaSchema;
@@ -59428,11 +60850,11 @@ function addFormat(name, format) {
 function addDefaultMetaSchema(self) {
   var $dataSchema;
   if (self._opts.$data) {
-    $dataSchema = __webpack_require__(838);
+    $dataSchema = __webpack_require__(840);
     self.addMetaSchema($dataSchema, $dataSchema.$id, true);
   }
   if (self._opts.meta === false) return;
-  var metaSchema = __webpack_require__(837);
+  var metaSchema = __webpack_require__(839);
   if (self._opts.$data) metaSchema = $dataMetaSchema(metaSchema, META_SUPPORT_DATA);
   self.addMetaSchema(metaSchema, META_SCHEMA_ID, true);
   self._refs['http://json-schema.org/schema'] = META_SCHEMA_ID;
@@ -59479,24 +60901,24 @@ function setLogger(self) {
 function noop() {}
 
 /***/ }),
-/* 794 */
+/* 796 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var resolve = __webpack_require__(795),
-  util = __webpack_require__(798),
-  errorClasses = __webpack_require__(802),
-  stableStringify = __webpack_require__(803);
-var validateGenerator = __webpack_require__(804);
+var resolve = __webpack_require__(797),
+  util = __webpack_require__(800),
+  errorClasses = __webpack_require__(804),
+  stableStringify = __webpack_require__(805);
+var validateGenerator = __webpack_require__(806);
 
 /**
  * Functions below are used inside compiled validations function
  */
 
 var ucs2length = util.ucs2length;
-var equal = __webpack_require__(797);
+var equal = __webpack_require__(799);
 
 // this error is thrown by async schemas to return validation errors via exception
 var ValidationError = errorClasses.Validation;
@@ -59811,17 +61233,17 @@ function vars(arr, statement) {
 }
 
 /***/ }),
-/* 795 */
+/* 797 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var URI = __webpack_require__(796),
-  equal = __webpack_require__(797),
-  util = __webpack_require__(798),
-  SchemaObject = __webpack_require__(800),
-  traverse = __webpack_require__(801);
+var URI = __webpack_require__(798),
+  equal = __webpack_require__(799),
+  util = __webpack_require__(800),
+  SchemaObject = __webpack_require__(802),
+  traverse = __webpack_require__(803);
 module.exports = resolve;
 resolve.normalizeId = normalizeId;
 resolve.fullPath = getFullPath;
@@ -60053,7 +61475,7 @@ function resolveIds(schema) {
 }
 
 /***/ }),
-/* 796 */
+/* 798 */
 /***/ (function(__unused_webpack_module, exports) {
 
 /** @license URI.js v4.4.1 (c) 2011 Gary Court. License: http://github.com/garycourt/uri-js */
@@ -61429,7 +62851,7 @@ function resolveIds(schema) {
 });
 
 /***/ }),
-/* 797 */
+/* 799 */
 /***/ ((module) => {
 
 "use strict";
@@ -61466,7 +62888,7 @@ module.exports = function equal(a, b) {
 };
 
 /***/ }),
-/* 798 */
+/* 800 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -61480,8 +62902,8 @@ module.exports = {
   toHash: toHash,
   getProperty: getProperty,
   escapeQuotes: escapeQuotes,
-  equal: __webpack_require__(797),
-  ucs2length: __webpack_require__(799),
+  equal: __webpack_require__(799),
+  ucs2length: __webpack_require__(801),
   varOccurences: varOccurences,
   varReplace: varReplace,
   schemaHasRules: schemaHasRules,
@@ -61654,7 +63076,7 @@ function unescapeJsonPointer(str) {
 }
 
 /***/ }),
-/* 799 */
+/* 801 */
 /***/ ((module) => {
 
 "use strict";
@@ -61680,20 +63102,20 @@ module.exports = function ucs2length(str) {
 };
 
 /***/ }),
-/* 800 */
+/* 802 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var util = __webpack_require__(798);
+var util = __webpack_require__(800);
 module.exports = SchemaObject;
 function SchemaObject(obj) {
   util.copy(obj, this);
 }
 
 /***/ }),
-/* 801 */
+/* 803 */
 /***/ ((module) => {
 
 "use strict";
@@ -61775,13 +63197,13 @@ function escapeJsonPtr(str) {
 }
 
 /***/ }),
-/* 802 */
+/* 804 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var resolve = __webpack_require__(795);
+var resolve = __webpack_require__(797);
 module.exports = {
   Validation: errorSubclass(ValidationError),
   MissingRef: errorSubclass(MissingRefError)
@@ -61806,7 +63228,7 @@ function errorSubclass(Subclass) {
 }
 
 /***/ }),
-/* 803 */
+/* 805 */
 /***/ ((module) => {
 
 "use strict";
@@ -61871,7 +63293,7 @@ module.exports = function (data, opts) {
 };
 
 /***/ }),
-/* 804 */
+/* 806 */
 /***/ ((module) => {
 
 "use strict";
@@ -62356,7 +63778,7 @@ module.exports = function generate_validate(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 805 */
+/* 807 */
 /***/ ((module) => {
 
 "use strict";
@@ -62379,13 +63801,13 @@ Cache.prototype.clear = function Cache_clear() {
 };
 
 /***/ }),
-/* 806 */
+/* 808 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var util = __webpack_require__(798);
+var util = __webpack_require__(800);
 var DATE = /^(\d\d\d\d)-(\d\d)-(\d\d)$/;
 var DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 var TIME = /^(\d\d):(\d\d):(\d\d)(\.\d+)?(z|[+-]\d\d(?::?\d\d)?)?$/i;
@@ -62501,14 +63923,14 @@ function regex(str) {
 }
 
 /***/ }),
-/* 807 */
+/* 809 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var ruleModules = __webpack_require__(808),
-  toHash = (__webpack_require__(798).toHash);
+var ruleModules = __webpack_require__(810),
+  toHash = (__webpack_require__(800).toHash);
 module.exports = function rules() {
   var RULES = [{
     type: 'number',
@@ -62568,7 +63990,7 @@ module.exports = function rules() {
 };
 
 /***/ }),
-/* 808 */
+/* 810 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -62576,38 +63998,38 @@ module.exports = function rules() {
 
 //all requires must be explicit because browserify won't work with dynamic requires
 module.exports = {
-  '$ref': __webpack_require__(809),
-  allOf: __webpack_require__(810),
-  anyOf: __webpack_require__(811),
-  '$comment': __webpack_require__(812),
-  const: __webpack_require__(813),
-  contains: __webpack_require__(814),
-  dependencies: __webpack_require__(815),
-  'enum': __webpack_require__(816),
-  format: __webpack_require__(817),
-  'if': __webpack_require__(818),
-  items: __webpack_require__(819),
-  maximum: __webpack_require__(820),
-  minimum: __webpack_require__(820),
-  maxItems: __webpack_require__(821),
-  minItems: __webpack_require__(821),
-  maxLength: __webpack_require__(822),
-  minLength: __webpack_require__(822),
-  maxProperties: __webpack_require__(823),
-  minProperties: __webpack_require__(823),
-  multipleOf: __webpack_require__(824),
-  not: __webpack_require__(825),
-  oneOf: __webpack_require__(826),
-  pattern: __webpack_require__(827),
-  properties: __webpack_require__(828),
-  propertyNames: __webpack_require__(829),
-  required: __webpack_require__(830),
-  uniqueItems: __webpack_require__(831),
-  validate: __webpack_require__(804)
+  '$ref': __webpack_require__(811),
+  allOf: __webpack_require__(812),
+  anyOf: __webpack_require__(813),
+  '$comment': __webpack_require__(814),
+  const: __webpack_require__(815),
+  contains: __webpack_require__(816),
+  dependencies: __webpack_require__(817),
+  'enum': __webpack_require__(818),
+  format: __webpack_require__(819),
+  'if': __webpack_require__(820),
+  items: __webpack_require__(821),
+  maximum: __webpack_require__(822),
+  minimum: __webpack_require__(822),
+  maxItems: __webpack_require__(823),
+  minItems: __webpack_require__(823),
+  maxLength: __webpack_require__(824),
+  minLength: __webpack_require__(824),
+  maxProperties: __webpack_require__(825),
+  minProperties: __webpack_require__(825),
+  multipleOf: __webpack_require__(826),
+  not: __webpack_require__(827),
+  oneOf: __webpack_require__(828),
+  pattern: __webpack_require__(829),
+  properties: __webpack_require__(830),
+  propertyNames: __webpack_require__(831),
+  required: __webpack_require__(832),
+  uniqueItems: __webpack_require__(833),
+  validate: __webpack_require__(806)
 };
 
 /***/ }),
-/* 809 */
+/* 811 */
 /***/ ((module) => {
 
 "use strict";
@@ -62738,7 +64160,7 @@ module.exports = function generate_ref(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 810 */
+/* 812 */
 /***/ ((module) => {
 
 "use strict";
@@ -62788,7 +64210,7 @@ module.exports = function generate_allOf(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 811 */
+/* 813 */
 /***/ ((module) => {
 
 "use strict";
@@ -62869,7 +64291,7 @@ module.exports = function generate_anyOf(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 812 */
+/* 814 */
 /***/ ((module) => {
 
 "use strict";
@@ -62890,7 +64312,7 @@ module.exports = function generate_comment(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 813 */
+/* 815 */
 /***/ ((module) => {
 
 "use strict";
@@ -62953,7 +64375,7 @@ module.exports = function generate_const(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 814 */
+/* 816 */
 /***/ ((module) => {
 
 "use strict";
@@ -63041,7 +64463,7 @@ module.exports = function generate_contains(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 815 */
+/* 817 */
 /***/ ((module) => {
 
 "use strict";
@@ -63218,7 +64640,7 @@ module.exports = function generate_dependencies(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 816 */
+/* 818 */
 /***/ ((module) => {
 
 "use strict";
@@ -63291,7 +64713,7 @@ module.exports = function generate_enum(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 817 */
+/* 819 */
 /***/ ((module) => {
 
 "use strict";
@@ -63448,7 +64870,7 @@ module.exports = function generate_format(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 818 */
+/* 820 */
 /***/ ((module) => {
 
 "use strict";
@@ -63558,7 +64980,7 @@ module.exports = function generate_if(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 819 */
+/* 821 */
 /***/ ((module) => {
 
 "use strict";
@@ -63706,7 +65128,7 @@ module.exports = function generate_items(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 820 */
+/* 822 */
 /***/ ((module) => {
 
 "use strict";
@@ -63876,7 +65298,7 @@ module.exports = function generate__limit(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 821 */
+/* 823 */
 /***/ ((module) => {
 
 "use strict";
@@ -63963,7 +65385,7 @@ module.exports = function generate__limitItems(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 822 */
+/* 824 */
 /***/ ((module) => {
 
 "use strict";
@@ -64055,7 +65477,7 @@ module.exports = function generate__limitLength(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 823 */
+/* 825 */
 /***/ ((module) => {
 
 "use strict";
@@ -64142,7 +65564,7 @@ module.exports = function generate__limitProperties(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 824 */
+/* 826 */
 /***/ ((module) => {
 
 "use strict";
@@ -64229,7 +65651,7 @@ module.exports = function generate_multipleOf(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 825 */
+/* 827 */
 /***/ ((module) => {
 
 "use strict";
@@ -64320,7 +65742,7 @@ module.exports = function generate_not(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 826 */
+/* 828 */
 /***/ ((module) => {
 
 "use strict";
@@ -64401,7 +65823,7 @@ module.exports = function generate_oneOf(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 827 */
+/* 829 */
 /***/ ((module) => {
 
 "use strict";
@@ -64493,7 +65915,7 @@ module.exports = function generate_pattern(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 828 */
+/* 830 */
 /***/ ((module) => {
 
 "use strict";
@@ -64838,7 +66260,7 @@ module.exports = function generate_properties(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 829 */
+/* 831 */
 /***/ ((module) => {
 
 "use strict";
@@ -64926,7 +66348,7 @@ module.exports = function generate_propertyNames(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 830 */
+/* 832 */
 /***/ ((module) => {
 
 "use strict";
@@ -65206,7 +66628,7 @@ module.exports = function generate_required(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 831 */
+/* 833 */
 /***/ ((module) => {
 
 "use strict";
@@ -65299,7 +66721,7 @@ module.exports = function generate_uniqueItems(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 832 */
+/* 834 */
 /***/ ((module) => {
 
 "use strict";
@@ -65329,13 +66751,13 @@ module.exports = function (metaSchema, keywordsJsonPointers) {
 };
 
 /***/ }),
-/* 833 */
+/* 835 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var MissingRefError = (__webpack_require__(802).MissingRef);
+var MissingRefError = (__webpack_require__(804).MissingRef);
 module.exports = compileAsync;
 
 /**
@@ -65408,15 +66830,15 @@ function compileAsync(schema, meta, callback) {
 }
 
 /***/ }),
-/* 834 */
+/* 836 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
 var IDENTIFIER = /^[a-z_$][a-z0-9_$-]*$/i;
-var customRuleCode = __webpack_require__(835);
-var definitionSchema = __webpack_require__(836);
+var customRuleCode = __webpack_require__(837);
+var definitionSchema = __webpack_require__(838);
 module.exports = {
   add: addKeyword,
   get: getKeyword,
@@ -65539,7 +66961,7 @@ function validateKeyword(definition, throwError) {
 }
 
 /***/ }),
-/* 835 */
+/* 837 */
 /***/ ((module) => {
 
 "use strict";
@@ -65774,13 +67196,13 @@ module.exports = function generate_custom(it, $keyword, $ruleType) {
 };
 
 /***/ }),
-/* 836 */
+/* 838 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-var metaSchema = __webpack_require__(837);
+var metaSchema = __webpack_require__(839);
 module.exports = {
   $id: 'https://github.com/ajv-validator/ajv/blob/master/lib/definition_schema.js',
   definitions: {
@@ -65837,28 +67259,28 @@ module.exports = {
 };
 
 /***/ }),
-/* 837 */
+/* 839 */
 /***/ ((module) => {
 
 "use strict";
 module.exports = /*#__PURE__*/JSON.parse('{"$schema":"http://json-schema.org/draft-07/schema#","$id":"http://json-schema.org/draft-07/schema#","title":"Core schema meta-schema","definitions":{"schemaArray":{"type":"array","minItems":1,"items":{"$ref":"#"}},"nonNegativeInteger":{"type":"integer","minimum":0},"nonNegativeIntegerDefault0":{"allOf":[{"$ref":"#/definitions/nonNegativeInteger"},{"default":0}]},"simpleTypes":{"enum":["array","boolean","integer","null","number","object","string"]},"stringArray":{"type":"array","items":{"type":"string"},"uniqueItems":true,"default":[]}},"type":["object","boolean"],"properties":{"$id":{"type":"string","format":"uri-reference"},"$schema":{"type":"string","format":"uri"},"$ref":{"type":"string","format":"uri-reference"},"$comment":{"type":"string"},"title":{"type":"string"},"description":{"type":"string"},"default":true,"readOnly":{"type":"boolean","default":false},"examples":{"type":"array","items":true},"multipleOf":{"type":"number","exclusiveMinimum":0},"maximum":{"type":"number"},"exclusiveMaximum":{"type":"number"},"minimum":{"type":"number"},"exclusiveMinimum":{"type":"number"},"maxLength":{"$ref":"#/definitions/nonNegativeInteger"},"minLength":{"$ref":"#/definitions/nonNegativeIntegerDefault0"},"pattern":{"type":"string","format":"regex"},"additionalItems":{"$ref":"#"},"items":{"anyOf":[{"$ref":"#"},{"$ref":"#/definitions/schemaArray"}],"default":true},"maxItems":{"$ref":"#/definitions/nonNegativeInteger"},"minItems":{"$ref":"#/definitions/nonNegativeIntegerDefault0"},"uniqueItems":{"type":"boolean","default":false},"contains":{"$ref":"#"},"maxProperties":{"$ref":"#/definitions/nonNegativeInteger"},"minProperties":{"$ref":"#/definitions/nonNegativeIntegerDefault0"},"required":{"$ref":"#/definitions/stringArray"},"additionalProperties":{"$ref":"#"},"definitions":{"type":"object","additionalProperties":{"$ref":"#"},"default":{}},"properties":{"type":"object","additionalProperties":{"$ref":"#"},"default":{}},"patternProperties":{"type":"object","additionalProperties":{"$ref":"#"},"propertyNames":{"format":"regex"},"default":{}},"dependencies":{"type":"object","additionalProperties":{"anyOf":[{"$ref":"#"},{"$ref":"#/definitions/stringArray"}]}},"propertyNames":{"$ref":"#"},"const":true,"enum":{"type":"array","items":true,"minItems":1,"uniqueItems":true},"type":{"anyOf":[{"$ref":"#/definitions/simpleTypes"},{"type":"array","items":{"$ref":"#/definitions/simpleTypes"},"minItems":1,"uniqueItems":true}]},"format":{"type":"string"},"contentMediaType":{"type":"string"},"contentEncoding":{"type":"string"},"if":{"$ref":"#"},"then":{"$ref":"#"},"else":{"$ref":"#"},"allOf":{"$ref":"#/definitions/schemaArray"},"anyOf":{"$ref":"#/definitions/schemaArray"},"oneOf":{"$ref":"#/definitions/schemaArray"},"not":{"$ref":"#"}},"default":true}');
 
 /***/ }),
-/* 838 */
+/* 840 */
 /***/ ((module) => {
 
 "use strict";
 module.exports = /*#__PURE__*/JSON.parse('{"$schema":"http://json-schema.org/draft-07/schema#","$id":"https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#","description":"Meta-schema for $data reference (JSON Schema extension proposal)","type":"object","required":["$data"],"properties":{"$data":{"type":"string","anyOf":[{"format":"relative-json-pointer"},{"format":"json-pointer"}]}},"additionalProperties":false}');
 
 /***/ }),
-/* 839 */
+/* 841 */
 /***/ ((module) => {
 
 "use strict";
 module.exports = /*#__PURE__*/JSON.parse('{"id":"http://json-schema.org/draft-04/schema#","$schema":"http://json-schema.org/draft-04/schema#","description":"Core schema meta-schema","definitions":{"schemaArray":{"type":"array","minItems":1,"items":{"$ref":"#"}},"positiveInteger":{"type":"integer","minimum":0},"positiveIntegerDefault0":{"allOf":[{"$ref":"#/definitions/positiveInteger"},{"default":0}]},"simpleTypes":{"enum":["array","boolean","integer","null","number","object","string"]},"stringArray":{"type":"array","items":{"type":"string"},"minItems":1,"uniqueItems":true}},"type":"object","properties":{"id":{"type":"string"},"$schema":{"type":"string"},"title":{"type":"string"},"description":{"type":"string"},"default":{},"multipleOf":{"type":"number","minimum":0,"exclusiveMinimum":true},"maximum":{"type":"number"},"exclusiveMaximum":{"type":"boolean","default":false},"minimum":{"type":"number"},"exclusiveMinimum":{"type":"boolean","default":false},"maxLength":{"$ref":"#/definitions/positiveInteger"},"minLength":{"$ref":"#/definitions/positiveIntegerDefault0"},"pattern":{"type":"string","format":"regex"},"additionalItems":{"anyOf":[{"type":"boolean"},{"$ref":"#"}],"default":{}},"items":{"anyOf":[{"$ref":"#"},{"$ref":"#/definitions/schemaArray"}],"default":{}},"maxItems":{"$ref":"#/definitions/positiveInteger"},"minItems":{"$ref":"#/definitions/positiveIntegerDefault0"},"uniqueItems":{"type":"boolean","default":false},"maxProperties":{"$ref":"#/definitions/positiveInteger"},"minProperties":{"$ref":"#/definitions/positiveIntegerDefault0"},"required":{"$ref":"#/definitions/stringArray"},"additionalProperties":{"anyOf":[{"type":"boolean"},{"$ref":"#"}],"default":{}},"definitions":{"type":"object","additionalProperties":{"$ref":"#"},"default":{}},"properties":{"type":"object","additionalProperties":{"$ref":"#"},"default":{}},"patternProperties":{"type":"object","additionalProperties":{"$ref":"#"},"default":{}},"dependencies":{"type":"object","additionalProperties":{"anyOf":[{"$ref":"#"},{"$ref":"#/definitions/stringArray"}]}},"enum":{"type":"array","minItems":1,"uniqueItems":true},"type":{"anyOf":[{"$ref":"#/definitions/simpleTypes"},{"type":"array","items":{"$ref":"#/definitions/simpleTypes"},"minItems":1,"uniqueItems":true}]},"format":{"type":"string"},"allOf":{"$ref":"#/definitions/schemaArray"},"anyOf":{"$ref":"#/definitions/schemaArray"},"oneOf":{"$ref":"#/definitions/schemaArray"},"not":{"$ref":"#"}},"dependencies":{"exclusiveMaximum":["maximum"],"exclusiveMinimum":["minimum"]},"default":{}}');
 
 /***/ }),
-/* 840 */
+/* 842 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -66007,7 +67429,7 @@ SourceCodeFixer.applyFixes = function (sourceText, messages, shouldFix) {
 module.exports = SourceCodeFixer;
 
 /***/ }),
-/* 841 */
+/* 843 */
 /***/ ((module) => {
 
 "use strict";
@@ -66186,7 +67608,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 842 */
+/* 844 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -66202,7 +67624,7 @@ module.exports = {
 const {
   startTime,
   endTime
-} = __webpack_require__(843);
+} = __webpack_require__(845);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -66376,7 +67798,7 @@ module.exports = function () {
 }();
 
 /***/ }),
-/* 843 */
+/* 845 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -66411,7 +67833,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 844 */
+/* 846 */
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 "use strict";
@@ -66428,13 +67850,13 @@ module.exports = {
 const {
   ConfigArray,
   ConfigArraySymbol
-} = __webpack_require__(779);
+} = __webpack_require__(780);
 const {
   flatConfigSchema
-} = __webpack_require__(777);
+} = __webpack_require__(778);
 const {
   defaultConfig
-} = __webpack_require__(845);
+} = __webpack_require__(847);
 const {
   Config
 } = __webpack_require__(775);
@@ -66627,7 +68049,7 @@ class FlatConfigArray extends ConfigArray {
 exports.FlatConfigArray = FlatConfigArray;
 
 /***/ }),
-/* 845 */
+/* 847 */
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 "use strict";
@@ -66641,7 +68063,7 @@ exports.FlatConfigArray = FlatConfigArray;
 //-----------------------------------------------------------------------------
 // Requirements
 //-----------------------------------------------------------------------------
-const Rules = __webpack_require__(846);
+const Rules = __webpack_require__(848);
 
 //-----------------------------------------------------------------------------
 // Helpers
@@ -66662,7 +68084,7 @@ exports.defaultConfig = Object.freeze([{
   plugins: {
     "@": {
       languages: {
-        js: __webpack_require__(1165)
+        js: __webpack_require__(1168)
       },
       /*
        * Because we try to delay loading rules until absolutely
@@ -66697,7 +68119,7 @@ exports.defaultRuleTesterConfig = Object.freeze([{
 ...sharedDefaultConfig]);
 
 /***/ }),
-/* 846 */
+/* 848 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -66712,306 +68134,306 @@ exports.defaultRuleTesterConfig = Object.freeze([{
 /* eslint sort-keys: ["error", "asc"] -- More readable for long list */
 const {
   LazyLoadingRuleMap
-} = __webpack_require__(847);
+} = __webpack_require__(849);
 
 /** @type {Map<string, import("../types").Rule.RuleModule>} */
 module.exports = new LazyLoadingRuleMap(Object.entries({
-  "accessor-pairs": () => __webpack_require__(848),
-  "array-bracket-newline": () => __webpack_require__(859),
-  "array-bracket-spacing": () => __webpack_require__(860),
-  "array-callback-return": () => __webpack_require__(861),
-  "array-element-newline": () => __webpack_require__(863),
-  "arrow-body-style": () => __webpack_require__(864),
-  "arrow-parens": () => __webpack_require__(865),
-  "arrow-spacing": () => __webpack_require__(866),
-  "block-scoped-var": () => __webpack_require__(867),
-  "block-spacing": () => __webpack_require__(868),
-  "brace-style": () => __webpack_require__(869),
-  "callback-return": () => __webpack_require__(870),
-  camelcase: () => __webpack_require__(871),
-  "capitalized-comments": () => __webpack_require__(872),
-  "class-methods-use-this": () => __webpack_require__(874),
-  "comma-dangle": () => __webpack_require__(875),
-  "comma-spacing": () => __webpack_require__(876),
-  "comma-style": () => __webpack_require__(877),
-  complexity: () => __webpack_require__(878),
-  "computed-property-spacing": () => __webpack_require__(880),
-  "consistent-return": () => __webpack_require__(881),
-  "consistent-this": () => __webpack_require__(882),
-  "constructor-super": () => __webpack_require__(883),
-  curly: () => __webpack_require__(884),
-  "default-case": () => __webpack_require__(885),
-  "default-case-last": () => __webpack_require__(886),
-  "default-param-last": () => __webpack_require__(887),
-  "dot-location": () => __webpack_require__(888),
-  "dot-notation": () => __webpack_require__(889),
-  "eol-last": () => __webpack_require__(891),
-  eqeqeq: () => __webpack_require__(892),
-  "for-direction": () => __webpack_require__(893),
-  "func-call-spacing": () => __webpack_require__(894),
-  "func-name-matching": () => __webpack_require__(895),
-  "func-names": () => __webpack_require__(896),
-  "func-style": () => __webpack_require__(897),
-  "function-call-argument-newline": () => __webpack_require__(898),
-  "function-paren-newline": () => __webpack_require__(899),
-  "generator-star-spacing": () => __webpack_require__(900),
-  "getter-return": () => __webpack_require__(901),
-  "global-require": () => __webpack_require__(902),
-  "grouped-accessor-pairs": () => __webpack_require__(903),
-  "guard-for-in": () => __webpack_require__(904),
-  "handle-callback-err": () => __webpack_require__(905),
-  "id-blacklist": () => __webpack_require__(906),
-  "id-denylist": () => __webpack_require__(907),
-  "id-length": () => __webpack_require__(908),
-  "id-match": () => __webpack_require__(909),
-  "implicit-arrow-linebreak": () => __webpack_require__(910),
-  indent: () => __webpack_require__(911),
-  "indent-legacy": () => __webpack_require__(912),
-  "init-declarations": () => __webpack_require__(913),
-  "jsx-quotes": () => __webpack_require__(914),
-  "key-spacing": () => __webpack_require__(915),
-  "keyword-spacing": () => __webpack_require__(916),
-  "line-comment-position": () => __webpack_require__(917),
-  "linebreak-style": () => __webpack_require__(918),
-  "lines-around-comment": () => __webpack_require__(919),
-  "lines-around-directive": () => __webpack_require__(920),
-  "lines-between-class-members": () => __webpack_require__(921),
-  "logical-assignment-operators": () => __webpack_require__(922),
-  "max-classes-per-file": () => __webpack_require__(923),
-  "max-depth": () => __webpack_require__(924),
-  "max-len": () => __webpack_require__(925),
-  "max-lines": () => __webpack_require__(926),
-  "max-lines-per-function": () => __webpack_require__(927),
-  "max-nested-callbacks": () => __webpack_require__(928),
-  "max-params": () => __webpack_require__(929),
-  "max-statements": () => __webpack_require__(930),
-  "max-statements-per-line": () => __webpack_require__(931),
-  "multiline-comment-style": () => __webpack_require__(932),
-  "multiline-ternary": () => __webpack_require__(933),
-  "new-cap": () => __webpack_require__(934),
-  "new-parens": () => __webpack_require__(935),
-  "newline-after-var": () => __webpack_require__(936),
-  "newline-before-return": () => __webpack_require__(937),
-  "newline-per-chained-call": () => __webpack_require__(938),
-  "no-alert": () => __webpack_require__(939),
-  "no-array-constructor": () => __webpack_require__(940),
-  "no-async-promise-executor": () => __webpack_require__(941),
-  "no-await-in-loop": () => __webpack_require__(942),
-  "no-bitwise": () => __webpack_require__(943),
-  "no-buffer-constructor": () => __webpack_require__(944),
-  "no-caller": () => __webpack_require__(945),
-  "no-case-declarations": () => __webpack_require__(946),
-  "no-catch-shadow": () => __webpack_require__(947),
-  "no-class-assign": () => __webpack_require__(948),
-  "no-compare-neg-zero": () => __webpack_require__(949),
-  "no-cond-assign": () => __webpack_require__(950),
-  "no-confusing-arrow": () => __webpack_require__(951),
-  "no-console": () => __webpack_require__(952),
-  "no-const-assign": () => __webpack_require__(953),
-  "no-constant-binary-expression": () => __webpack_require__(954),
-  "no-constant-condition": () => __webpack_require__(955),
-  "no-constructor-return": () => __webpack_require__(956),
-  "no-continue": () => __webpack_require__(957),
-  "no-control-regex": () => __webpack_require__(958),
-  "no-debugger": () => __webpack_require__(960),
-  "no-delete-var": () => __webpack_require__(961),
-  "no-div-regex": () => __webpack_require__(962),
-  "no-dupe-args": () => __webpack_require__(963),
-  "no-dupe-class-members": () => __webpack_require__(964),
-  "no-dupe-else-if": () => __webpack_require__(965),
-  "no-dupe-keys": () => __webpack_require__(966),
-  "no-duplicate-case": () => __webpack_require__(967),
-  "no-duplicate-imports": () => __webpack_require__(968),
-  "no-else-return": () => __webpack_require__(969),
-  "no-empty": () => __webpack_require__(971),
-  "no-empty-character-class": () => __webpack_require__(972),
-  "no-empty-function": () => __webpack_require__(973),
-  "no-empty-pattern": () => __webpack_require__(974),
-  "no-empty-static-block": () => __webpack_require__(975),
-  "no-eq-null": () => __webpack_require__(976),
-  "no-eval": () => __webpack_require__(977),
-  "no-ex-assign": () => __webpack_require__(978),
-  "no-extend-native": () => __webpack_require__(979),
-  "no-extra-bind": () => __webpack_require__(980),
-  "no-extra-boolean-cast": () => __webpack_require__(981),
-  "no-extra-label": () => __webpack_require__(982),
-  "no-extra-parens": () => __webpack_require__(983),
-  "no-extra-semi": () => __webpack_require__(984),
-  "no-fallthrough": () => __webpack_require__(985),
-  "no-floating-decimal": () => __webpack_require__(986),
-  "no-func-assign": () => __webpack_require__(987),
-  "no-global-assign": () => __webpack_require__(988),
-  "no-implicit-coercion": () => __webpack_require__(989),
-  "no-implicit-globals": () => __webpack_require__(990),
-  "no-implied-eval": () => __webpack_require__(991),
-  "no-import-assign": () => __webpack_require__(992),
-  "no-inline-comments": () => __webpack_require__(993),
-  "no-inner-declarations": () => __webpack_require__(994),
-  "no-invalid-regexp": () => __webpack_require__(995),
-  "no-invalid-this": () => __webpack_require__(996),
-  "no-irregular-whitespace": () => __webpack_require__(997),
-  "no-iterator": () => __webpack_require__(998),
-  "no-label-var": () => __webpack_require__(999),
-  "no-labels": () => __webpack_require__(1000),
-  "no-lone-blocks": () => __webpack_require__(1001),
-  "no-lonely-if": () => __webpack_require__(1002),
-  "no-loop-func": () => __webpack_require__(1003),
-  "no-loss-of-precision": () => __webpack_require__(1004),
-  "no-magic-numbers": () => __webpack_require__(1005),
-  "no-misleading-character-class": () => __webpack_require__(1006),
-  "no-mixed-operators": () => __webpack_require__(1014),
-  "no-mixed-requires": () => __webpack_require__(1015),
-  "no-mixed-spaces-and-tabs": () => __webpack_require__(1016),
-  "no-multi-assign": () => __webpack_require__(1017),
-  "no-multi-spaces": () => __webpack_require__(1018),
-  "no-multi-str": () => __webpack_require__(1019),
-  "no-multiple-empty-lines": () => __webpack_require__(1020),
-  "no-native-reassign": () => __webpack_require__(1021),
-  "no-negated-condition": () => __webpack_require__(1022),
-  "no-negated-in-lhs": () => __webpack_require__(1023),
-  "no-nested-ternary": () => __webpack_require__(1024),
-  "no-new": () => __webpack_require__(1025),
-  "no-new-func": () => __webpack_require__(1026),
-  "no-new-native-nonconstructor": () => __webpack_require__(1027),
-  "no-new-object": () => __webpack_require__(1028),
-  "no-new-require": () => __webpack_require__(1029),
-  "no-new-symbol": () => __webpack_require__(1030),
-  "no-new-wrappers": () => __webpack_require__(1031),
-  "no-nonoctal-decimal-escape": () => __webpack_require__(1032),
-  "no-obj-calls": () => __webpack_require__(1033),
-  "no-object-constructor": () => __webpack_require__(1034),
-  "no-octal": () => __webpack_require__(1035),
-  "no-octal-escape": () => __webpack_require__(1036),
-  "no-param-reassign": () => __webpack_require__(1037),
-  "no-path-concat": () => __webpack_require__(1038),
-  "no-plusplus": () => __webpack_require__(1039),
-  "no-process-env": () => __webpack_require__(1040),
-  "no-process-exit": () => __webpack_require__(1041),
-  "no-promise-executor-return": () => __webpack_require__(1042),
-  "no-proto": () => __webpack_require__(1043),
-  "no-prototype-builtins": () => __webpack_require__(1044),
-  "no-redeclare": () => __webpack_require__(1045),
-  "no-regex-spaces": () => __webpack_require__(1046),
-  "no-restricted-exports": () => __webpack_require__(1047),
-  "no-restricted-globals": () => __webpack_require__(1048),
-  "no-restricted-imports": () => __webpack_require__(1049),
-  "no-restricted-modules": () => __webpack_require__(1051),
-  "no-restricted-properties": () => __webpack_require__(1052),
-  "no-restricted-syntax": () => __webpack_require__(1053),
-  "no-return-assign": () => __webpack_require__(1054),
-  "no-return-await": () => __webpack_require__(1055),
-  "no-script-url": () => __webpack_require__(1056),
-  "no-self-assign": () => __webpack_require__(1057),
-  "no-self-compare": () => __webpack_require__(1058),
-  "no-sequences": () => __webpack_require__(1059),
-  "no-setter-return": () => __webpack_require__(1060),
-  "no-shadow": () => __webpack_require__(1061),
-  "no-shadow-restricted-names": () => __webpack_require__(1062),
-  "no-spaced-func": () => __webpack_require__(1063),
-  "no-sparse-arrays": () => __webpack_require__(1064),
-  "no-sync": () => __webpack_require__(1065),
-  "no-tabs": () => __webpack_require__(1066),
-  "no-template-curly-in-string": () => __webpack_require__(1067),
-  "no-ternary": () => __webpack_require__(1068),
-  "no-this-before-super": () => __webpack_require__(1069),
-  "no-throw-literal": () => __webpack_require__(1070),
-  "no-trailing-spaces": () => __webpack_require__(1071),
-  "no-unassigned-vars": () => __webpack_require__(1072),
-  "no-undef": () => __webpack_require__(1073),
-  "no-undef-init": () => __webpack_require__(1074),
-  "no-undefined": () => __webpack_require__(1075),
-  "no-underscore-dangle": () => __webpack_require__(1076),
-  "no-unexpected-multiline": () => __webpack_require__(1077),
-  "no-unmodified-loop-condition": () => __webpack_require__(1078),
-  "no-unneeded-ternary": () => __webpack_require__(1079),
-  "no-unreachable": () => __webpack_require__(1080),
-  "no-unreachable-loop": () => __webpack_require__(1081),
-  "no-unsafe-finally": () => __webpack_require__(1082),
-  "no-unsafe-negation": () => __webpack_require__(1083),
-  "no-unsafe-optional-chaining": () => __webpack_require__(1084),
-  "no-unused-expressions": () => __webpack_require__(1085),
-  "no-unused-labels": () => __webpack_require__(1086),
-  "no-unused-private-class-members": () => __webpack_require__(1087),
-  "no-unused-vars": () => __webpack_require__(1088),
-  "no-use-before-define": () => __webpack_require__(1089),
-  "no-useless-assignment": () => __webpack_require__(1090),
-  "no-useless-backreference": () => __webpack_require__(1091),
-  "no-useless-call": () => __webpack_require__(1092),
-  "no-useless-catch": () => __webpack_require__(1093),
-  "no-useless-computed-key": () => __webpack_require__(1094),
-  "no-useless-concat": () => __webpack_require__(1095),
-  "no-useless-constructor": () => __webpack_require__(1096),
-  "no-useless-escape": () => __webpack_require__(1097),
-  "no-useless-rename": () => __webpack_require__(1098),
-  "no-useless-return": () => __webpack_require__(1099),
-  "no-var": () => __webpack_require__(1100),
-  "no-void": () => __webpack_require__(1101),
-  "no-warning-comments": () => __webpack_require__(1102),
-  "no-whitespace-before-property": () => __webpack_require__(1103),
-  "no-with": () => __webpack_require__(1104),
-  "nonblock-statement-body-position": () => __webpack_require__(1105),
-  "object-curly-newline": () => __webpack_require__(1106),
-  "object-curly-spacing": () => __webpack_require__(1107),
-  "object-property-newline": () => __webpack_require__(1108),
-  "object-shorthand": () => __webpack_require__(1109),
-  "one-var": () => __webpack_require__(1110),
-  "one-var-declaration-per-line": () => __webpack_require__(1111),
-  "operator-assignment": () => __webpack_require__(1112),
-  "operator-linebreak": () => __webpack_require__(1113),
-  "padded-blocks": () => __webpack_require__(1114),
-  "padding-line-between-statements": () => __webpack_require__(1115),
-  "prefer-arrow-callback": () => __webpack_require__(1116),
-  "prefer-const": () => __webpack_require__(1117),
-  "prefer-destructuring": () => __webpack_require__(1118),
-  "prefer-exponentiation-operator": () => __webpack_require__(1119),
-  "prefer-named-capture-group": () => __webpack_require__(1120),
-  "prefer-numeric-literals": () => __webpack_require__(1121),
-  "prefer-object-has-own": () => __webpack_require__(1122),
-  "prefer-object-spread": () => __webpack_require__(1123),
-  "prefer-promise-reject-errors": () => __webpack_require__(1124),
-  "prefer-reflect": () => __webpack_require__(1125),
-  "prefer-regex-literals": () => __webpack_require__(1126),
-  "prefer-rest-params": () => __webpack_require__(1127),
-  "prefer-spread": () => __webpack_require__(1128),
-  "prefer-template": () => __webpack_require__(1129),
-  "preserve-caught-error": () => __webpack_require__(1130),
-  "quote-props": () => __webpack_require__(1131),
-  quotes: () => __webpack_require__(1132),
-  radix: () => __webpack_require__(1133),
-  "require-atomic-updates": () => __webpack_require__(1134),
-  "require-await": () => __webpack_require__(1135),
-  "require-unicode-regexp": () => __webpack_require__(1136),
-  "require-yield": () => __webpack_require__(1137),
-  "rest-spread-spacing": () => __webpack_require__(1138),
-  semi: () => __webpack_require__(1139),
-  "semi-spacing": () => __webpack_require__(1140),
-  "semi-style": () => __webpack_require__(1141),
-  "sort-imports": () => __webpack_require__(1142),
-  "sort-keys": () => __webpack_require__(1143),
-  "sort-vars": () => __webpack_require__(1145),
-  "space-before-blocks": () => __webpack_require__(1146),
-  "space-before-function-paren": () => __webpack_require__(1147),
-  "space-in-parens": () => __webpack_require__(1148),
-  "space-infix-ops": () => __webpack_require__(1149),
-  "space-unary-ops": () => __webpack_require__(1150),
-  "spaced-comment": () => __webpack_require__(1151),
-  strict: () => __webpack_require__(1152),
-  "switch-colon-spacing": () => __webpack_require__(1153),
-  "symbol-description": () => __webpack_require__(1154),
-  "template-curly-spacing": () => __webpack_require__(1155),
-  "template-tag-spacing": () => __webpack_require__(1156),
-  "unicode-bom": () => __webpack_require__(1157),
-  "use-isnan": () => __webpack_require__(1158),
-  "valid-typeof": () => __webpack_require__(1159),
-  "vars-on-top": () => __webpack_require__(1160),
-  "wrap-iife": () => __webpack_require__(1161),
-  "wrap-regex": () => __webpack_require__(1162),
-  "yield-star-spacing": () => __webpack_require__(1163),
-  yoda: () => __webpack_require__(1164)
+  "accessor-pairs": () => __webpack_require__(850),
+  "array-bracket-newline": () => __webpack_require__(861),
+  "array-bracket-spacing": () => __webpack_require__(862),
+  "array-callback-return": () => __webpack_require__(863),
+  "array-element-newline": () => __webpack_require__(865),
+  "arrow-body-style": () => __webpack_require__(866),
+  "arrow-parens": () => __webpack_require__(867),
+  "arrow-spacing": () => __webpack_require__(868),
+  "block-scoped-var": () => __webpack_require__(869),
+  "block-spacing": () => __webpack_require__(870),
+  "brace-style": () => __webpack_require__(871),
+  "callback-return": () => __webpack_require__(872),
+  camelcase: () => __webpack_require__(873),
+  "capitalized-comments": () => __webpack_require__(874),
+  "class-methods-use-this": () => __webpack_require__(876),
+  "comma-dangle": () => __webpack_require__(877),
+  "comma-spacing": () => __webpack_require__(878),
+  "comma-style": () => __webpack_require__(879),
+  complexity: () => __webpack_require__(880),
+  "computed-property-spacing": () => __webpack_require__(882),
+  "consistent-return": () => __webpack_require__(883),
+  "consistent-this": () => __webpack_require__(884),
+  "constructor-super": () => __webpack_require__(885),
+  curly: () => __webpack_require__(886),
+  "default-case": () => __webpack_require__(887),
+  "default-case-last": () => __webpack_require__(888),
+  "default-param-last": () => __webpack_require__(889),
+  "dot-location": () => __webpack_require__(890),
+  "dot-notation": () => __webpack_require__(891),
+  "eol-last": () => __webpack_require__(893),
+  eqeqeq: () => __webpack_require__(894),
+  "for-direction": () => __webpack_require__(896),
+  "func-call-spacing": () => __webpack_require__(897),
+  "func-name-matching": () => __webpack_require__(898),
+  "func-names": () => __webpack_require__(899),
+  "func-style": () => __webpack_require__(900),
+  "function-call-argument-newline": () => __webpack_require__(901),
+  "function-paren-newline": () => __webpack_require__(902),
+  "generator-star-spacing": () => __webpack_require__(903),
+  "getter-return": () => __webpack_require__(904),
+  "global-require": () => __webpack_require__(905),
+  "grouped-accessor-pairs": () => __webpack_require__(906),
+  "guard-for-in": () => __webpack_require__(907),
+  "handle-callback-err": () => __webpack_require__(908),
+  "id-blacklist": () => __webpack_require__(909),
+  "id-denylist": () => __webpack_require__(910),
+  "id-length": () => __webpack_require__(911),
+  "id-match": () => __webpack_require__(912),
+  "implicit-arrow-linebreak": () => __webpack_require__(913),
+  indent: () => __webpack_require__(914),
+  "indent-legacy": () => __webpack_require__(915),
+  "init-declarations": () => __webpack_require__(916),
+  "jsx-quotes": () => __webpack_require__(917),
+  "key-spacing": () => __webpack_require__(918),
+  "keyword-spacing": () => __webpack_require__(919),
+  "line-comment-position": () => __webpack_require__(920),
+  "linebreak-style": () => __webpack_require__(921),
+  "lines-around-comment": () => __webpack_require__(922),
+  "lines-around-directive": () => __webpack_require__(923),
+  "lines-between-class-members": () => __webpack_require__(924),
+  "logical-assignment-operators": () => __webpack_require__(925),
+  "max-classes-per-file": () => __webpack_require__(926),
+  "max-depth": () => __webpack_require__(927),
+  "max-len": () => __webpack_require__(928),
+  "max-lines": () => __webpack_require__(929),
+  "max-lines-per-function": () => __webpack_require__(930),
+  "max-nested-callbacks": () => __webpack_require__(931),
+  "max-params": () => __webpack_require__(932),
+  "max-statements": () => __webpack_require__(933),
+  "max-statements-per-line": () => __webpack_require__(934),
+  "multiline-comment-style": () => __webpack_require__(935),
+  "multiline-ternary": () => __webpack_require__(936),
+  "new-cap": () => __webpack_require__(937),
+  "new-parens": () => __webpack_require__(938),
+  "newline-after-var": () => __webpack_require__(939),
+  "newline-before-return": () => __webpack_require__(940),
+  "newline-per-chained-call": () => __webpack_require__(941),
+  "no-alert": () => __webpack_require__(942),
+  "no-array-constructor": () => __webpack_require__(943),
+  "no-async-promise-executor": () => __webpack_require__(944),
+  "no-await-in-loop": () => __webpack_require__(945),
+  "no-bitwise": () => __webpack_require__(946),
+  "no-buffer-constructor": () => __webpack_require__(947),
+  "no-caller": () => __webpack_require__(948),
+  "no-case-declarations": () => __webpack_require__(949),
+  "no-catch-shadow": () => __webpack_require__(950),
+  "no-class-assign": () => __webpack_require__(951),
+  "no-compare-neg-zero": () => __webpack_require__(952),
+  "no-cond-assign": () => __webpack_require__(953),
+  "no-confusing-arrow": () => __webpack_require__(954),
+  "no-console": () => __webpack_require__(955),
+  "no-const-assign": () => __webpack_require__(956),
+  "no-constant-binary-expression": () => __webpack_require__(957),
+  "no-constant-condition": () => __webpack_require__(958),
+  "no-constructor-return": () => __webpack_require__(959),
+  "no-continue": () => __webpack_require__(960),
+  "no-control-regex": () => __webpack_require__(961),
+  "no-debugger": () => __webpack_require__(963),
+  "no-delete-var": () => __webpack_require__(964),
+  "no-div-regex": () => __webpack_require__(965),
+  "no-dupe-args": () => __webpack_require__(966),
+  "no-dupe-class-members": () => __webpack_require__(967),
+  "no-dupe-else-if": () => __webpack_require__(968),
+  "no-dupe-keys": () => __webpack_require__(969),
+  "no-duplicate-case": () => __webpack_require__(970),
+  "no-duplicate-imports": () => __webpack_require__(971),
+  "no-else-return": () => __webpack_require__(972),
+  "no-empty": () => __webpack_require__(974),
+  "no-empty-character-class": () => __webpack_require__(975),
+  "no-empty-function": () => __webpack_require__(976),
+  "no-empty-pattern": () => __webpack_require__(977),
+  "no-empty-static-block": () => __webpack_require__(978),
+  "no-eq-null": () => __webpack_require__(979),
+  "no-eval": () => __webpack_require__(980),
+  "no-ex-assign": () => __webpack_require__(981),
+  "no-extend-native": () => __webpack_require__(982),
+  "no-extra-bind": () => __webpack_require__(983),
+  "no-extra-boolean-cast": () => __webpack_require__(984),
+  "no-extra-label": () => __webpack_require__(985),
+  "no-extra-parens": () => __webpack_require__(986),
+  "no-extra-semi": () => __webpack_require__(987),
+  "no-fallthrough": () => __webpack_require__(988),
+  "no-floating-decimal": () => __webpack_require__(989),
+  "no-func-assign": () => __webpack_require__(990),
+  "no-global-assign": () => __webpack_require__(991),
+  "no-implicit-coercion": () => __webpack_require__(992),
+  "no-implicit-globals": () => __webpack_require__(993),
+  "no-implied-eval": () => __webpack_require__(994),
+  "no-import-assign": () => __webpack_require__(995),
+  "no-inline-comments": () => __webpack_require__(996),
+  "no-inner-declarations": () => __webpack_require__(997),
+  "no-invalid-regexp": () => __webpack_require__(998),
+  "no-invalid-this": () => __webpack_require__(999),
+  "no-irregular-whitespace": () => __webpack_require__(1000),
+  "no-iterator": () => __webpack_require__(1001),
+  "no-label-var": () => __webpack_require__(1002),
+  "no-labels": () => __webpack_require__(1003),
+  "no-lone-blocks": () => __webpack_require__(1004),
+  "no-lonely-if": () => __webpack_require__(1005),
+  "no-loop-func": () => __webpack_require__(1006),
+  "no-loss-of-precision": () => __webpack_require__(1007),
+  "no-magic-numbers": () => __webpack_require__(1008),
+  "no-misleading-character-class": () => __webpack_require__(1009),
+  "no-mixed-operators": () => __webpack_require__(1017),
+  "no-mixed-requires": () => __webpack_require__(1018),
+  "no-mixed-spaces-and-tabs": () => __webpack_require__(1019),
+  "no-multi-assign": () => __webpack_require__(1020),
+  "no-multi-spaces": () => __webpack_require__(1021),
+  "no-multi-str": () => __webpack_require__(1022),
+  "no-multiple-empty-lines": () => __webpack_require__(1023),
+  "no-native-reassign": () => __webpack_require__(1024),
+  "no-negated-condition": () => __webpack_require__(1025),
+  "no-negated-in-lhs": () => __webpack_require__(1026),
+  "no-nested-ternary": () => __webpack_require__(1027),
+  "no-new": () => __webpack_require__(1028),
+  "no-new-func": () => __webpack_require__(1029),
+  "no-new-native-nonconstructor": () => __webpack_require__(1030),
+  "no-new-object": () => __webpack_require__(1031),
+  "no-new-require": () => __webpack_require__(1032),
+  "no-new-symbol": () => __webpack_require__(1033),
+  "no-new-wrappers": () => __webpack_require__(1034),
+  "no-nonoctal-decimal-escape": () => __webpack_require__(1035),
+  "no-obj-calls": () => __webpack_require__(1036),
+  "no-object-constructor": () => __webpack_require__(1037),
+  "no-octal": () => __webpack_require__(1038),
+  "no-octal-escape": () => __webpack_require__(1039),
+  "no-param-reassign": () => __webpack_require__(1040),
+  "no-path-concat": () => __webpack_require__(1041),
+  "no-plusplus": () => __webpack_require__(1042),
+  "no-process-env": () => __webpack_require__(1043),
+  "no-process-exit": () => __webpack_require__(1044),
+  "no-promise-executor-return": () => __webpack_require__(1045),
+  "no-proto": () => __webpack_require__(1046),
+  "no-prototype-builtins": () => __webpack_require__(1047),
+  "no-redeclare": () => __webpack_require__(1048),
+  "no-regex-spaces": () => __webpack_require__(1049),
+  "no-restricted-exports": () => __webpack_require__(1050),
+  "no-restricted-globals": () => __webpack_require__(1051),
+  "no-restricted-imports": () => __webpack_require__(1052),
+  "no-restricted-modules": () => __webpack_require__(1054),
+  "no-restricted-properties": () => __webpack_require__(1055),
+  "no-restricted-syntax": () => __webpack_require__(1056),
+  "no-return-assign": () => __webpack_require__(1057),
+  "no-return-await": () => __webpack_require__(1058),
+  "no-script-url": () => __webpack_require__(1059),
+  "no-self-assign": () => __webpack_require__(1060),
+  "no-self-compare": () => __webpack_require__(1061),
+  "no-sequences": () => __webpack_require__(1062),
+  "no-setter-return": () => __webpack_require__(1063),
+  "no-shadow": () => __webpack_require__(1064),
+  "no-shadow-restricted-names": () => __webpack_require__(1065),
+  "no-spaced-func": () => __webpack_require__(1066),
+  "no-sparse-arrays": () => __webpack_require__(1067),
+  "no-sync": () => __webpack_require__(1068),
+  "no-tabs": () => __webpack_require__(1069),
+  "no-template-curly-in-string": () => __webpack_require__(1070),
+  "no-ternary": () => __webpack_require__(1071),
+  "no-this-before-super": () => __webpack_require__(1072),
+  "no-throw-literal": () => __webpack_require__(1073),
+  "no-trailing-spaces": () => __webpack_require__(1074),
+  "no-unassigned-vars": () => __webpack_require__(1075),
+  "no-undef": () => __webpack_require__(1076),
+  "no-undef-init": () => __webpack_require__(1077),
+  "no-undefined": () => __webpack_require__(1078),
+  "no-underscore-dangle": () => __webpack_require__(1079),
+  "no-unexpected-multiline": () => __webpack_require__(1080),
+  "no-unmodified-loop-condition": () => __webpack_require__(1081),
+  "no-unneeded-ternary": () => __webpack_require__(1082),
+  "no-unreachable": () => __webpack_require__(1083),
+  "no-unreachable-loop": () => __webpack_require__(1084),
+  "no-unsafe-finally": () => __webpack_require__(1085),
+  "no-unsafe-negation": () => __webpack_require__(1086),
+  "no-unsafe-optional-chaining": () => __webpack_require__(1087),
+  "no-unused-expressions": () => __webpack_require__(1088),
+  "no-unused-labels": () => __webpack_require__(1089),
+  "no-unused-private-class-members": () => __webpack_require__(1090),
+  "no-unused-vars": () => __webpack_require__(1091),
+  "no-use-before-define": () => __webpack_require__(1092),
+  "no-useless-assignment": () => __webpack_require__(1093),
+  "no-useless-backreference": () => __webpack_require__(1094),
+  "no-useless-call": () => __webpack_require__(1095),
+  "no-useless-catch": () => __webpack_require__(1096),
+  "no-useless-computed-key": () => __webpack_require__(1097),
+  "no-useless-concat": () => __webpack_require__(1098),
+  "no-useless-constructor": () => __webpack_require__(1099),
+  "no-useless-escape": () => __webpack_require__(1100),
+  "no-useless-rename": () => __webpack_require__(1101),
+  "no-useless-return": () => __webpack_require__(1102),
+  "no-var": () => __webpack_require__(1103),
+  "no-void": () => __webpack_require__(1104),
+  "no-warning-comments": () => __webpack_require__(1105),
+  "no-whitespace-before-property": () => __webpack_require__(1106),
+  "no-with": () => __webpack_require__(1107),
+  "nonblock-statement-body-position": () => __webpack_require__(1108),
+  "object-curly-newline": () => __webpack_require__(1109),
+  "object-curly-spacing": () => __webpack_require__(1110),
+  "object-property-newline": () => __webpack_require__(1111),
+  "object-shorthand": () => __webpack_require__(1112),
+  "one-var": () => __webpack_require__(1113),
+  "one-var-declaration-per-line": () => __webpack_require__(1114),
+  "operator-assignment": () => __webpack_require__(1115),
+  "operator-linebreak": () => __webpack_require__(1116),
+  "padded-blocks": () => __webpack_require__(1117),
+  "padding-line-between-statements": () => __webpack_require__(1118),
+  "prefer-arrow-callback": () => __webpack_require__(1119),
+  "prefer-const": () => __webpack_require__(1120),
+  "prefer-destructuring": () => __webpack_require__(1121),
+  "prefer-exponentiation-operator": () => __webpack_require__(1122),
+  "prefer-named-capture-group": () => __webpack_require__(1123),
+  "prefer-numeric-literals": () => __webpack_require__(1124),
+  "prefer-object-has-own": () => __webpack_require__(1125),
+  "prefer-object-spread": () => __webpack_require__(1126),
+  "prefer-promise-reject-errors": () => __webpack_require__(1127),
+  "prefer-reflect": () => __webpack_require__(1128),
+  "prefer-regex-literals": () => __webpack_require__(1129),
+  "prefer-rest-params": () => __webpack_require__(1130),
+  "prefer-spread": () => __webpack_require__(1131),
+  "prefer-template": () => __webpack_require__(1132),
+  "preserve-caught-error": () => __webpack_require__(1133),
+  "quote-props": () => __webpack_require__(1134),
+  quotes: () => __webpack_require__(1135),
+  radix: () => __webpack_require__(1136),
+  "require-atomic-updates": () => __webpack_require__(1137),
+  "require-await": () => __webpack_require__(1138),
+  "require-unicode-regexp": () => __webpack_require__(1139),
+  "require-yield": () => __webpack_require__(1140),
+  "rest-spread-spacing": () => __webpack_require__(1141),
+  semi: () => __webpack_require__(1142),
+  "semi-spacing": () => __webpack_require__(1143),
+  "semi-style": () => __webpack_require__(1144),
+  "sort-imports": () => __webpack_require__(1145),
+  "sort-keys": () => __webpack_require__(1146),
+  "sort-vars": () => __webpack_require__(1148),
+  "space-before-blocks": () => __webpack_require__(1149),
+  "space-before-function-paren": () => __webpack_require__(1150),
+  "space-in-parens": () => __webpack_require__(1151),
+  "space-infix-ops": () => __webpack_require__(1152),
+  "space-unary-ops": () => __webpack_require__(1153),
+  "spaced-comment": () => __webpack_require__(1154),
+  strict: () => __webpack_require__(1155),
+  "switch-colon-spacing": () => __webpack_require__(1156),
+  "symbol-description": () => __webpack_require__(1157),
+  "template-curly-spacing": () => __webpack_require__(1158),
+  "template-tag-spacing": () => __webpack_require__(1159),
+  "unicode-bom": () => __webpack_require__(1160),
+  "use-isnan": () => __webpack_require__(1161),
+  "valid-typeof": () => __webpack_require__(1162),
+  "vars-on-top": () => __webpack_require__(1163),
+  "wrap-iife": () => __webpack_require__(1164),
+  "wrap-regex": () => __webpack_require__(1165),
+  "yield-star-spacing": () => __webpack_require__(1166),
+  yoda: () => __webpack_require__(1167)
 }));
 
 /***/ }),
-/* 847 */
+/* 849 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -67128,7 +68550,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 848 */
+/* 850 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -67142,7 +68564,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Typedefs
@@ -67392,9 +68814,7 @@ module.exports = {
      * @private
      */
     function checkPropertyDescriptor(node) {
-      const namesToCheck = new Set(node.properties.filter(p => p.type === "Property" && p.kind === "init" && !p.computed).map(({
-        key
-      }) => key.name));
+      const namesToCheck = new Set(node.properties.filter(p => p.type === "Property" && p.kind === "init").map(p => astUtils.getStaticPropertyName(p)));
       const hasGetter = namesToCheck.has("get");
       const hasSetter = namesToCheck.has("set");
       if (checkSetWithoutGet && hasSetter && !hasGetter) {
@@ -67456,7 +68876,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 849 */
+/* 851 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -67473,8 +68893,8 @@ module.exports = {
 const {
   KEYS: eslintVisitorKeys
 } = __webpack_require__(726);
-const esutils = __webpack_require__(850);
-const espree = __webpack_require__(854);
+const esutils = __webpack_require__(852);
+const espree = __webpack_require__(856);
 const escapeRegExp = __webpack_require__(774);
 const {
   breakableTypePattern,
@@ -67485,7 +68905,7 @@ const {
 const globals = __webpack_require__(751);
 const {
   LATEST_ECMA_VERSION
-} = __webpack_require__(858);
+} = __webpack_require__(860);
 
 //------------------------------------------------------------------------------
 // Types
@@ -67758,6 +69178,35 @@ function getStaticPropertyName(node) {
  */
 function skipChainExpression(node) {
   return node && node.type === "ChainExpression" ? node.expression : node;
+}
+
+/**
+ * Retrieves the expression wrapped in TypeScript `as` expressions, `satisfies` expressions,
+ * type assertions, non-null assertions, and instantiation expressions, which don't affect
+ * runtime behavior.
+ * @param {ASTNode} node The node to address.
+ * @returns {ASTNode} The innermost expression that isn't such a wrapper.
+ */
+function skipTSAssertions(node) {
+  let result = node;
+  while (result.type === "TSAsExpression" || result.type === "TSSatisfiesExpression" || result.type === "TSTypeAssertion" || result.type === "TSNonNullExpression" || result.type === "TSInstantiationExpression") {
+    result = result.expression;
+  }
+  return result;
+}
+
+/**
+ * Retrieves the outermost TypeScript expression wrapper around the given node,
+ * such as `as` expressions or non-null assertions, which don't affect runtime behavior.
+ * @param {ASTNode} node The node to address.
+ * @returns {ASTNode} The outermost wrapper, or the node itself if it isn't wrapped.
+ */
+function skipTSWrappersUp(node) {
+  let result = node;
+  while ((result.parent.type === "TSAsExpression" || result.parent.type === "TSSatisfiesExpression" || result.parent.type === "TSTypeAssertion" || result.parent.type === "TSNonNullExpression" || result.parent.type === "TSInstantiationExpression") && result.parent.expression === result) {
+    result = result.parent;
+  }
+  return result;
 }
 
 /**
@@ -68204,6 +69653,9 @@ function getOpeningParenOfParams(node, sourceCode) {
     const argToken = sourceCode.getFirstToken(node.params[0]);
     const maybeParenToken = sourceCode.getTokenBefore(argToken);
     return isOpeningParenToken(maybeParenToken) ? maybeParenToken : argToken;
+  }
+  if (node.typeParameters) {
+    return sourceCode.getTokenAfter(node.typeParameters, isOpeningParenToken);
   }
 
   // Otherwise, returns paren.
@@ -68863,10 +70315,16 @@ module.exports = {
         /*
          * Looks up the destination.
          * e.g., obj.foo = nativeFoo || function foo() { ... };
+         *       obj.foo = function foo() { ... } as Foo;
          */
         case "LogicalExpression":
         case "ConditionalExpression":
         case "ChainExpression":
+        case "TSAsExpression":
+        case "TSSatisfiesExpression":
+        case "TSTypeAssertion":
+        case "TSNonNullExpression":
+        case "TSInstantiationExpression":
           currentNode = parent;
           break;
 
@@ -68884,18 +70342,28 @@ module.exports = {
         case "ReturnStatement":
           {
             const func = getUpperFunction(parent);
-            if (func === null || !isCallee(func)) {
+            if (func === null) {
               return true;
             }
-            currentNode = func.parent;
+            const calleeNode = skipTSWrappersUp(func);
+            if (!isCallee(calleeNode)) {
+              return true;
+            }
+            currentNode = calleeNode.parent;
             break;
           }
         case "ArrowFunctionExpression":
-          if (currentNode !== parent.body || !isCallee(parent)) {
-            return true;
+          {
+            if (currentNode !== parent.body) {
+              return true;
+            }
+            const calleeNode = skipTSWrappersUp(parent);
+            if (!isCallee(calleeNode)) {
+              return true;
+            }
+            currentNode = calleeNode.parent;
+            break;
           }
-          currentNode = parent.parent;
-          break;
 
         /*
          * e.g.
@@ -68919,16 +70387,20 @@ module.exports = {
          *   Foo = function() { ... };
          *   [obj.foo = function foo() { ... }] = a;
          *   [Foo = function() { ... }] = a;
+         *   (obj.foo as Foo) = function foo() { ... };
          */
         case "AssignmentExpression":
         case "AssignmentPattern":
-          if (parent.left.type === "MemberExpression") {
-            return false;
+          {
+            const left = skipTSAssertions(parent.left);
+            if (left.type === "MemberExpression") {
+              return false;
+            }
+            if (capIsConstructor && isAnonymous && left.type === "Identifier" && startsWithUpperCase(left.name)) {
+              return false;
+            }
+            return true;
           }
-          if (capIsConstructor && isAnonymous && parent.left.type === "Identifier" && startsWithUpperCase(parent.left.name)) {
-            return false;
-          }
-          return true;
 
         /*
          * e.g.
@@ -68945,8 +70417,8 @@ module.exports = {
          */
         case "MemberExpression":
           if (parent.object === currentNode && isSpecificMemberAccess(parent, null, bindOrCallOrApplyPattern)) {
-            const maybeCalleeNode = parent.parent.type === "ChainExpression" ? parent.parent : parent;
-            return !(isCallee(maybeCalleeNode) && maybeCalleeNode.parent.arguments.length >= 1 && !isNullOrUndefined(maybeCalleeNode.parent.arguments[0]));
+            const maybeCalleeNode = skipTSWrappersUp(parent.parent.type === "ChainExpression" ? parent.parent : parent);
+            return !(isCallee(maybeCalleeNode) && maybeCalleeNode.parent.arguments.length >= 1 && !isNullOrUndefined(skipTSAssertions(maybeCalleeNode.parent.arguments[0])));
           }
           return true;
 
@@ -68957,16 +70429,19 @@ module.exports = {
          *   list.forEach(function() {}, obj);
          */
         case "CallExpression":
-          if (isReflectApply(parent.callee)) {
-            return parent.arguments.length !== 3 || parent.arguments[0] !== currentNode || isNullOrUndefined(parent.arguments[1]);
+          {
+            const callee = skipTSAssertions(parent.callee);
+            if (isReflectApply(callee)) {
+              return parent.arguments.length !== 3 || parent.arguments[0] !== currentNode || isNullOrUndefined(skipTSAssertions(parent.arguments[1]));
+            }
+            if (isArrayFromMethod(callee) || isArrayFromAsyncMethod(callee)) {
+              return parent.arguments.length !== 3 || parent.arguments[1] !== currentNode || isNullOrUndefined(skipTSAssertions(parent.arguments[2]));
+            }
+            if (isMethodWhichHasThisArg(callee)) {
+              return parent.arguments.length !== 2 || parent.arguments[0] !== currentNode || isNullOrUndefined(skipTSAssertions(parent.arguments[1]));
+            }
+            return true;
           }
-          if (isArrayFromMethod(parent.callee) || isArrayFromAsyncMethod(parent.callee)) {
-            return parent.arguments.length !== 3 || parent.arguments[1] !== currentNode || isNullOrUndefined(parent.arguments[2]);
-          }
-          if (isMethodWhichHasThisArg(parent.callee)) {
-            return parent.arguments.length !== 2 || parent.arguments[0] !== currentNode || isNullOrUndefined(parent.arguments[1]);
-          }
-          return true;
 
         // Otherwise `this` is default.
         default:
@@ -69369,6 +70844,8 @@ module.exports = {
    *              ^^^^^^
    * - `type F = (a, b) => void`
    *                    ^^
+   * - `function foo<T extends () => void>() {}`
+   *    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    * @param {ASTNode} node The function node to get.
    * @param {SourceCode} sourceCode The source code object to get tokens.
    * @returns {string} The location of the function node for reporting.
@@ -69832,7 +71309,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 850 */
+/* 852 */
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 /*
@@ -69862,14 +71339,14 @@ module.exports = {
 (function () {
   'use strict';
 
-  exports.ast = __webpack_require__(851);
-  exports.code = __webpack_require__(852);
-  exports.keyword = __webpack_require__(853);
+  exports.ast = __webpack_require__(853);
+  exports.code = __webpack_require__(854);
+  exports.keyword = __webpack_require__(855);
 })();
 /* vim: set sw=4 ts=4 et tw=80 : */
 
 /***/ }),
-/* 851 */
+/* 853 */
 /***/ ((module) => {
 
 /*
@@ -70014,7 +71491,7 @@ module.exports = {
 /* vim: set sw=4 ts=4 et tw=80 : */
 
 /***/ }),
-/* 852 */
+/* 854 */
 /***/ ((module) => {
 
 /*
@@ -70142,7 +71619,7 @@ module.exports = {
 /* vim: set sw=4 ts=4 et tw=80 : */
 
 /***/ }),
-/* 853 */
+/* 855 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 /*
@@ -70172,7 +71649,7 @@ module.exports = {
 (function () {
   'use strict';
 
-  var code = __webpack_require__(852);
+  var code = __webpack_require__(854);
   function isStrictModeReservedWordES6(id) {
     switch (id) {
       case 'implements':
@@ -70296,14 +71773,14 @@ module.exports = {
 /* vim: set sw=4 ts=4 et tw=80 : */
 
 /***/ }),
-/* 854 */
+/* 856 */
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 "use strict";
 
 
-var acorn = __webpack_require__(855);
-var jsx = __webpack_require__(856);
+var acorn = __webpack_require__(857);
+var jsx = __webpack_require__(858);
 var eslintVisitorKeys = __webpack_require__(726);
 
 function _interopNamespaceDefault(e) {
@@ -71587,7 +73064,7 @@ exports.version = version;
 
 
 /***/ }),
-/* 855 */
+/* 857 */
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 /* provided dependency */ var console = __webpack_require__(405);
@@ -78303,13 +79780,13 @@ exports.version = version;
 });
 
 /***/ }),
-/* 856 */
+/* 858 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 
 
-const XHTMLEntities = __webpack_require__(857);
+const XHTMLEntities = __webpack_require__(859);
 const hexNumber = /^[\da-fA-F]+$/;
 const decimalNumber = /^\d+$/;
 
@@ -78387,13 +79864,13 @@ module.exports = function (options) {
 // This can be different instances from the actual `tokTypes` this plugin uses.
 Object.defineProperty(module.exports, "tokTypes", ({
   get: function get_tokTypes() {
-    return getJsxTokens(__webpack_require__(855)).tokTypes;
+    return getJsxTokens(__webpack_require__(857)).tokTypes;
   },
   configurable: true,
   enumerable: true
 }));
 function plugin(options, Parser) {
-  const acorn = Parser.acorn || __webpack_require__(855);
+  const acorn = Parser.acorn || __webpack_require__(857);
   const acornJsx = getJsxTokens(acorn);
   const tt = acorn.tokTypes;
   const tok = acornJsx.tokTypes;
@@ -78751,7 +80228,7 @@ function plugin(options, Parser) {
 }
 
 /***/ }),
-/* 857 */
+/* 859 */
 /***/ ((module) => {
 
 module.exports = {
@@ -79011,7 +80488,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 858 */
+/* 860 */
 /***/ ((module) => {
 
 "use strict";
@@ -79032,7 +80509,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 859 */
+/* 861 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -79044,7 +80521,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -79294,7 +80771,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 860 */
+/* 862 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -79305,7 +80782,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -79541,7 +81018,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 861 */
+/* 863 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -79555,10 +81032,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   isAnySegmentReachable
-} = __webpack_require__(862);
+} = __webpack_require__(864);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -79931,7 +81408,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 862 */
+/* 864 */
 /***/ ((module) => {
 
 "use strict";
@@ -79959,7 +81436,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 863 */
+/* 865 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -79971,7 +81448,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -80255,7 +81732,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 864 */
+/* 866 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -80268,7 +81745,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -80510,7 +81987,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 865 */
+/* 867 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -80524,7 +82001,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -80686,7 +82163,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 866 */
+/* 868 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -80700,7 +82177,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -80854,7 +82331,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 867 */
+/* 869 */
 /***/ ((module) => {
 
 "use strict";
@@ -80987,7 +82464,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 868 */
+/* 870 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -80999,7 +82476,7 @@ module.exports = {
 
 
 
-const util = __webpack_require__(849);
+const util = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -81168,7 +82645,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 869 */
+/* 871 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -81180,7 +82657,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -81369,7 +82846,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 870 */
+/* 872 */
 /***/ ((module) => {
 
 "use strict";
@@ -81560,7 +83037,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 871 */
+/* 873 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -81574,7 +83051,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -81902,7 +83379,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 872 */
+/* 874 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -81915,11 +83392,11 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   LETTER_PATTERN,
   containsLetter
-} = __webpack_require__(873);
+} = __webpack_require__(875);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -82182,7 +83659,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 873 */
+/* 875 */
 /***/ ((module) => {
 
 "use strict";
@@ -82209,7 +83686,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 874 */
+/* 876 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -82223,7 +83700,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -82428,7 +83905,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 875 */
+/* 877 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -82443,7 +83920,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -82788,7 +84265,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 876 */
+/* 878 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -82799,7 +84276,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -82974,7 +84451,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 877 */
+/* 879 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -82986,7 +84463,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -83266,7 +84743,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 878 */
+/* 880 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -83281,10 +84758,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   upperCaseFirst
-} = __webpack_require__(879);
+} = __webpack_require__(881);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -83441,7 +84918,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 879 */
+/* 881 */
 /***/ ((module) => {
 
 "use strict";
@@ -83502,7 +84979,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 880 */
+/* 882 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -83513,7 +84990,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -83724,7 +85201,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 881 */
+/* 883 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -83737,13 +85214,13 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   upperCaseFirst
-} = __webpack_require__(879);
+} = __webpack_require__(881);
 const {
   isAnySegmentReachable
-} = __webpack_require__(862);
+} = __webpack_require__(864);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -83904,7 +85381,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 882 */
+/* 884 */
 /***/ ((module) => {
 
 "use strict";
@@ -84057,7 +85534,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 883 */
+/* 885 */
 /***/ ((module) => {
 
 "use strict";
@@ -84445,7 +85922,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 884 */
+/* 886 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -84458,7 +85935,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -84753,8 +86230,8 @@ module.exports = {
 };
 
 /***/ }),
-/* 885 */
-/***/ ((module) => {
+/* 887 */
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 /**
@@ -84763,6 +86240,9 @@ module.exports = {
  */
 
 
+const {
+  isClosingParenToken
+} = __webpack_require__(851);
 const DEFAULT_COMMENT_PATTERN = /^no default$/iu;
 
 //------------------------------------------------------------------------------
@@ -84834,6 +86314,10 @@ module.exports = {
           if (!comment || !commentPattern.test(comment.value.trim())) {
             context.report({
               node,
+              loc: {
+                start: node.loc.start,
+                end: sourceCode.getTokenBefore(node.cases[0], isClosingParenToken).loc.end
+              },
               messageId: "missingDefaultCase"
             });
           }
@@ -84844,7 +86328,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 886 */
+/* 888 */
 /***/ ((module) => {
 
 "use strict";
@@ -84891,7 +86375,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 887 */
+/* 889 */
 /***/ ((module) => {
 
 "use strict";
@@ -84959,7 +86443,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 888 */
+/* 890 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -84971,7 +86455,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -85076,7 +86560,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 889 */
+/* 891 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -85089,8 +86573,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
-const keywords = __webpack_require__(890);
+const astUtils = __webpack_require__(851);
+const keywords = __webpack_require__(892);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -85223,7 +86707,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 890 */
+/* 892 */
 /***/ ((module) => {
 
 "use strict";
@@ -85236,7 +86720,7 @@ module.exports = {
 module.exports = ["abstract", "boolean", "break", "byte", "case", "catch", "char", "class", "const", "continue", "debugger", "default", "delete", "do", "double", "else", "enum", "export", "extends", "false", "final", "finally", "float", "for", "function", "goto", "if", "implements", "import", "in", "instanceof", "int", "interface", "long", "native", "new", "null", "package", "private", "protected", "public", "return", "short", "static", "super", "switch", "synchronized", "this", "throw", "throws", "transient", "true", "try", "typeof", "var", "void", "volatile", "while", "with"];
 
 /***/ }),
-/* 891 */
+/* 893 */
 /***/ ((module) => {
 
 "use strict";
@@ -85365,7 +86849,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 892 */
+/* 894 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -85379,7 +86863,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
+const {
+  addUndefinedComparison
+} = __webpack_require__(895);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -85422,7 +86909,8 @@ module.exports = {
     fixable: "code",
     messages: {
       unexpected: "Expected '{{expectedOperator}}' and instead saw '{{actualOperator}}'.",
-      replaceOperator: "Use '{{expectedOperator}}' instead of '{{actualOperator}}'."
+      replaceOperator: "Use '{{expectedOperator}}' instead of '{{actualOperator}}'.",
+      addUndefinedComparison: "Use '{{expectedOperator}}' to compare with both null and undefined."
     }
   },
   create(context) {
@@ -85524,6 +87012,14 @@ module.exports = {
               actualOperator: node.operator
             },
             fix: fixer => fixer.replaceText(operatorToken, expectedOperator)
+          }, {
+            messageId: "addUndefinedComparison",
+            data: {
+              expectedOperator
+            },
+            fix(fixer) {
+              return addUndefinedComparison(fixer, sourceCode, node);
+            }
           }]
         });
       }
@@ -85550,7 +87046,87 @@ module.exports = {
 };
 
 /***/ }),
-/* 893 */
+/* 895 */
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+"use strict";
+/**
+ * @fileoverview Common utils for fixes.
+ * @author Pixel998
+ */
+
+
+
+//------------------------------------------------------------------------------
+// Requirements
+//------------------------------------------------------------------------------
+const astUtils = __webpack_require__(851);
+
+//------------------------------------------------------------------------------
+// Helpers
+//------------------------------------------------------------------------------
+
+/**
+ * Checks whether the given node is an identifier, `this`, `super`, a meta property, or a chain
+ * of property accesses starting from one of them, which can be repeated without side effects.
+ * @param {ASTNode} node The node to check.
+ * @returns {boolean} `true` if the node is a simple reference.
+ */
+function isSimpleReference(node) {
+  switch (node.type) {
+    case "Identifier":
+    case "MetaProperty":
+    case "Super":
+    case "ThisExpression":
+      return true;
+    case "ChainExpression":
+      return isSimpleReference(node.expression);
+    case "MemberExpression":
+      return isSimpleReference(node.object) && (!node.computed || node.property.type === "Literal" || isSimpleReference(node.property));
+    default:
+      return false;
+  }
+}
+
+//------------------------------------------------------------------------------
+// Public Interface
+//------------------------------------------------------------------------------
+
+/**
+ * Creates fixes that turn a loose comparison with `null` into strict comparisons with both `null` and `undefined`.
+ * @param {RuleFixer} fixer The fixer object.
+ * @param {SourceCode} sourceCode The source code object.
+ * @param {ASTNode} node The `BinaryExpression` node to fix.
+ * @returns {Iterable<Fix>} The fixes, or none if the node is not a loose comparison with `null` or cannot be safely fixed.
+ */
+function* addUndefinedComparison(fixer, sourceCode, node) {
+  const isNullOnRight = astUtils.isNullLiteral(node.right);
+  if (node.operator !== "==" && node.operator !== "!=" || !isNullOnRight && !astUtils.isNullLiteral(node.left)) {
+    return;
+  }
+  const operand = isNullOnRight ? node.left : node.right;
+  const isUndefinedGlobal = astUtils.getVariableByName(sourceCode.getScope(node), "undefined")?.defs.length === 0;
+  if (!isSimpleReference(operand) || !isUndefinedGlobal) {
+    return;
+  }
+  const expectedOperator = `${node.operator}=`;
+  const operatorToken = sourceCode.getFirstTokenBetween(node.left, node.right, token => token.value === node.operator);
+  const logicalOperator = node.operator === "==" ? "||" : "&&";
+  const operandText = sourceCode.getText(operand);
+  const undefinedComparison = isNullOnRight ? `${operandText} ${expectedOperator} undefined` : `undefined ${expectedOperator} ${operandText}`;
+  const needsParens = !astUtils.isParenthesised(sourceCode, node) && (node.parent.type === "BinaryExpression" || node.parent.type === "LogicalExpression" && node.parent.operator !== logicalOperator);
+  if (needsParens) {
+    yield fixer.insertTextBefore(node, astUtils.isStartOfExpressionStatement(node) && astUtils.needsPrecedingSemicolon(sourceCode, node) ? ";(" : "(");
+  }
+  yield fixer.replaceText(operatorToken, expectedOperator);
+  yield fixer.insertTextAfter(node, ` ${logicalOperator} ${undefinedComparison}${needsParens ? ")" : ""}`);
+}
+module.exports = {
+  addUndefinedComparison
+};
+
+/***/ }),
+/* 896 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -85722,7 +87298,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 894 */
+/* 897 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -85737,7 +87313,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -85953,7 +87529,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 895 */
+/* 898 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -85967,8 +87543,8 @@ module.exports = {
 //--------------------------------------------------------------------------
 // Requirements
 //--------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
-const esutils = __webpack_require__(850);
+const astUtils = __webpack_require__(851);
+const esutils = __webpack_require__(852);
 
 //--------------------------------------------------------------------------
 // Helpers
@@ -86184,7 +87760,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 896 */
+/* 899 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -86198,7 +87774,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -86292,7 +87868,7 @@ module.exports = {
      */
     function hasInferredName(node) {
       const parent = node.parent;
-      return isObjectOrClassMethod(node) || parent.type === "VariableDeclarator" && parent.id.type === "Identifier" && parent.init === node || parent.type === "Property" && parent.value === node || parent.type === "PropertyDefinition" && parent.value === node || parent.type === "AssignmentExpression" && parent.left.type === "Identifier" && parent.right === node || parent.type === "AssignmentPattern" && parent.left.type === "Identifier" && parent.right === node;
+      return isObjectOrClassMethod(node) || parent.type === "VariableDeclarator" && parent.id.type === "Identifier" && parent.init === node || parent.type === "Property" && parent.value === node && !(!parent.computed && astUtils.getStaticPropertyName(parent) === "__proto__") || parent.type === "PropertyDefinition" && parent.value === node || parent.type === "AssignmentExpression" && parent.left.type === "Identifier" && !astUtils.isParenthesised(sourceCode, parent.left) && ["=", "&&=", "||=", "??="].includes(parent.operator) && parent.right === node || parent.type === "AssignmentPattern" && parent.left.type === "Identifier" && !astUtils.isParenthesised(sourceCode, parent.left) && parent.right === node;
     }
 
     /**
@@ -86362,7 +87938,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 897 */
+/* 900 */
 /***/ ((module) => {
 
 "use strict";
@@ -86517,7 +88093,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 898 */
+/* 901 */
 /***/ ((module) => {
 
 "use strict";
@@ -86646,7 +88222,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 899 */
+/* 902 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -86660,7 +88236,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -86922,7 +88498,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 900 */
+/* 903 */
 /***/ ((module) => {
 
 "use strict";
@@ -87142,7 +88718,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 901 */
+/* 904 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -87156,10 +88732,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   isAnySegmentReachable
-} = __webpack_require__(862);
+} = __webpack_require__(864);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -87305,7 +88881,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 902 */
+/* 905 */
 /***/ ((module) => {
 
 "use strict";
@@ -87397,7 +88973,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 903 */
+/* 906 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -87411,7 +88987,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Typedefs
@@ -87617,7 +89193,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 904 */
+/* 907 */
 /***/ ((module) => {
 
 "use strict";
@@ -87695,7 +89271,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 905 */
+/* 908 */
 /***/ ((module) => {
 
 "use strict";
@@ -87807,7 +89383,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 906 */
+/* 909 */
 /***/ ((module) => {
 
 "use strict";
@@ -88001,7 +89577,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 907 */
+/* 910 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -88016,7 +89592,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -88188,7 +89764,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 908 */
+/* 911 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -88205,11 +89781,11 @@ module.exports = {
 //------------------------------------------------------------------------------
 const {
   getGraphemeCount
-} = __webpack_require__(879);
+} = __webpack_require__(881);
 const {
   getModuleExportName,
   isImportAttributeKey
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -88366,7 +89942,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 909 */
+/* 912 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -88380,7 +89956,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -88636,7 +90212,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 910 */
+/* 913 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -88650,7 +90226,7 @@ module.exports = {
 const {
   isCommentToken,
   isNotOpeningParenToken
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -88739,7 +90315,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 911 */
+/* 914 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -88757,7 +90333,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -90231,7 +91807,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 912 */
+/* 915 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -90249,7 +91825,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -91168,7 +92744,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 913 */
+/* 916 */
 /***/ ((module) => {
 
 "use strict";
@@ -91311,7 +92887,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 914 */
+/* 917 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -91326,7 +92902,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Constants
@@ -91422,7 +92998,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 915 */
+/* 918 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -91436,10 +93012,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   getGraphemeCount
-} = __webpack_require__(879);
+} = __webpack_require__(881);
 
 /**
  * Checks whether a string contains a line terminator as defined in
@@ -92082,7 +93658,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 916 */
+/* 919 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -92097,8 +93673,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849),
-  keywords = __webpack_require__(890);
+const astUtils = __webpack_require__(851),
+  keywords = __webpack_require__(892);
 
 //------------------------------------------------------------------------------
 // Constants
@@ -92674,7 +94250,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 917 */
+/* 920 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -92685,7 +94261,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -92806,7 +94382,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 918 */
+/* 921 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -92829,7 +94405,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -92933,7 +94509,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 919 */
+/* 922 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -92947,7 +94523,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -93383,7 +94959,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 920 */
+/* 923 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -93395,7 +94971,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -93586,7 +95162,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 921 */
+/* 924 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -93600,7 +95176,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -93878,7 +95454,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 922 */
+/* 925 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -93891,7 +95467,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -94342,7 +95918,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 923 */
+/* 926 */
 /***/ ((module) => {
 
 "use strict";
@@ -94429,7 +96005,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 924 */
+/* 927 */
 /***/ ((module) => {
 
 "use strict";
@@ -94597,7 +96173,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 925 */
+/* 928 */
 /***/ ((module) => {
 
 "use strict";
@@ -95003,7 +96579,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 926 */
+/* 929 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -95016,7 +96592,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -95172,7 +96748,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 927 */
+/* 930 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -95185,10 +96761,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   upperCaseFirst
-} = __webpack_require__(879);
+} = __webpack_require__(881);
 
 //------------------------------------------------------------------------------
 // Constants
@@ -95365,7 +96941,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 928 */
+/* 931 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -95379,7 +96955,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -95493,7 +97069,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 929 */
+/* 932 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -95507,10 +97083,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   upperCaseFirst
-} = __webpack_require__(879);
+} = __webpack_require__(881);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -95620,7 +97196,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 930 */
+/* 933 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -95634,10 +97210,10 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   upperCaseFirst
-} = __webpack_require__(879);
+} = __webpack_require__(881);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -95798,7 +97374,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 931 */
+/* 934 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -95812,7 +97388,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -96008,7 +97584,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 932 */
+/* 935 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -96019,7 +97595,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -96455,7 +98031,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 933 */
+/* 936 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -96467,7 +98043,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -96617,7 +98193,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 934 */
+/* 937 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -96631,7 +98207,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -96845,7 +98421,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 935 */
+/* 938 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -96860,7 +98436,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -96944,7 +98520,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 936 */
+/* 939 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -96959,7 +98535,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -97194,7 +98770,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 937 */
+/* 940 */
 /***/ ((module) => {
 
 "use strict";
@@ -97412,7 +98988,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 938 */
+/* 941 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -97425,7 +99001,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -97547,7 +99123,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 939 */
+/* 942 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -97564,7 +99140,7 @@ const {
   getStaticPropertyName: getPropertyName,
   getVariableByName,
   skipChainExpression
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -97675,7 +99251,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 940 */
+/* 943 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -97695,7 +99271,7 @@ const {
   isOpeningParenToken,
   isStartOfExpressionStatement,
   needsPrecedingSemicolon
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -97823,7 +99399,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 941 */
+/* 944 */
 /***/ ((module) => {
 
 "use strict";
@@ -97869,7 +99445,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 942 */
+/* 945 */
 /***/ ((module) => {
 
 "use strict";
@@ -97965,7 +99541,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 943 */
+/* 946 */
 /***/ ((module) => {
 
 "use strict";
@@ -98087,7 +99663,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 944 */
+/* 947 */
 /***/ ((module) => {
 
 "use strict";
@@ -98153,7 +99729,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 945 */
+/* 948 */
 /***/ ((module) => {
 
 "use strict";
@@ -98202,7 +99778,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 946 */
+/* 949 */
 /***/ ((module) => {
 
 "use strict";
@@ -98270,7 +99846,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 947 */
+/* 950 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -98285,7 +99861,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -98364,7 +99940,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 948 */
+/* 951 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -98375,7 +99951,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -98431,7 +100007,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 949 */
+/* 952 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -98446,7 +100022,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 const {
   getVariableByName
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -98544,7 +100120,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 950 */
+/* 953 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -98558,7 +100134,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -98681,7 +100257,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 951 */
+/* 954 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -98694,7 +100270,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -98790,7 +100366,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 952 */
+/* 955 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -98804,7 +100380,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -98987,7 +100563,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 953 */
+/* 956 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -99001,7 +100577,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -99057,7 +100633,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 954 */
+/* 957 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -99074,7 +100650,7 @@ const {
   isReferenceToGlobalVariable,
   isLogicalAssignmentOperator,
   ECMASCRIPT_GLOBALS
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 const NUMERIC_OR_STRING_BINARY_OPERATORS = new Set(["+", "-", "*", "/", "%", "|", "^", "&", "**", "<<", ">>", ">>>"]);
 const RELATIONAL_OPERATORS = new Set(["<", "<=", ">", ">="]);
 
@@ -99641,7 +101217,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 955 */
+/* 958 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -99654,7 +101230,7 @@ module.exports = {
 
 const {
   isConstant
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -99810,7 +101386,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 956 */
+/* 959 */
 /***/ ((module) => {
 
 "use strict";
@@ -99866,7 +101442,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 957 */
+/* 960 */
 /***/ ((module) => {
 
 "use strict";
@@ -99909,7 +101485,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 958 */
+/* 961 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -99920,7 +101496,7 @@ module.exports = {
 
 
 
-const RegExpValidator = (__webpack_require__(959).RegExpValidator);
+const RegExpValidator = (__webpack_require__(962).RegExpValidator);
 const collector = new class {
   constructor() {
     this._source = "";
@@ -100029,7 +101605,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 959 */
+/* 962 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
@@ -102901,7 +104477,7 @@ exports.validateRegExpLiteral = validateRegExpLiteral;
 exports.visitRegExpAST = visitRegExpAST;
 
 /***/ }),
-/* 960 */
+/* 963 */
 /***/ ((module) => {
 
 "use strict";
@@ -102944,7 +104520,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 961 */
+/* 964 */
 /***/ ((module) => {
 
 "use strict";
@@ -102988,7 +104564,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 962 */
+/* 965 */
 /***/ ((module) => {
 
 "use strict";
@@ -103039,7 +104615,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 963 */
+/* 966 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -103053,7 +104629,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -103136,7 +104712,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 964 */
+/* 967 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -103147,7 +104723,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -103250,7 +104826,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 965 */
+/* 968 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -103264,7 +104840,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -103358,7 +104934,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 966 */
+/* 969 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -103372,7 +104948,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -103515,7 +105091,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 967 */
+/* 970 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -103530,7 +105106,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -103587,7 +105163,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 968 */
+/* 971 */
 /***/ ((module) => {
 
 "use strict";
@@ -103852,7 +105428,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 969 */
+/* 972 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -103866,8 +105442,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
-const FixTracker = __webpack_require__(970);
+const astUtils = __webpack_require__(851);
+const FixTracker = __webpack_require__(973);
 
 //------------------------------------------------------------------------------
 // Types
@@ -104246,7 +105822,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 970 */
+/* 973 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -104267,7 +105843,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Public Interface
@@ -104359,7 +105935,7 @@ class FixTracker {
 module.exports = FixTracker;
 
 /***/ }),
-/* 971 */
+/* 974 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -104372,7 +105948,7 @@ module.exports = FixTracker;
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -104482,7 +106058,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 972 */
+/* 975 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -104499,7 +106075,7 @@ module.exports = {
 const {
   RegExpParser,
   visitRegExpAST
-} = __webpack_require__(959);
+} = __webpack_require__(962);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -104562,7 +106138,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 973 */
+/* 976 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -104576,7 +106152,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -104758,7 +106334,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 974 */
+/* 977 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -104768,7 +106344,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -104837,7 +106413,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 975 */
+/* 978 */
 /***/ ((module) => {
 
 "use strict";
@@ -104899,8 +106475,8 @@ module.exports = {
 };
 
 /***/ }),
-/* 976 */
-/***/ ((module) => {
+/* 979 */
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 /**
@@ -104910,6 +106486,14 @@ module.exports = {
  */
 
 
+
+//------------------------------------------------------------------------------
+// Requirements
+//------------------------------------------------------------------------------
+const astUtils = __webpack_require__(851);
+const {
+  addUndefinedComparison
+} = __webpack_require__(895);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -104924,28 +106508,57 @@ module.exports = {
       recommended: false,
       url: "https://eslint.org/docs/latest/rules/no-eq-null"
     },
+    hasSuggestions: true,
     schema: [],
     messages: {
-      unexpected: "Use '===' to compare with null."
+      unexpected: "Use '{{expectedOperator}}' to compare with null.",
+      replaceOperator: "Use '{{expectedOperator}}' to compare with null only.",
+      addUndefinedComparison: "Use '{{expectedOperator}}' to compare with both null and undefined."
     }
   },
   create(context) {
+    const sourceCode = context.sourceCode;
     return {
       BinaryExpression(node) {
-        const badOperator = node.operator === "==" || node.operator === "!=";
-        if (node.right.type === "Literal" && node.right.raw === "null" && badOperator || node.left.type === "Literal" && node.left.raw === "null" && badOperator) {
-          context.report({
-            node,
-            messageId: "unexpected"
-          });
+        if (node.operator !== "==" && node.operator !== "!=") {
+          return;
         }
+        if (!astUtils.isNullLiteral(node.right) && !astUtils.isNullLiteral(node.left)) {
+          return;
+        }
+        const expectedOperator = `${node.operator}=`;
+        const operatorToken = sourceCode.getFirstTokenBetween(node.left, node.right, token => token.value === node.operator);
+        context.report({
+          node,
+          messageId: "unexpected",
+          data: {
+            expectedOperator
+          },
+          suggest: [{
+            messageId: "replaceOperator",
+            data: {
+              expectedOperator
+            },
+            fix(fixer) {
+              return fixer.replaceText(operatorToken, expectedOperator);
+            }
+          }, {
+            messageId: "addUndefinedComparison",
+            data: {
+              expectedOperator
+            },
+            fix(fixer) {
+              return addUndefinedComparison(fixer, sourceCode, node);
+            }
+          }]
+        });
       }
     };
   }
 };
 
 /***/ }),
-/* 977 */
+/* 980 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -104959,7 +106572,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -105203,7 +106816,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 978 */
+/* 981 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -105214,7 +106827,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -105259,7 +106872,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 979 */
+/* 982 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -105273,7 +106886,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -105405,7 +107018,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 980 */
+/* 983 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -105418,7 +107031,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -105595,7 +107208,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 981 */
+/* 984 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -105609,7 +107222,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const eslintUtils = __webpack_require__(735);
 const precedence = astUtils.getPrecedence;
 
@@ -105903,7 +107516,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 982 */
+/* 985 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -105917,7 +107530,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -106049,7 +107662,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 983 */
+/* 986 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -106066,7 +107679,7 @@ module.exports = {
 const {
   isParenthesized: isParenthesizedRaw
 } = __webpack_require__(735);
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 /** @type {import('../types').Rule.RuleModule} */
 module.exports = {
@@ -107147,7 +108760,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 984 */
+/* 987 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -107162,8 +108775,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const FixTracker = __webpack_require__(970);
-const astUtils = __webpack_require__(849);
+const FixTracker = __webpack_require__(973);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -107286,7 +108899,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 985 */
+/* 988 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -107304,7 +108917,7 @@ const {
 } = __webpack_require__(752);
 const {
   isAnySegmentReachable
-} = __webpack_require__(862);
+} = __webpack_require__(864);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -107473,7 +109086,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 986 */
+/* 989 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -107488,7 +109101,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -107558,7 +109171,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 987 */
+/* 990 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -107569,7 +109182,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -107636,7 +109249,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 988 */
+/* 991 */
 /***/ ((module) => {
 
 "use strict";
@@ -107731,7 +109344,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 989 */
+/* 992 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -107742,7 +109355,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -108094,7 +109707,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 990 */
+/* 993 */
 /***/ ((module) => {
 
 "use strict";
@@ -108223,7 +109836,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 991 */
+/* 994 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -108237,7 +109850,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   getStaticValue
 } = __webpack_require__(735);
@@ -108348,7 +109961,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 992 */
+/* 995 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -108365,7 +109978,7 @@ module.exports = {
 const {
   findVariable
 } = __webpack_require__(735);
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const WellKnownMutationFunctions = {
   Object: /^(?:assign|definePropert(?:y|ies)|freeze|setPrototypeOf)$/u,
   Reflect: /^(?:(?:define|delete)Property|set(?:PrototypeOf)?)$/u
@@ -108530,7 +110143,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 993 */
+/* 996 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -108540,7 +110153,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -108632,7 +110245,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 994 */
+/* 997 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -108646,7 +110259,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -108753,7 +110366,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 995 */
+/* 998 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -108766,7 +110379,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const RegExpValidator = (__webpack_require__(959).RegExpValidator);
+const RegExpValidator = (__webpack_require__(962).RegExpValidator);
 const validator = new RegExpValidator();
 const validFlags = "dgimsuvy";
 const undefined1 = void 0;
@@ -108957,7 +110570,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 996 */
+/* 999 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -108971,7 +110584,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -109110,7 +110723,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 997 */
+/* 1000 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -109125,7 +110738,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Constants
@@ -109370,7 +110983,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 998 */
+/* 1001 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -109386,7 +110999,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 const {
   getStaticPropertyName
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -109421,7 +111034,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 999 */
+/* 1002 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -109435,7 +111048,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -109499,7 +111112,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1000 */
+/* 1003 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -109512,7 +111125,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -109648,7 +111261,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1001 */
+/* 1004 */
 /***/ ((module) => {
 
 "use strict";
@@ -109767,7 +111380,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1002 */
+/* 1005 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -109780,7 +111393,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -109840,7 +111453,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1003 */
+/* 1006 */
 /***/ ((module) => {
 
 "use strict";
@@ -110055,7 +111668,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1004 */
+/* 1007 */
 /***/ ((module) => {
 
 "use strict";
@@ -110274,7 +111887,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1005 */
+/* 1008 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -110285,7 +111898,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 // Maximum array length by the ECMAScript Specification.
 const MAX_ARRAY_LENGTH = 2 ** 32 - 1;
@@ -110579,7 +112192,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1006 */
+/* 1009 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -110598,21 +112211,21 @@ const {
 const {
   RegExpParser,
   visitRegExpAST
-} = __webpack_require__(959);
+} = __webpack_require__(962);
 const {
   isCombiningCharacter,
   isEmojiModifier,
   isRegionalIndicatorSymbol,
   isSurrogatePair
-} = __webpack_require__(1007);
-const astUtils = __webpack_require__(849);
+} = __webpack_require__(1010);
+const astUtils = __webpack_require__(851);
 const {
   isValidWithUnicodeFlag
-} = __webpack_require__(1012);
+} = __webpack_require__(1015);
 const {
   parseStringLiteral,
   parseTemplateToken
-} = __webpack_require__(1013);
+} = __webpack_require__(1016);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -111053,7 +112666,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1007 */
+/* 1010 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -111062,10 +112675,10 @@ module.exports = {
  */
 
 
-const isCombiningCharacter = __webpack_require__(1008);
-const isEmojiModifier = __webpack_require__(1009);
-const isRegionalIndicatorSymbol = __webpack_require__(1010);
-const isSurrogatePair = __webpack_require__(1011);
+const isCombiningCharacter = __webpack_require__(1011);
+const isEmojiModifier = __webpack_require__(1012);
+const isRegionalIndicatorSymbol = __webpack_require__(1013);
+const isSurrogatePair = __webpack_require__(1014);
 module.exports = {
   isCombiningCharacter,
   isEmojiModifier,
@@ -111074,7 +112687,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1008 */
+/* 1011 */
 /***/ ((module) => {
 
 "use strict";
@@ -111093,7 +112706,7 @@ module.exports = function isCombiningCharacter(codePoint) {
 };
 
 /***/ }),
-/* 1009 */
+/* 1012 */
 /***/ ((module) => {
 
 "use strict";
@@ -111112,7 +112725,7 @@ module.exports = function isEmojiModifier(code) {
 };
 
 /***/ }),
-/* 1010 */
+/* 1013 */
 /***/ ((module) => {
 
 "use strict";
@@ -111131,7 +112744,7 @@ module.exports = function isRegionalIndicatorSymbol(code) {
 };
 
 /***/ }),
-/* 1011 */
+/* 1014 */
 /***/ ((module) => {
 
 "use strict";
@@ -111151,7 +112764,7 @@ module.exports = function isSurrogatePair(lead, tail) {
 };
 
 /***/ }),
-/* 1012 */
+/* 1015 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -111165,7 +112778,7 @@ module.exports = function isSurrogatePair(lead, tail) {
 
 const {
   RegExpValidator
-} = __webpack_require__(959);
+} = __webpack_require__(962);
 const REGEXPP_LATEST_ECMA_VERSION = 2025;
 
 /**
@@ -111205,7 +112818,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1013 */
+/* 1016 */
 /***/ ((module) => {
 
 "use strict";
@@ -111440,7 +113053,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1014 */
+/* 1017 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -111455,7 +113068,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -111654,7 +113267,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1015 */
+/* 1018 */
 /***/ ((module) => {
 
 "use strict";
@@ -111857,7 +113470,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1016 */
+/* 1019 */
 /***/ ((module) => {
 
 "use strict";
@@ -111981,7 +113594,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1017 */
+/* 1020 */
 /***/ ((module) => {
 
 "use strict";
@@ -112041,7 +113654,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1018 */
+/* 1021 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -112053,7 +113666,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -112188,7 +113801,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1019 */
+/* 1022 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -112202,7 +113815,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -112252,7 +113865,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1020 */
+/* 1023 */
 /***/ ((module) => {
 
 "use strict";
@@ -112423,7 +114036,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1021 */
+/* 1024 */
 /***/ ((module) => {
 
 "use strict";
@@ -112525,7 +114138,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1022 */
+/* 1025 */
 /***/ ((module) => {
 
 "use strict";
@@ -112619,7 +114232,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1023 */
+/* 1026 */
 /***/ ((module) => {
 
 "use strict";
@@ -112676,7 +114289,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1024 */
+/* 1027 */
 /***/ ((module) => {
 
 "use strict";
@@ -112721,7 +114334,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1025 */
+/* 1028 */
 /***/ ((module) => {
 
 "use strict";
@@ -112764,7 +114377,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1026 */
+/* 1029 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -112778,7 +114391,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -112841,8 +114454,8 @@ module.exports = {
 };
 
 /***/ }),
-/* 1027 */
-/***/ ((module) => {
+/* 1030 */
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
 /**
@@ -112853,8 +114466,14 @@ module.exports = {
 
 
 //------------------------------------------------------------------------------
+// Requirements
+//------------------------------------------------------------------------------
+const astUtils = __webpack_require__(851);
+
+//------------------------------------------------------------------------------
 // Helpers
 //------------------------------------------------------------------------------
+
 const nonConstructorGlobalFunctionNames = ["Symbol", "BigInt"];
 
 //------------------------------------------------------------------------------
@@ -112870,9 +114489,11 @@ module.exports = {
       recommended: true,
       url: "https://eslint.org/docs/latest/rules/no-new-native-nonconstructor"
     },
+    hasSuggestions: true,
     schema: [],
     messages: {
-      noNewNonconstructor: "`{{name}}` cannot be called as a constructor."
+      noNewNonconstructor: "`{{name}}` cannot be called as a constructor.",
+      removeNew: "Remove `new`."
     }
   },
   create(context) {
@@ -112892,7 +114513,25 @@ module.exports = {
                   messageId: "noNewNonconstructor",
                   data: {
                     name: nonConstructorName
-                  }
+                  },
+                  suggest: [{
+                    messageId: "removeNew",
+                    *fix(fixer) {
+                      const newToken = sourceCode.getFirstToken(parent);
+                      const tokenAfterNew = sourceCode.getTokenAfter(newToken, {
+                        includeComments: true
+                      });
+                      if (astUtils.isCommentToken(tokenAfterNew) && !astUtils.isTokenOnSameLine(newToken, idNode)) {
+                        return;
+                      }
+                      const needsSemicolon = astUtils.isParenthesised(sourceCode, idNode) && astUtils.isStartOfExpressionStatement(parent) && astUtils.needsPrecedingSemicolon(sourceCode, parent);
+                      yield fixer.replaceTextRange([newToken.range[0], tokenAfterNew.range[0]], needsSemicolon ? ";" : "");
+                      const lastToken = sourceCode.getLastToken(parent);
+                      if (parent.arguments.length === 0 && !(astUtils.isClosingParenToken(lastToken) && astUtils.isOpeningParenToken(sourceCode.getTokenBefore(lastToken)))) {
+                        yield fixer.insertTextAfter(parent, "()");
+                      }
+                    }
+                  }]
                 });
               }
             });
@@ -112904,7 +114543,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1028 */
+/* 1031 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -112919,7 +114558,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -112971,7 +114610,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1029 */
+/* 1032 */
 /***/ ((module) => {
 
 "use strict";
@@ -113033,7 +114672,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1030 */
+/* 1033 */
 /***/ ((module) => {
 
 "use strict";
@@ -113099,7 +114738,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1031 */
+/* 1034 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -113115,7 +114754,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 const {
   getVariableByName
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -113163,7 +114802,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1032 */
+/* 1035 */
 /***/ ((module) => {
 
 "use strict";
@@ -113299,7 +114938,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1033 */
+/* 1036 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -113318,7 +114957,7 @@ const {
   CONSTRUCT,
   ReferenceTracker
 } = __webpack_require__(735);
-const getPropertyName = (__webpack_require__(849).getStaticPropertyName);
+const getPropertyName = (__webpack_require__(851).getStaticPropertyName);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -113395,7 +115034,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1034 */
+/* 1037 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -113414,7 +115053,7 @@ const {
   isArrowToken,
   isStartOfExpressionStatement,
   needsPrecedingSemicolon
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -113502,7 +115141,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1035 */
+/* 1038 */
 /***/ ((module) => {
 
 "use strict";
@@ -113546,7 +115185,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1036 */
+/* 1039 */
 /***/ ((module) => {
 
 "use strict";
@@ -113599,7 +115238,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1037 */
+/* 1040 */
 /***/ ((module) => {
 
 "use strict";
@@ -113814,7 +115453,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1038 */
+/* 1041 */
 /***/ ((module) => {
 
 "use strict";
@@ -113883,7 +115522,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1039 */
+/* 1042 */
 /***/ ((module) => {
 
 "use strict";
@@ -113979,7 +115618,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1040 */
+/* 1043 */
 /***/ ((module) => {
 
 "use strict";
@@ -114042,7 +115681,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1041 */
+/* 1044 */
 /***/ ((module) => {
 
 "use strict";
@@ -114105,7 +115744,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1042 */
+/* 1045 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -114119,7 +115758,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -114308,7 +115947,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1043 */
+/* 1046 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -114324,7 +115963,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 const {
   getStaticPropertyName
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -114359,7 +115998,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1044 */
+/* 1047 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -114372,7 +116011,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -114468,6 +116107,14 @@ module.exports = {
               if (node.callee.type === "ChainExpression") {
                 return null;
               }
+
+              /*
+               * `super` is not an expression, so it can't be passed to `.call()`
+               * (e.g. super.hasOwnProperty(a))
+               */
+              if (callee.object.type === "Super") {
+                return null;
+              }
               const objectVariable = astUtils.getVariableByName(sourceCode.getScope(node), "Object");
 
               /*
@@ -114500,7 +116147,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1045 */
+/* 1048 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -114514,7 +116161,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -114672,7 +116319,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1046 */
+/* 1049 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -114686,8 +116333,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
-const regexpp = __webpack_require__(959);
+const astUtils = __webpack_require__(851);
+const regexpp = __webpack_require__(962);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -114850,7 +116497,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1047 */
+/* 1050 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -114864,7 +116511,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -115038,7 +116685,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1048 */
+/* 1051 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -115051,7 +116698,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -115255,7 +116902,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1049 */
+/* 1052 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -115268,7 +116915,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -115296,7 +116943,7 @@ function isOrAre(importNames) {
 // Rule Definition
 //------------------------------------------------------------------------------
 
-const ignore = __webpack_require__(1050);
+const ignore = __webpack_require__(1053);
 const arrayOfStringsOrObjects = {
   type: "array",
   items: {
@@ -115931,7 +117578,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1050 */
+/* 1053 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 /* provided dependency */ var process = __webpack_require__(407);
@@ -116407,7 +118054,7 @@ typeof process !== 'undefined' && (process.env && process.env.IGNORE_TEST_WIN32 
 }
 
 /***/ }),
-/* 1051 */
+/* 1054 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -116421,13 +118068,13 @@ typeof process !== 'undefined' && (process.env && process.env.IGNORE_TEST_WIN32 
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
 //------------------------------------------------------------------------------
 
-const ignore = __webpack_require__(1050);
+const ignore = __webpack_require__(1053);
 const arrayOfStrings = {
   type: "array",
   items: {
@@ -116623,7 +118270,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1052 */
+/* 1055 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -116634,7 +118281,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -116813,7 +118460,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1053 */
+/* 1056 */
 /***/ ((module) => {
 
 "use strict";
@@ -116886,7 +118533,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1054 */
+/* 1057 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -116899,7 +118546,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -116964,7 +118611,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1055 */
+/* 1058 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -116975,7 +118622,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -117087,7 +118734,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1056 */
+/* 1059 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -117099,7 +118746,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -117151,7 +118798,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1057 */
+/* 1060 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -117165,7 +118812,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -117295,7 +118942,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1058 */
+/* 1061 */
 /***/ ((module) => {
 
 "use strict";
@@ -117354,7 +119001,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1059 */
+/* 1062 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -117368,7 +119015,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -117488,7 +119135,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1060 */
+/* 1063 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -117502,7 +119149,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -117611,7 +119258,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1061 */
+/* 1064 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -117625,7 +119272,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -117647,6 +119294,15 @@ const TYPES_HOISTED_NODES = new Set(["TSInterfaceDeclaration", "TSTypeAliasDecla
 
 // TS-specific function variable def types
 const ALLOWED_FUNCTION_VARIABLE_DEF_TYPES = new Set(["TSCallSignatureDeclaration", "TSFunctionType", "TSMethodSignature", "TSEmptyBodyFunctionExpression", "TSDeclareFunction", "TSConstructSignatureDeclaration", "TSConstructorType"]);
+
+/**
+ * Checks if a variable definition is a type import.
+ * @param {Object} definition The variable definition to check
+ * @returns {boolean} Whether the definition is a type import
+ */
+function isTypeImportDefinition(definition) {
+  return definition.parent?.type === "ImportDeclaration" && definition.parent.importKind === "type" || (definition.node.type === "ImportSpecifier" || definition.node.type === "TSImportEqualsDeclaration") && definition.node.importKind === "type";
+}
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -117745,10 +119401,7 @@ module.exports = {
         return false;
       }
       const firstDefinition = shadowedVariable.defs[0];
-
-      // Check if shadowedVariable is a type import
-      const isTypeImport = firstDefinition && firstDefinition.parent?.type === "ImportDeclaration" && (firstDefinition.parent.importKind === "type" || firstDefinition.parent.specifiers.some(s => s.importKind === "type"));
-      const isShadowedValue = !firstDefinition || (isTypeImport ? false : shadowedVariable.isValueVariable);
+      const isShadowedValue = !firstDefinition || (isTypeImportDefinition(firstDefinition) ? false : shadowedVariable.isValueVariable);
       return variable.isValueVariable !== isShadowedValue;
     }
 
@@ -118133,7 +119786,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1062 */
+/* 1065 */
 /***/ ((module) => {
 
 "use strict";
@@ -118220,7 +119873,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1063 */
+/* 1066 */
 /***/ ((module) => {
 
 "use strict";
@@ -118309,7 +119962,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1064 */
+/* 1067 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -118319,7 +119972,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -118373,7 +120026,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1065 */
+/* 1068 */
 /***/ ((module) => {
 
 "use strict";
@@ -118446,7 +120099,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1066 */
+/* 1069 */
 /***/ ((module) => {
 
 "use strict";
@@ -118542,7 +120195,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1067 */
+/* 1070 */
 /***/ ((module) => {
 
 "use strict";
@@ -118586,7 +120239,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1068 */
+/* 1071 */
 /***/ ((module) => {
 
 "use strict";
@@ -118629,7 +120282,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1069 */
+/* 1072 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -118643,7 +120296,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -118947,7 +120600,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1070 */
+/* 1073 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -118958,7 +120611,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -119002,7 +120655,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1071 */
+/* 1074 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -119024,7 +120677,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -119194,7 +120847,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1072 */
+/* 1075 */
 /***/ ((module) => {
 
 "use strict";
@@ -119270,7 +120923,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1073 */
+/* 1076 */
 /***/ ((module) => {
 
 "use strict";
@@ -119348,7 +121001,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1074 */
+/* 1077 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -119362,7 +121015,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -119428,7 +121081,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1075 */
+/* 1078 */
 /***/ ((module) => {
 
 "use strict";
@@ -119511,7 +121164,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1076 */
+/* 1079 */
 /***/ ((module) => {
 
 "use strict";
@@ -119821,7 +121474,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1077 */
+/* 1080 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -119834,7 +121487,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -119931,7 +121584,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1078 */
+/* 1081 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -119946,7 +121599,7 @@ module.exports = {
 // Requirements
 //------------------------------------------------------------------------------
 const Traverser = __webpack_require__(728),
-  astUtils = __webpack_require__(849);
+  astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -120286,7 +121939,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1079 */
+/* 1082 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -120297,7 +121950,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 // Operators that always result in a boolean value
 const BOOLEAN_OPERATORS = new Set(["==", "===", "!=", "!==", ">", ">=", "<", "<=", "in", "instanceof"]);
@@ -120370,8 +122023,18 @@ module.exports = {
     function invertExpression(node) {
       if (node.type === "BinaryExpression" && Object.hasOwn(OPERATOR_INVERSES, node.operator)) {
         const operatorToken = sourceCode.getFirstTokenBetween(node.left, node.right, token => token.value === node.operator);
+        let leftToken = sourceCode.getFirstToken(node);
+        let rightToken = sourceCode.getLastToken(node);
+        let tokenBefore = sourceCode.getTokenBefore(leftToken);
+        let tokenAfter = sourceCode.getTokenAfter(rightToken);
+        while (tokenBefore && astUtils.isOpeningParenToken(tokenBefore) && tokenAfter && astUtils.isClosingParenToken(tokenAfter)) {
+          leftToken = tokenBefore;
+          rightToken = tokenAfter;
+          tokenBefore = sourceCode.getTokenBefore(leftToken);
+          tokenAfter = sourceCode.getTokenAfter(rightToken);
+        }
         const text = sourceCode.getText();
-        return text.slice(node.range[0], operatorToken.range[0]) + OPERATOR_INVERSES[node.operator] + text.slice(operatorToken.range[1], node.range[1]);
+        return text.slice(leftToken.range[0], operatorToken.range[0]) + OPERATOR_INVERSES[node.operator] + text.slice(operatorToken.range[1], rightToken.range[1]);
       }
       if (astUtils.getPrecedence(node) < astUtils.getPrecedence({
         type: "UnaryExpression"
@@ -120408,7 +122071,13 @@ module.exports = {
             fix(fixer) {
               if (node.consequent.value === node.alternate.value) {
                 // Replace `foo ? true : true` with just `true`, but don't replace `foo() ? true : true`
-                return node.test.type === "Identifier" ? fixer.replaceText(node, node.consequent.value.toString()) : null;
+                if (node.test.type !== "Identifier") {
+                  return null;
+                }
+                const replacement = node.consequent.value.toString();
+                const tokenBefore = sourceCode.getTokenBefore(node);
+                const prefix = tokenBefore && tokenBefore.range[1] === node.range[0] && !astUtils.canTokensBeAdjacent(tokenBefore, replacement) ? " " : "";
+                return fixer.replaceText(node, prefix + replacement);
               }
               if (node.alternate.value) {
                 // Replace `foo() ? false : true` with `!(foo())`
@@ -120438,7 +122107,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1080 */
+/* 1083 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -120453,7 +122122,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 const {
   isAnySegmentReachable
-} = __webpack_require__(862);
+} = __webpack_require__(864);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -120703,7 +122372,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1081 */
+/* 1084 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -120716,7 +122385,7 @@ module.exports = {
 
 const {
   isAnySegmentReachable
-} = __webpack_require__(862);
+} = __webpack_require__(864);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -120868,7 +122537,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1082 */
+/* 1085 */
 /***/ ((module) => {
 
 "use strict";
@@ -120972,7 +122641,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1083 */
+/* 1086 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -120986,7 +122655,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -121094,7 +122763,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1084 */
+/* 1087 */
 /***/ ((module) => {
 
 "use strict";
@@ -121298,7 +122967,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1085 */
+/* 1088 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -121308,7 +122977,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -121505,7 +123174,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1086 */
+/* 1089 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -121519,7 +123188,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -121655,7 +123324,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1087 */
+/* 1090 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -121669,7 +123338,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -121971,7 +123640,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1088 */
+/* 1091 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -121985,7 +123654,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -122832,6 +124501,28 @@ module.exports = {
       }
 
       /**
+       * Remove a sequence of nodes or tokens while preserving any comments between them.
+       * @param {Array<ASTNode|Token>} nodesOrTokens Ordered nodes or tokens to remove
+       * @returns {Array<Object>} Array of fixer objects
+       */
+      function removePreservingComments(nodesOrTokens) {
+        const fixes = [];
+        let rangeStart = nodesOrTokens[0].range[0];
+        let rangeEnd = nodesOrTokens[0].range[1];
+        for (let i = 1; i < nodesOrTokens.length; i++) {
+          const prev = nodesOrTokens[i - 1];
+          const curr = nodesOrTokens[i];
+          if (sourceCode.commentsExistBetween(prev, curr)) {
+            fixes.push(fixer.removeRange([rangeStart, rangeEnd]));
+            rangeStart = curr.range[0];
+          }
+          rangeEnd = curr.range[1];
+        }
+        fixes.push(fixer.removeRange([rangeStart, rangeEnd]));
+        return fixes;
+      }
+
+      /**
        * give fixes for unused variables in function parameters
        * @param {ASTNode} node node to check
        * @returns {Object} fixer object
@@ -122841,12 +124532,16 @@ module.exports = {
         if (isFunction(parentNode)) {
           // remove unused function parameter if there is only a single parameter
           if (parentNode.params.length === 1) {
+            const nextToken = sourceCode.getTokenAfter(node);
+            if (nextToken && astUtils.isCommaToken(nextToken)) {
+              return removePreservingComments([node, nextToken]);
+            }
             return fixer.removeRange(node.range);
           }
 
           // remove first unused function parameter when there are multiple parameters
           if (getTokenBeforeValue(node) === "(" && getTokenAfterValue(node) === ",") {
-            return fixer.removeRange([node.range[0], getNextTokenEnd(node)]);
+            return removePreservingComments([node, sourceCode.getTokenAfter(node)]);
           }
 
           // remove unused function parameters except first one when there are multiple parameters
@@ -123263,8 +124958,17 @@ module.exports = {
             return fixer.removeRange(parent.parent.range);
           }
 
-          // fixes "import foo from 'module';" to "import 'module';"
-          return fixer.removeRange([getPreviousTokenStart(parent, 1), tokenAfter.range[1]]);
+          // fixes "import foo, { a } from 'module';" to "import foo from 'module';"
+          const commaBefore = sourceCode.getTokenBefore(parent, 1);
+          const openBrace = sourceCode.getTokenBefore(parent);
+          const nextToken = sourceCode.getTokenAfter(parent);
+          const closingBrace = sourceCode.getTokenAfter(parent, astUtils.isClosingBraceToken);
+          const tokensToRemove = [commaBefore, openBrace, parent];
+          if (astUtils.isCommaToken(nextToken)) {
+            tokensToRemove.push(nextToken);
+          }
+          tokensToRemove.push(closingBrace);
+          return removePreservingComments(tokensToRemove);
         }
         if (getTokenBeforeValue(parent) === "{") {
           return fixer.removeRange([parent.range[0], getNextTokenEnd(parent)]);
@@ -123294,7 +124998,7 @@ module.exports = {
       if (tokenAfter.value === ",") {
         // fix function foo(a, b) {}
         if (tokenBefore.value === "(") {
-          return fixer.removeRange([id.range[0], tokenAfter.range[1]]);
+          return removePreservingComments([id, tokenAfter]);
         }
 
         // fix const {a, b} = foo;
@@ -123358,7 +125062,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1089 */
+/* 1092 */
 /***/ ((module) => {
 
 "use strict";
@@ -123586,19 +125290,24 @@ function isEvaluatedDuringInitialization(reference) {
 }
 
 /**
- * check whether the reference contains a type query.
- * @param {ASTNode} node Identifier node to check.
- * @returns {boolean} true if reference contains type query.
+ * Checks whether or not a given node is part of a type reference.
+ * @param {ASTNode} node `Identifier`, `TSQualifiedName`, or `MemberExpression` node to check.
+ * @returns {boolean} `true` if the node is part of a type reference.
  */
-function referenceContainsTypeQuery(node) {
-  switch (node.type) {
+function isTypeReference(node) {
+  const {
+    parent
+  } = node;
+  switch (parent.type) {
+    case "TSTypeReference":
     case "TSTypeQuery":
+    case "TSClassImplements":
+    case "TSInterfaceHeritage":
       return true;
     case "TSQualifiedName":
-    case "Identifier":
-      return referenceContainsTypeQuery(node.parent);
+    case "MemberExpression":
+      return isTypeReference(parent);
     default:
-      // if we find a different node, there's no chance that we're in a TSTypeQuery
       return false;
   }
 }
@@ -123728,7 +125437,7 @@ module.exports = {
       if (!options.typedefs && definitionType === "Type") {
         return false;
       }
-      if (options.ignoreTypeReferences && (referenceContainsTypeQuery(identifier) || identifier.parent.type === "TSTypeReference")) {
+      if (options.ignoreTypeReferences && isTypeReference(identifier)) {
         return false;
       }
 
@@ -123758,7 +125467,7 @@ module.exports = {
       scope.references.filter(shouldCheck).forEach(reference => {
         const variable = reference.resolved;
         const definitionIdentifier = variable.defs[0].name;
-        if (reference.identifier.range[1] < definitionIdentifier.range[1] || isEvaluatedDuringInitialization(reference) && reference.identifier.parent.type !== "TSTypeReference") {
+        if (reference.identifier.range[1] < definitionIdentifier.range[1] || isEvaluatedDuringInitialization(reference) && !isTypeReference(reference.identifier)) {
           context.report({
             node: reference.identifier,
             messageId: "usedBeforeDefined",
@@ -123777,7 +125486,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1090 */
+/* 1093 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -124278,7 +125987,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1091 */
+/* 1094 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -124301,7 +126010,7 @@ const {
 const {
   RegExpParser,
   visitRegExpAST
-} = __webpack_require__(959);
+} = __webpack_require__(962);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -124511,7 +126220,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1092 */
+/* 1095 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -124522,7 +126231,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -124596,7 +126305,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1093 */
+/* 1096 */
 /***/ ((module) => {
 
 "use strict";
@@ -124648,7 +126357,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1094 */
+/* 1097 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -124661,7 +126370,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -124818,7 +126527,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1095 */
+/* 1098 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -124831,7 +126540,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -124926,7 +126635,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1096 */
+/* 1099 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -124936,7 +126645,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -125131,7 +126840,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1097 */
+/* 1100 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -125142,11 +126851,11 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   RegExpParser,
   visitRegExpAST
-} = __webpack_require__(959);
+} = __webpack_require__(962);
 
 /**
  * @typedef {import('@eslint-community/regexpp').AST.CharacterClass} CharacterClass
@@ -125444,7 +127153,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1098 */
+/* 1101 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -125458,7 +127167,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -125536,7 +127245,7 @@ module.exports = {
           if (replacementNode.type === "AssignmentPattern" && astUtils.isParenthesised(sourceCode, replacementNode.left)) {
             return null;
           }
-          return fixer.replaceText(node, sourceCode.getText(replacementNode));
+          return fixer.replaceTextRange([initial.range[0], node.range[1]], sourceCode.getText(replacementNode));
         }
       });
     }
@@ -125607,7 +127316,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1099 */
+/* 1102 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -125620,11 +127329,11 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849),
-  FixTracker = __webpack_require__(970);
+const astUtils = __webpack_require__(851),
+  FixTracker = __webpack_require__(973);
 const {
   isAnySegmentReachable
-} = __webpack_require__(862);
+} = __webpack_require__(864);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -125913,7 +127622,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1100 */
+/* 1103 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -125927,8 +127636,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
-const FixTracker = __webpack_require__(970);
+const astUtils = __webpack_require__(851);
+const FixTracker = __webpack_require__(973);
 
 //------------------------------------------------------------------------------
 // Types
@@ -126327,7 +128036,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1101 */
+/* 1104 */
 /***/ ((module) => {
 
 "use strict";
@@ -126391,7 +128100,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1102 */
+/* 1105 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -126403,7 +128112,7 @@ module.exports = {
 
 
 const escapeRegExp = __webpack_require__(774);
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const CHAR_LIMIT = 40;
 
 //------------------------------------------------------------------------------
@@ -126576,7 +128285,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1103 */
+/* 1106 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -126590,7 +128299,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -126702,7 +128411,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1104 */
+/* 1107 */
 /***/ ((module) => {
 
 "use strict";
@@ -126746,7 +128455,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1105 */
+/* 1108 */
 /***/ ((module) => {
 
 "use strict";
@@ -126883,7 +128592,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1106 */
+/* 1109 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -126898,7 +128607,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -127184,7 +128893,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1107 */
+/* 1110 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -127195,7 +128904,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -127503,7 +129212,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1108 */
+/* 1111 */
 /***/ ((module) => {
 
 "use strict";
@@ -127610,7 +129319,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1109 */
+/* 1112 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -127633,10 +129342,10 @@ const OPTIONS = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   containsLetter
-} = __webpack_require__(873);
+} = __webpack_require__(875);
 //--------------------------------------------------------------------------
 // Helpers
 //--------------------------------------------------------------------------
@@ -128143,7 +129852,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1110 */
+/* 1113 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -128157,7 +129866,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -128742,7 +130451,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1111 */
+/* 1114 */
 /***/ ((module) => {
 
 "use strict";
@@ -128847,7 +130556,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1112 */
+/* 1115 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -128860,7 +130569,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -129048,7 +130757,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1113 */
+/* 1116 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -129063,7 +130772,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -129294,7 +131003,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1114 */
+/* 1117 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -129309,7 +131018,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -129603,7 +131312,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1115 */
+/* 1118 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -129618,7 +131327,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -130152,7 +131861,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1116 */
+/* 1119 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -130163,7 +131872,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -130441,9 +132150,9 @@ module.exports = {
                 return;
               }
               const functionToken = sourceCode.getFirstToken(node, node.async ? 1 : 0);
-              const leftParenToken = sourceCode.getTokenAfter(functionToken, astUtils.isOpeningParenToken);
+              const firstTokenOfParamPart = node.typeParameters ? sourceCode.getFirstToken(node.typeParameters) : sourceCode.getTokenAfter(functionToken, astUtils.isOpeningParenToken);
               if (node.async) {
-                if (functionToken.loc.end.line < leftParenToken.loc.start.line) {
+                if (functionToken.loc.end.line < firstTokenOfParamPart.loc.start.line) {
                   return;
                 }
               }
@@ -130481,7 +132190,7 @@ module.exports = {
 
               // Convert the function expression to an arrow function.
               const tokenBeforeBody = sourceCode.getTokenBefore(node.body);
-              if (sourceCode.commentsExistBetween(functionToken, leftParenToken)) {
+              if (sourceCode.commentsExistBetween(functionToken, firstTokenOfParamPart)) {
                 // Remove only extra tokens to keep comments.
                 yield fixer.remove(functionToken);
                 if (node.id) {
@@ -130489,7 +132198,13 @@ module.exports = {
                 }
               } else {
                 // Remove extra tokens and spaces.
-                yield fixer.removeRange([functionToken.range[0], leftParenToken.range[0]]);
+                yield fixer.removeRange([functionToken.range[0], firstTokenOfParamPart.range[0]]);
+              }
+
+              // Disambiguate between JSX and type parameters.
+              const needsTrailingCommaForJsx = context.languageOptions.parserOptions?.ecmaFeatures?.jsx && node.typeParameters && node.typeParameters.params.length === 1 && !node.typeParameters.params[0].constraint && !node.typeParameters.params[0].default && !astUtils.isCommaToken(sourceCode.getLastToken(node.typeParameters, 1));
+              if (needsTrailingCommaForJsx) {
+                yield fixer.insertTextAfter(node.typeParameters.params[0], ",");
               }
               yield fixer.insertTextAfter(tokenBeforeBody, " =>");
 
@@ -130517,7 +132232,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1117 */
+/* 1120 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -130531,8 +132246,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const FixTracker = __webpack_require__(970);
-const astUtils = __webpack_require__(849);
+const FixTracker = __webpack_require__(973);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -130955,7 +132670,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1118 */
+/* 1121 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -130968,7 +132683,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -131236,7 +132951,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1119 */
+/* 1122 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -131250,7 +132965,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   CALL,
   ReferenceTracker
@@ -131424,7 +133139,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1120 */
+/* 1123 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -131444,7 +133159,7 @@ const {
   ReferenceTracker,
   getStringIfConstant
 } = __webpack_require__(735);
-const regexpp = __webpack_require__(959);
+const regexpp = __webpack_require__(962);
 
 //------------------------------------------------------------------------------
 // Typedefs
@@ -131587,7 +133302,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1121 */
+/* 1124 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -131601,7 +133316,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -131723,7 +133438,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1122 */
+/* 1125 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -131738,7 +133453,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -131823,7 +133538,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1123 */
+/* 1126 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -131846,7 +133561,7 @@ const {
   isParenthesised,
   isStartOfExpressionStatement,
   needsPrecedingSemicolon
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 const ANY_SPACE = /\s/u;
 
 /**
@@ -132143,7 +133858,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1124 */
+/* 1127 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -132153,7 +133868,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -132268,7 +133983,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1125 */
+/* 1128 */
 /***/ ((module) => {
 
 "use strict";
@@ -132380,7 +134095,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1126 */
+/* 1129 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -132394,7 +134109,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   CALL,
   CONSTRUCT,
@@ -132404,13 +134119,13 @@ const {
   RegExpValidator,
   visitRegExpAST,
   RegExpParser
-} = __webpack_require__(959);
+} = __webpack_require__(962);
 const {
   canTokensBeAdjacent
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 const {
   REGEXPP_LATEST_ECMA_VERSION
-} = __webpack_require__(1012);
+} = __webpack_require__(1015);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -132771,7 +134486,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1127 */
+/* 1130 */
 /***/ ((module) => {
 
 "use strict";
@@ -132885,7 +134600,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1128 */
+/* 1131 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -132896,7 +134611,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -132967,7 +134682,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1129 */
+/* 1132 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -132981,7 +134696,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -133222,7 +134937,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1130 */
+/* 1133 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -133235,7 +134950,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -133720,7 +135435,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1131 */
+/* 1134 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -133734,9 +135449,9 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const espree = __webpack_require__(854);
-const astUtils = __webpack_require__(849);
-const keywords = __webpack_require__(890);
+const espree = __webpack_require__(856);
+const astUtils = __webpack_require__(851);
+const keywords = __webpack_require__(892);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -134027,7 +135742,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1132 */
+/* 1135 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -134042,7 +135757,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Constants
@@ -134349,7 +136064,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1133 */
+/* 1136 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -134363,7 +136078,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Types
@@ -134507,7 +136222,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1134 */
+/* 1137 */
 /***/ ((module) => {
 
 "use strict";
@@ -134813,7 +136528,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1135 */
+/* 1138 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -134827,7 +136542,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -134952,7 +136667,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1136 */
+/* 1139 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -134972,10 +136687,10 @@ const {
   ReferenceTracker,
   getStringIfConstant
 } = __webpack_require__(735);
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const {
   isValidWithUnicodeFlag
-} = __webpack_require__(1012);
+} = __webpack_require__(1015);
 
 /**
  * Checks whether the flag configuration should be treated as a missing flag.
@@ -135129,7 +136844,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1137 */
+/* 1140 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -135143,7 +136858,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -135212,7 +136927,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1138 */
+/* 1141 */
 /***/ ((module) => {
 
 "use strict";
@@ -135348,7 +137063,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1139 */
+/* 1142 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -135362,8 +137077,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const FixTracker = __webpack_require__(970);
-const astUtils = __webpack_require__(849);
+const FixTracker = __webpack_require__(973);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -135741,7 +137456,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1140 */
+/* 1143 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -135753,7 +137468,7 @@ module.exports = {
 
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -135987,7 +137702,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1141 */
+/* 1144 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -136002,7 +137717,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -136142,7 +137857,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1142 */
+/* 1145 */
 /***/ ((module) => {
 
 "use strict";
@@ -136362,7 +138077,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1143 */
+/* 1146 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -136376,8 +138091,8 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849),
-  naturalCompare = __webpack_require__(1144);
+const astUtils = __webpack_require__(851),
+  naturalCompare = __webpack_require__(1147);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -136584,7 +138299,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1144 */
+/* 1147 */
 /***/ ((module) => {
 
 /*
@@ -136633,7 +138348,7 @@ try {
 }
 
 /***/ }),
-/* 1145 */
+/* 1148 */
 /***/ ((module) => {
 
 "use strict";
@@ -136727,7 +138442,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1146 */
+/* 1149 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -136742,7 +138457,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -136917,7 +138632,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1147 */
+/* 1150 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -136931,7 +138646,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -137079,7 +138794,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1148 */
+/* 1151 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -137090,7 +138805,7 @@ module.exports = {
  */
 
 
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -137367,7 +139082,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1149 */
+/* 1152 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -137380,7 +139095,7 @@ module.exports = {
 
 const {
   isEqToken
-} = __webpack_require__(849);
+} = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -137563,7 +139278,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1150 */
+/* 1153 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -137577,7 +139292,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -137894,7 +139609,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1151 */
+/* 1154 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -137906,7 +139621,7 @@ module.exports = {
 
 
 const escapeRegExp = __webpack_require__(774);
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -138268,7 +139983,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1152 */
+/* 1155 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -138282,7 +139997,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -138558,7 +140273,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1153 */
+/* 1156 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -138573,7 +140288,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -138702,7 +140417,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1154 */
+/* 1157 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -138716,7 +140431,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -138772,7 +140487,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1155 */
+/* 1158 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -138787,7 +140502,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -138927,7 +140642,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1156 */
+/* 1159 */
 /***/ ((module) => {
 
 "use strict";
@@ -139032,7 +140747,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1157 */
+/* 1160 */
 /***/ ((module) => {
 
 "use strict";
@@ -139103,7 +140818,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1158 */
+/* 1161 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -139117,7 +140832,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Helpers
@@ -139321,7 +141036,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1159 */
+/* 1162 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -139334,7 +141049,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //------------------------------------------------------------------------------
 // Rule Definition
@@ -139448,7 +141163,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1160 */
+/* 1163 */
 /***/ ((module) => {
 
 "use strict";
@@ -139594,7 +141309,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1161 */
+/* 1164 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -139609,7 +141324,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 const eslintUtils = __webpack_require__(735);
 
 //----------------------------------------------------------------------
@@ -139782,7 +141497,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1162 */
+/* 1165 */
 /***/ ((module) => {
 
 "use strict";
@@ -139857,7 +141572,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1163 */
+/* 1166 */
 /***/ ((module) => {
 
 "use strict";
@@ -140009,7 +141724,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1164 */
+/* 1167 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -140022,7 +141737,7 @@ module.exports = {
 //--------------------------------------------------------------------------
 // Requirements
 //--------------------------------------------------------------------------
-const astUtils = __webpack_require__(849);
+const astUtils = __webpack_require__(851);
 
 //--------------------------------------------------------------------------
 // Helpers
@@ -140335,7 +142050,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1165 */
+/* 1168 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -140354,15 +142069,15 @@ const {
 } = __webpack_require__(732);
 const createDebug = __webpack_require__(729);
 const astUtils = __webpack_require__(750);
-const espree = __webpack_require__(854);
+const espree = __webpack_require__(856);
 const eslintScope = __webpack_require__(722);
 const evk = __webpack_require__(726);
 const {
   validateLanguageOptions
-} = __webpack_require__(1166);
+} = __webpack_require__(1169);
 const {
   LATEST_ECMA_VERSION
-} = __webpack_require__(858);
+} = __webpack_require__(860);
 
 //-----------------------------------------------------------------------------
 // Type Definitions
@@ -140653,7 +142368,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1166 */
+/* 1169 */
 /***/ ((module) => {
 
 "use strict";
@@ -140812,7 +142527,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1167 */
+/* 1170 */
 /***/ ((module) => {
 
 "use strict";
@@ -140884,7 +142599,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1168 */
+/* 1171 */
 /***/ ((module) => {
 
 "use strict";
@@ -141005,7 +142720,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1169 */
+/* 1172 */
 /***/ ((module) => {
 
 "use strict";
@@ -141079,7 +142794,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1170 */
+/* 1173 */
 /***/ ((__unused_webpack_module, exports) => {
 
 "use strict";
@@ -141171,7 +142886,7 @@ class FileContext {
 exports.FileContext = FileContext;
 
 /***/ }),
-/* 1171 */
+/* 1174 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -141189,7 +142904,7 @@ exports.FileContext = FileContext;
 const path = __webpack_require__(721);
 const {
   VFile
-} = __webpack_require__(1168);
+} = __webpack_require__(1171);
 
 //-----------------------------------------------------------------------------
 // Types
@@ -141274,7 +142989,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1172 */
+/* 1175 */
 /***/ ((module) => {
 
 "use strict";
@@ -141318,7 +143033,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1173 */
+/* 1176 */
 /***/ ((module) => {
 
 "use strict";
@@ -141400,7 +143115,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1174 */
+/* 1177 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -141417,7 +143132,7 @@ module.exports = {
 const {
   parse,
   matches
-} = __webpack_require__(1175);
+} = __webpack_require__(1178);
 const vk = __webpack_require__(726);
 
 //-----------------------------------------------------------------------------
@@ -141736,7 +143451,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1175 */
+/* 1178 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -141750,7 +143465,7 @@ module.exports = {
 //------------------------------------------------------------------------------
 // Requirements
 //------------------------------------------------------------------------------
-const esquery = __webpack_require__(1176);
+const esquery = __webpack_require__(1179);
 
 //-----------------------------------------------------------------------------
 // Typedefs
@@ -142133,7 +143848,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1176 */
+/* 1179 */
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
 !function (e, t) {
@@ -143655,7 +145370,7 @@ module.exports = {
 });
 
 /***/ }),
-/* 1177 */
+/* 1180 */
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 "use strict";
@@ -143672,11 +145387,11 @@ module.exports = {
 const assert = __webpack_require__(737);
 const {
   RuleFixer
-} = __webpack_require__(1178);
+} = __webpack_require__(1181);
 const {
   interpolate
-} = __webpack_require__(1179);
-const ruleReplacements = __webpack_require__(791);
+} = __webpack_require__(1182);
+const ruleReplacements = __webpack_require__(793);
 
 //------------------------------------------------------------------------------
 // Typedefs
@@ -144234,7 +145949,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1178 */
+/* 1181 */
 /***/ ((module) => {
 
 "use strict";
@@ -144432,7 +146147,7 @@ module.exports = {
 };
 
 /***/ }),
-/* 1179 */
+/* 1182 */
 /***/ ((module) => {
 
 "use strict";
