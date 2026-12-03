@@ -10,11 +10,17 @@ if (process.argv.includes("clean")) {
 	process.exit();
 }
 
-// NOTE(seb) Temp workaround for https://github.com/microsoft/monaco-editor/issues/5517 (see also the override in package.json)
-const monacoDomPurifyUrl = import.meta.resolve("monaco-editor/base/browser/dompurify/dompurify.js");
-const monacoDomPurifyPath = url.fileURLToPath(monacoDomPurifyUrl);
-fs.writeFileSync(monacoDomPurifyPath, 'export { default } from "dompurify";');
-console.log(`Overwritten monaco bundled dompurify here '${monacoDomPurifyPath}'`);
+// NOTE(seb) If we need a workaround for DOMPurify vulns (e.g. https://github.com/microsoft/monaco-editor/issues/5517)
+// package.json override syntax:
+//	"overrides": {
+//		"monaco-editor": {
+//			"dompurify": "3.4.17"
+//		}
+//	}
+// const monacoDomPurifyUrl = import.meta.resolve("monaco-editor/base/browser/dompurify/dompurify.js");
+// const monacoDomPurifyPath = url.fileURLToPath(monacoDomPurifyUrl);
+// fs.writeFileSync(monacoDomPurifyPath, 'export { default } from "dompurify";');
+// console.log(`Overwritten monaco bundled dompurify here '${monacoDomPurifyPath}'`);
 
 const watch = process.argv.includes("watch");
 
